@@ -58,7 +58,10 @@ export async function enrichPapers(papers: Paper[]): Promise<EnrichPapersResult>
       continue;
     }
 
-    if (!needsAbstract && paper.sourceId !== "nature") {
+    // Digest skip runs after enrich and needs dc.type even when RSS supplies an abstract.
+    const needsNatureMetadata =
+      paper.sourceId === "nature" || paper.sourceId.startsWith("nature-");
+    if (!needsAbstract && !needsNatureMetadata) {
       enriched.push(paper);
       continue;
     }

@@ -27,11 +27,12 @@ test("shouldSkipForDigest: career/advice title is skip even without abstract", (
   );
 });
 
-test("shouldSkipForDigest: short Nature editorial title without primary keywords is skip", () => {
+test("shouldSkipForDigest: From reading to writing skips via explicit Comment type", () => {
   assert.equal(
     shouldSkipForDigest({
       title: "From reading to writing",
       sourceId: "nature-biotechnology",
+      articleType: "Comment",
       abstract:
         "DNA writing is entering a period of rapid innovation, with enzymatic and cellular approaches.",
       section: "biology",
@@ -39,6 +40,20 @@ test("shouldSkipForDigest: short Nature editorial title without primary keywords
     }),
     true,
   );
+});
+
+test("shouldSkipForDigest: short Nature research without type or primary keywords is not skip", () => {
+  for (const matchedKeywords of [undefined, [], ["biology"]]) {
+    assert.equal(
+      shouldSkipForDigest({
+        title: "Mapping protein interactions",
+        sourceId: "nature-methods",
+        abstract: "We map protein interactions using a new quantitative assay.",
+        matchedKeywords,
+      }),
+      false,
+    );
+  }
 });
 
 test("shouldSkipForDigest: research paper with abstract is not skip", () => {

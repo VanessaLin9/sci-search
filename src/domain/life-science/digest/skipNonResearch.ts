@@ -1,4 +1,3 @@
-import { PRIMARY_KEYWORDS } from "../keywords.js";
 import { isPreprintSource } from "../sources.js";
 import type { PaperSection } from "../types.js";
 
@@ -40,23 +39,9 @@ export type DigestSkipInput = {
   section?: PaperSection;
 };
 
-function titleWordCount(title: string): number {
-  return title.trim().split(/\s+/).filter(Boolean).length;
-}
-
-function isNatureFamilySource(sourceId: string): boolean {
-  return sourceId === "nature" || sourceId.startsWith("nature-");
-}
-
-function hasPrimaryKeyword(matchedKeywords: readonly string[] | undefined): boolean {
-  if (!matchedKeywords || matchedKeywords.length === 0) return false;
-  const primary = new Set(PRIMARY_KEYWORDS.map((keyword) => keyword.toLowerCase()));
-  return matchedKeywords.some((keyword) => primary.has(keyword.toLowerCase()));
-}
-
 /**
  * Deterministic non-research skip before spatial A/B（PR #38）。
- * 只用明確 non-research 訊號（articleType / editorial title / Nature 短 editorial 標題）；
+ * 只用明確 non-research 訊號（articleType / title markers），不以標題長度推測；
  * 缺 abstract 不是 skip——只影響 featured 資格，仍可進 overflow（PR #27 / #38）。
  */
 export function shouldSkipForDigest(paper: DigestSkipInput): boolean {
@@ -73,16 +58,6 @@ export function shouldSkipForDigest(paper: DigestSkipInput): boolean {
     TITLE_NON_RESEARCH.test(title) ||
     TITLE_CAREER_ADVICE.test(title) ||
     OBITUARY_YEARS.test(title)
-  ) {
-    return true;
-  }
-
-  // Nature 家族短標題、且未命中 primary spatial/sc 關鍵字：常見 editorial／commentary
-  //（例如 “From reading to writing”）。
-  if (
-    isNatureFamilySource(paper.sourceId) &&
-    titleWordCount(title) <= 4 &&
-    !hasPrimaryKeyword(paper.matchedKeywords)
   ) {
     return true;
   }
