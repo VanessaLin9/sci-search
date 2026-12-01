@@ -17,10 +17,12 @@ export type BiorxivGateFilterResult = {
 /**
  * Fine screen 通過規則：僅 `yes` 進 digest；`not_sure` 與 `no` 一律排除（比 routing 更嚴）。
  * 原因：預印本量體大、假陽性成本高。PR #14
+ * 無可靠 verdict 的 degraded 篇保留 keyword 結果；已有 verdict 仍依上述規則處理。
  */
 export function filterPapersByBiorxivGate(
   papers: Paper[],
   verdictById: ReadonlyMap<string, BiorxivGateVerdict>,
+  degradedPaperIds: ReadonlySet<string> = new Set(),
 ): BiorxivGateFilterResult {
   const included: Paper[] = [];
   const excluded: BiorxivGateExcluded[] = [];
@@ -31,6 +33,10 @@ export function filterPapersByBiorxivGate(
   for (const paper of papers) {
     const verdict = verdictById.get(paper.id);
     if (!verdict) {
+      if (degradedPaperIds.has(paper.id)) {
+        included.push(paper);
+        continue;
+      }
       throw new Error(`Missing bioRxiv gate verdict for ${paper.id}`);
     }
 

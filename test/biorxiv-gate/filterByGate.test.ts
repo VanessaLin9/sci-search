@@ -40,3 +40,39 @@ test("filterPapersByBiorxivGate throws when a verdict is missing", () => {
     /Missing bioRxiv gate verdict/,
   );
 });
+
+test("filterPapersByBiorxivGate keeps degraded papers without counting them as yes", () => {
+  const papers = [paper("a"), paper("b"), paper("c"), paper("d")];
+  const result = filterPapersByBiorxivGate(
+    papers,
+    new Map([
+      ["a", "yes"],
+      ["b", "no"],
+      ["c", "not_sure"],
+    ]),
+    new Set(["d"]),
+  );
+
+  assert.deepEqual(result.included, [papers[0], papers[3]]);
+  assert.deepEqual(
+    result.excluded.map((entry) => entry.paper.id),
+    ["b", "c"],
+  );
+  assert.equal(result.yes, 1);
+  assert.equal(result.no, 1);
+  assert.equal(result.notSure, 1);
+});
+
+test("recovered verdicts take precedence over a degraded id", () => {
+  const result = filterPapersByBiorxivGate(
+    [paper("a"), paper("b")],
+    new Map([
+      ["a", "no"],
+      ["b", "not_sure"],
+    ]),
+    new Set(["a", "b"]),
+  );
+
+  assert.deepEqual(result.included, []);
+  assert.equal(result.excluded.length, 2);
+});

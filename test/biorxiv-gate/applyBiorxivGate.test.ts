@@ -37,18 +37,28 @@ function chatCompletion(content: string): ChatCompletion {
   };
 }
 
-function gateResponse(verdicts: Record<string, "yes" | "no" | "not_sure">): Response {
-  const results = Object.entries(verdicts).map(([id, verdict]) => ({ id, verdict }));
-  return new Response(JSON.stringify(chatCompletion(JSON.stringify({ results }))), {
-    status: 200,
-    headers: { "content-type": "application/json" },
-  });
+function gateResponse(
+  verdicts: Record<string, "yes" | "no" | "not_sure">,
+): Response {
+  const results = Object.entries(verdicts).map(([id, verdict]) => ({
+    id,
+    verdict,
+  }));
+  return new Response(
+    JSON.stringify(chatCompletion(JSON.stringify({ results }))),
+    {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    },
+  );
 }
 
 let originalFetch: typeof fetch;
 
 before(() => {
   installPipelineTestEnv();
+  process.env.ROUTING_LLM_BASE_URL = "https://integrate.api.nvidia.com/v1";
+  process.env.ROUTING_LLM_PROFILE = "nvidia";
   originalFetch = globalThis.fetch;
 });
 
@@ -61,7 +71,11 @@ describe("applyBiorxivGate", { concurrency: 1 }, () => {
     resetRoutingLlmClientCache();
     globalThis.fetch = (async (input, init) => {
       const url =
-        typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+        typeof input === "string"
+          ? input
+          : input instanceof URL
+            ? input.href
+            : input.url;
       if (!url.includes("/chat/completions")) {
         throw new Error(`Unexpected fetch: ${url}`);
       }
@@ -74,7 +88,9 @@ describe("applyBiorxivGate", { concurrency: 1 }, () => {
       const request = JSON.parse(body) as {
         messages?: Array<{ role?: string; content?: string }>;
       };
-      const system = request.messages?.find((message) => message.role === "system")?.content ?? "";
+      const system =
+        request.messages?.find((message) => message.role === "system")
+          ?.content ?? "";
       assert.ok(system.includes(BIORXIV_GATE_SYSTEM_PROMPT.slice(0, 40)));
       return gateResponse({ a: "yes", b: "no", c: "not_sure" });
     }) as typeof fetch;
@@ -88,32 +104,41 @@ describe("applyBiorxivGate", { concurrency: 1 }, () => {
     );
   });
 
-  test("falls back to keyword-only papers when classifier throws", async () => {
+  test("keeps keyword papers when inner requests time out", async () => {
     resetRoutingLlmClientCache();
     globalThis.fetch = (async (input) => {
       const url =
-        typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+        typeof input === "string"
+          ? input
+          : input instanceof URL
+            ? input.href
+            : input.url;
       if (!url.includes("/chat/completions")) {
         throw new Error(`Unexpected fetch: ${url}`);
       }
-      throw new Error("Request timed out.");
+      throw new DOMException("Request timed out", "AbortError");
     }) as typeof fetch;
 
     const papers = [paper("a"), paper("b")];
     const result = await applyBiorxivGate(papers);
 
-    assert.equal(result.usedFallback, true);
+    assert.equal(result.usedFallback, false);
+    assert.equal(result.fineScreen?.yes, 0);
     assert.deepEqual(
       result.papers.map((entry) => entry.id),
       ["a", "b"],
     );
   });
 
-  test("falls back when response JSON is invalid", async () => {
+  test("keeps degraded keyword papers when response JSON is invalid", async () => {
     resetRoutingLlmClientCache();
     globalThis.fetch = (async (input) => {
       const url =
-        typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+        typeof input === "string"
+          ? input
+          : input instanceof URL
+            ? input.href
+            : input.url;
       if (!url.includes("/chat/completions")) {
         throw new Error(`Unexpected fetch: ${url}`);
       }
@@ -126,7 +151,129 @@ describe("applyBiorxivGate", { concurrency: 1 }, () => {
     const papers = [paper("a")];
     const result = await applyBiorxivGate(papers);
 
-    assert.equal(result.usedFallback, true);
-    assert.equal(result.papers.length, 1);
+    assert.equal(result.usedFallback, false);
+    assert.deepEqual(result.papers, papers);
+  });
+
+  test("preserves exclusions when a missing verdict remains missing", async () => {
+    resetRoutingLlmClientCache();
+    let calls = 0;
+    globalThis.fetch = (async () => {
+      calls += 1;
+      return calls === 1
+        ? gateResponse({ a: "yes", b: "no", d: "not_sure" })
+        : gateResponse({ d: "yes" });
+    }) as typeof fetch;
+    const papers = [paper("a"), paper("b"), paper("c"), paper("d")];
+
+    const result = await applyBiorxivGate(papers);
+
+    assert.equal(calls, 2);
+    assert.equal(result.usedFallback, false);
+    assert.deepEqual(result.papers, [papers[0], papers[2]]);
+    assert.deepEqual(result.fineScreen, {
+      candidates: 4,
+      passed: 2,
+      yes: 1,
+      no: 1,
+      notSure: 1,
+    });
+  });
+
+  test("keeps recovered missing-retry exclusions alongside degraded papers", async () => {
+    resetRoutingLlmClientCache();
+    let calls = 0;
+    globalThis.fetch = (async () => {
+      calls += 1;
+      return calls === 1
+        ? gateResponse({ a: "yes" })
+        : gateResponse({ b: "no" });
+    }) as typeof fetch;
+    const papers = [paper("a"), paper("b"), paper("c")];
+
+    const result = await applyBiorxivGate(papers);
+
+    assert.equal(calls, 2);
+    assert.equal(result.usedFallback, false);
+    assert.deepEqual(result.papers, [papers[0], papers[2]]);
+  });
+
+  test("failed missing-retry preserves recovered no and not_sure exclusions", async () => {
+    resetRoutingLlmClientCache();
+    let calls = 0;
+    globalThis.fetch = (async () => {
+      calls += 1;
+      if (calls > 1) throw new Error("fetch failed");
+      return gateResponse({ a: "no", b: "not_sure", d: "no" });
+    }) as typeof fetch;
+    const papers = [paper("a"), paper("b"), paper("c"), paper("d")];
+
+    const result = await applyBiorxivGate(papers);
+
+    assert.equal(calls, 2);
+    assert.equal(result.usedFallback, false);
+    assert.deepEqual(result.papers, [papers[2]]);
+  });
+
+  test("applies successful split verdicts despite a failed sub-batch", async () => {
+    resetRoutingLlmClientCache();
+    let calls = 0;
+    globalThis.fetch = (async () => {
+      calls += 1;
+      if (calls === 1) {
+        return new Response(JSON.stringify(chatCompletion('{"results":')), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }
+      if (calls === 2) return gateResponse({ a: "no" });
+      throw new Error("fetch failed");
+    }) as typeof fetch;
+    const papers = [paper("a"), paper("b")];
+
+    const result = await applyBiorxivGate(papers);
+
+    assert.equal(calls, 3);
+    assert.equal(result.usedFallback, false);
+    assert.deepEqual(result.papers, [papers[1]]);
+  });
+
+  test("outer fail-open returns all keyword candidates when the classifier throws", async () => {
+    resetRoutingLlmClientCache();
+    let calls = 0;
+    globalThis.fetch = (async () => {
+      calls += 1;
+      throw new Error("Unexpected fetch");
+    }) as typeof fetch;
+    const model = process.env.ROUTING_LLM_MODEL;
+    delete process.env.ROUTING_LLM_MODEL;
+    try {
+      const papers = [paper("a"), paper("b")];
+      const result = await applyBiorxivGate(papers);
+
+      assert.equal(result.usedFallback, true);
+      assert.equal(result.papers, papers);
+      assert.match(result.fallbackReason ?? "", /ROUTING_LLM_MODEL is not set/);
+      assert.equal(result.fineScreen, undefined);
+      assert.equal(calls, 0);
+    } finally {
+      process.env.ROUTING_LLM_MODEL = model;
+    }
+  });
+
+  test("empty candidates are a no-op", async () => {
+    resetRoutingLlmClientCache();
+    let calls = 0;
+    globalThis.fetch = (async () => {
+      calls += 1;
+      throw new Error("Unexpected fetch");
+    }) as typeof fetch;
+    const papers: Paper[] = [];
+
+    const result = await applyBiorxivGate(papers);
+
+    assert.deepEqual(result, { papers, usedFallback: false });
+    assert.equal(result.papers, papers);
+    assert.equal(calls, 0);
   });
 });
