@@ -14,6 +14,7 @@ export type BiorxivFineScreenStats = {
 
 export type BiorxivGateResult = {
   papers: Paper[];
+  /** Whole-call outer fail-open only; inner per-paper degradation preserves verdicts. */
   usedFallback: boolean;
   fallbackReason?: string;
   fineScreen?: BiorxivFineScreenStats;
@@ -33,7 +34,9 @@ function logExcludedPapers(
  * bioRxiv LLM fine screen（PR #14）：壓低關鍵字初篩假陽性。
  * 失敗時 fail-open 回傳關鍵字候選，避免預印本 gate 擋住整日 digest。
  */
-export async function applyBiorxivGate(papers: Paper[]): Promise<BiorxivGateResult> {
+export async function applyBiorxivGate(
+  papers: Paper[],
+): Promise<BiorxivGateResult> {
   if (papers.length === 0) {
     return { papers, usedFallback: false };
   }
@@ -42,11 +45,16 @@ export async function applyBiorxivGate(papers: Paper[]): Promise<BiorxivGateResu
 
   try {
     const inputs = papers.map(toBiorxivGateInput);
-    const verdictById = await classifyBiorxivGatePapers(inputs);
-    const filtered = filterPapersByBiorxivGate(papers, verdictById);
+    const { verdictById, degradedPaperIds } =
+      await classifyBiorxivGatePapers(inputs);
+    const filtered = filterPapersByBiorxivGate(
+      papers,
+      verdictById,
+      new Set(degradedPaperIds),
+    );
 
     logBiorxivGate(
-      `result: ${filtered.included.length}/${papers.length} passed · ${summarizeCounts(filtered)}`,
+      `result: ${filtered.included.length}/${papers.length} passed · ${summarizeCounts(filtered)}, degraded ${degradedPaperIds.length}`,
     );
     logExcludedPapers(filtered.excluded);
 
@@ -71,6 +79,8 @@ export async function applyBiorxivGate(papers: Paper[]): Promise<BiorxivGateResu
   }
 }
 
-function summarizeCounts(filtered: ReturnType<typeof filterPapersByBiorxivGate>): string {
+function summarizeCounts(
+  filtered: ReturnType<typeof filterPapersByBiorxivGate>,
+): string {
   return `yes ${filtered.yes}, not_sure ${filtered.notSure}, no ${filtered.no}`;
 }

@@ -1,10 +1,11 @@
 import { z } from "zod";
-import {
-  isRoutingMissingVerdictsError,
-  shouldRetrySplitLlmBatch,
-} from "../llm/extractLlmJsonContent.js";
+import { shouldRetrySplitLlmBatch } from "../llm/extractLlmJsonContent.js";
 import { buildMissingVerdictRetryBatch } from "./buildMissingVerdictRetryBatch.js";
-import { getRoutingLlmConfig, maskApiKey, type RoutingLlmConfig } from "../routing/config.js";
+import {
+  getRoutingLlmConfig,
+  maskApiKey,
+  type RoutingLlmConfig,
+} from "../routing/config.js";
 import { parseJsonFromLlmContent } from "../routing/parseLlmJson.js";
 import { planBiorxivGateBatches } from "./batchSizing.js";
 import {
@@ -12,7 +13,11 @@ import {
   extractBiorxivGateMessageContent,
 } from "./callGateCompletion.js";
 import { logBiorxivGate } from "./gateLog.js";
-import { BIORXIV_GATE_VERDICTS, type BiorxivGateInput, type BiorxivGateVerdict } from "./types.js";
+import {
+  BIORXIV_GATE_VERDICTS,
+  type BiorxivGateInput,
+  type BiorxivGateVerdict,
+} from "./types.js";
 
 const verdictSchema = z.enum(BIORXIV_GATE_VERDICTS);
 
@@ -27,6 +32,14 @@ const llmResponseSchema = z.object({
 
 type ClassifyBatchOptions = {
   allowMissingVerdictRetry?: boolean;
+  /** Missing-retry context must not lose its already recovered verdicts. */
+  degradeOnlyIds?: Set<string>;
+};
+
+export type BiorxivGateClassificationResult = {
+  verdictById: Map<string, BiorxivGateVerdict>;
+  /** No reliable verdict: keep these keyword-matched papers. */
+  degradedPaperIds: string[];
 };
 
 type ParsedBatchResult = {
@@ -37,7 +50,9 @@ type ParsedBatchResult = {
   parsedResultCount: number;
 };
 
-function summarizeVerdicts(verdictById: Map<string, BiorxivGateVerdict>): string {
+function summarizeVerdicts(
+  verdictById: Map<string, BiorxivGateVerdict>,
+): string {
   let yes = 0;
   let notSure = 0;
   let no = 0;
@@ -66,31 +81,41 @@ function logMissingVerdictDiagnostic(
   );
 }
 
-function assertCompleteVerdicts(
-  items: BiorxivGateInput[],
-  verdictById: Map<string, BiorxivGateVerdict>,
+function markPapersDegraded(
+  ids: string[],
+  degradedPaperIds: Set<string>,
   batchLabel: string,
+  reason: string,
+  degradeOnlyIds?: Set<string>,
 ): void {
-  const missingIds = items.filter((item) => !verdictById.has(item.id)).map((item) => item.id);
-  if (missingIds.length === 0) return;
-  throw new Error(
-    `${batchLabel}: incomplete bioRxiv gate verdicts for ${missingIds.join(", ")}`,
+  const targetIds = ids.filter(
+    (id) =>
+      (!degradeOnlyIds || degradeOnlyIds.has(id)) && !degradedPaperIds.has(id),
   );
+  if (targetIds.length === 0) return;
+  // bioRxiv fail-open: every candidate already passed the keyword coarse filter.
+  logBiorxivGate(
+    `${batchLabel}: degraded ${targetIds.length} paper(s); keeping keyword results (${reason}): ${targetIds.join(", ")}`,
+  );
+  for (const id of targetIds) degradedPaperIds.add(id);
 }
 
 async function classifyBatch(
   items: BiorxivGateInput[],
   config: RoutingLlmConfig,
   batchLabel: string,
+  degradedPaperIds: Set<string>,
   options: ClassifyBatchOptions = {},
 ): Promise<Map<string, BiorxivGateVerdict>> {
-  const { allowMissingVerdictRetry = true } = options;
+  const { allowMissingVerdictRetry = true, degradeOnlyIds } = options;
 
   try {
     const parsed = await classifyBatchOnce(items, config, batchLabel);
 
     if (parsed.missingIds.length === 0) {
-      logBiorxivGate(`${batchLabel}: parsed (${parsed.usageLine}) · ${summarizeVerdicts(parsed.verdictById)}`);
+      logBiorxivGate(
+        `${batchLabel}: parsed (${parsed.usageLine}) · ${summarizeVerdicts(parsed.verdictById)}`,
+      );
       return parsed.verdictById;
     }
 
@@ -103,7 +128,13 @@ async function classifyBatch(
     });
 
     if (!allowMissingVerdictRetry) {
-      assertCompleteVerdicts(items, parsed.verdictById, batchLabel);
+      markPapersDegraded(
+        parsed.missingIds,
+        degradedPaperIds,
+        batchLabel,
+        "missing verdict after retry",
+        degradeOnlyIds,
+      );
       return parsed.verdictById;
     }
 
@@ -112,38 +143,70 @@ async function classifyBatch(
       `${batchLabel}: missing-retry ${retryItems.length} paper(s) (from ${parsed.missingIds.length} missing)`,
     );
 
-    const retryVerdicts = await classifyBatch(retryItems, config, `${batchLabel} missing-retry`, {
-      allowMissingVerdictRetry: false,
-    });
+    const originallyMissing = new Set(parsed.missingIds);
+    const retryVerdicts = await classifyBatch(
+      retryItems,
+      config,
+      `${batchLabel} missing-retry`,
+      degradedPaperIds,
+      { allowMissingVerdictRetry: false, degradeOnlyIds: originallyMissing },
+    );
 
     const verdictById = new Map(parsed.verdictById);
-    const originallyMissing = new Set(parsed.missingIds);
     for (const [id, verdict] of retryVerdicts) {
       if (originallyMissing.has(id)) {
         verdictById.set(id, verdict);
       }
     }
 
-    assertCompleteVerdicts(items, verdictById, batchLabel);
-    logBiorxivGate(`${batchLabel}: parsed (${parsed.usageLine}) · ${summarizeVerdicts(verdictById)}`);
+    markPapersDegraded(
+      parsed.missingIds.filter((id) => !verdictById.has(id)),
+      degradedPaperIds,
+      batchLabel,
+      "missing verdict after retry",
+      degradeOnlyIds,
+    );
+    logBiorxivGate(
+      `${batchLabel}: parsed (${parsed.usageLine}) · ${summarizeVerdicts(verdictById)}`,
+    );
     return verdictById;
   } catch (error) {
-    if (isRoutingMissingVerdictsError(error)) {
-      throw error;
-    }
-
     const finishReason =
       error instanceof Error && "finishReason" in error
         ? String((error as Error & { finishReason: string }).finishReason)
         : "unknown";
+    const message = error instanceof Error ? error.message : String(error);
+    logBiorxivGate(`${batchLabel}: failed (${message})`);
     if (items.length <= 1 || !shouldRetrySplitLlmBatch(error, finishReason)) {
-      throw error;
+      markPapersDegraded(
+        items.map((item) => item.id),
+        degradedPaperIds,
+        batchLabel,
+        message,
+        degradeOnlyIds,
+      );
+      return new Map();
     }
 
     const mid = Math.ceil(items.length / 2);
-    logBiorxivGate(`${batchLabel}: split retry ${items.length} → ${mid} + ${items.length - mid}`);
-    const first = await classifyBatch(items.slice(0, mid), config, `${batchLabel}a`);
-    const second = await classifyBatch(items.slice(mid), config, `${batchLabel}b`);
+    logBiorxivGate(
+      `${batchLabel}: split retry ${items.length} → ${mid} + ${items.length - mid}`,
+    );
+    // Preserve the retry bound and context protection when splitting a missing-retry.
+    const first = await classifyBatch(
+      items.slice(0, mid),
+      config,
+      `${batchLabel}a`,
+      degradedPaperIds,
+      options,
+    );
+    const second = await classifyBatch(
+      items.slice(mid),
+      config,
+      `${batchLabel}b`,
+      degradedPaperIds,
+      options,
+    );
     return new Map([...first, ...second]);
   }
 }
@@ -153,7 +216,9 @@ async function classifyBatchOnce(
   config: RoutingLlmConfig,
   batchLabel: string,
 ): Promise<ParsedBatchResult> {
-  const { completion } = await callBiorxivGateCompletion(items, config, { label: batchLabel });
+  const { completion } = await callBiorxivGateCompletion(items, config, {
+    label: batchLabel,
+  });
 
   const usage = completion.usage;
   const usageLine = usage
@@ -165,9 +230,14 @@ async function classifyBatchOnce(
   let content: string;
   let usedReasoningFallback: boolean;
   try {
-    ({ content, usedReasoningFallback } = extractBiorxivGateMessageContent(completion.choices[0]?.message));
+    ({ content, usedReasoningFallback } = extractBiorxivGateMessageContent(
+      completion.choices[0]?.message,
+    ));
   } catch (extractError) {
-    if (items.length > 1 && shouldRetrySplitLlmBatch(extractError, finishReason)) {
+    if (
+      items.length > 1 &&
+      shouldRetrySplitLlmBatch(extractError, finishReason)
+    ) {
       throw attachFinishReason(extractError, finishReason);
     }
     throw extractError;
@@ -197,7 +267,9 @@ async function classifyBatchOnce(
     verdictById.set(row.id, row.verdict);
   }
 
-  const missingIds = items.filter((item) => !verdictById.has(item.id)).map((item) => item.id);
+  const missingIds = items
+    .filter((item) => !verdictById.has(item.id))
+    .map((item) => item.id);
 
   return {
     verdictById,
@@ -217,19 +289,19 @@ function attachFinishReason(error: unknown, finishReason: string): Error {
 
 export async function classifyBiorxivGatePapers(
   items: BiorxivGateInput[],
-): Promise<Map<string, BiorxivGateVerdict>> {
-  if (items.length === 0) return new Map();
+): Promise<BiorxivGateClassificationResult> {
+  if (items.length === 0)
+    return { verdictById: new Map(), degradedPaperIds: [] };
 
   const config = getRoutingLlmConfig();
-  const { batches, estimatedInputTokens, estimatedCompletionTokens } = planBiorxivGateBatches(
-    items,
-    {
+  const { batches, estimatedInputTokens, estimatedCompletionTokens } =
+    planBiorxivGateBatches(items, {
       maxInputTokens: config.maxInputTokens,
       maxCompletionTokens: config.maxTokens,
       maxPapersPerBatch: config.maxPapersPerBatch,
-    },
-  );
+    });
   const verdictById = new Map<string, BiorxivGateVerdict>();
+  const degradedPaperIds = new Set<string>();
 
   const batchSummary = batches
     .map(
@@ -249,12 +321,19 @@ export async function classifyBiorxivGatePapers(
   for (let index = 0; index < batches.length; index += 1) {
     const batch = batches[index]!;
     const batchLabel = `batch ${index + 1}/${batches.length}`;
-    const batchVerdicts = await classifyBatch(batch, config, batchLabel);
+    const batchVerdicts = await classifyBatch(
+      batch,
+      config,
+      batchLabel,
+      degradedPaperIds,
+    );
     for (const [id, verdict] of batchVerdicts) {
       verdictById.set(id, verdict);
     }
   }
 
-  logBiorxivGate(`finished all batches · ${summarizeVerdicts(verdictById)}`);
-  return verdictById;
+  logBiorxivGate(
+    `finished all batches · ${summarizeVerdicts(verdictById)}, degraded ${degradedPaperIds.size}`,
+  );
+  return { verdictById, degradedPaperIds: [...degradedPaperIds] };
 }
