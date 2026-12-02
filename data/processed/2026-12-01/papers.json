@@ -1,0 +1,1217 @@
+{
+  "reportDate": "2026-12-01",
+  "generatedAt": "2026-12-02T08:06:36.423Z",
+  "papers": [
+    {
+      "id": "10.1038/s41592-026-03328-y",
+      "title": "Key determinants of T cell epitope recognition revealed by TCR specificity profiles",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03328-y",
+      "doi": "10.1038/s41592-026-03328-y",
+      "abstract": "Abstract Interactions between T-cell receptors (TCRs) and antigenic peptides presented on major histocompatibility complex (MHC) molecules are central to the immune recognition of infected and malignant cells. The complexity of the TCR sequence space, the flexibility of the TCR–epitope interface and the lack of a standardized framework to visualize TCR specificity have hindered a comprehensive understanding of the principles governing TCR–epitope recognition across a broad range of epitopes. Here we introduce TCR specificity profiles (TSPs), a fully interpretable probabilistic framework that captures fundamental properties distinguishing epitope-specific from baseline TCR repertoires. We demonstrate that TSPs unravel key determinants of TCR–epitope recognition specificity. By identifying and analyzing thousands of TCRs recognizing multiple epitope variants, we show that TSPs can predict cross-reactivity and reveal how TCR specificity evolves with epitope sequence, binding mode and MHC restriction. TSPs further show how AlphaFold3 can help decipher key determinants of TCR recognition specificity for some epitopes.",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "TCR 特異性設定檔揭示 T 細胞表位辨識的關鍵決定因素",
+      "summaryZh": "本研究介紹了 T 細胞受器 (TCR) 特異性設定檔 (TSPs)，這是一個可完全解讀的機率框架，能捕捉區分表位特異性與基準 TCR 受體庫的基本屬性。透過分析辨識多種表位變異的數千個 TCR，研究顯示 TSPs 可以預測交叉反應性，並揭示 TCR 特異性如何隨表位序列、結合模式與 MHC 限制性而演變。這些發現有助於全面理解 T 細胞受器與抗原肽互動的原理，並展示 AlphaFold3 如何協助解碼特定表位的 TCR 辨識特異性。",
+      "topicTags": [
+        "t-cell-receptor",
+        "immunology",
+        "computational-biology",
+        "protein-structure"
+      ]
+    },
+    {
+      "id": "10.1038/s41592-026-03311-7",
+      "title": "SLAy-ing oversplitting errors in high-density electrophysiology spike sorting",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03311-7",
+      "doi": "10.1038/s41592-026-03311-7",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "在高密度電生理突波排序中消除過度分割錯誤"
+    },
+    {
+      "id": "10.1038/s41592-026-03248-x",
+      "title": "Physics-based, data-driven cell-scale membrane simulations with HMFF",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03248-x",
+      "doi": "10.1038/s41592-026-03248-x",
+      "abstract": "Abstract Simulating entire cells represents the next frontier of computational biology. Achieving this goal requires methods that accurately describe cellular membranes across spatial and temporal scales. Although three-dimensional electron microscopy enables detailed membrane visualization, limitations on acquisition geometry, data quality and field of view often result in fragmented membrane representations incompatible with simulations. Here, to resolve this, we introduce Helfrich Monte Carlo flexible fitting (HMFF), an approach that integrates experimental density data into physical simulations to determine membrane structure. Through the accompanying Mosaic software platform, we apply HMFF to influenza virus-like particles, Mycoplasma pneumoniae cells and entire eukaryotic organelles. The resulting models enable multiscale simulations spanning millions of lipids and proteins at experimentally determined positions, support quantitative morphological analysis, assess uncertainty in membrane localization and reveal physical effects implicit in the data. Together, these capabilities establish a foundation for data-driven cell-scale membrane simulations.",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "biology"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "透過 HMFF 進行基於物理且數據驅動的細胞尺度膜模擬",
+      "summaryZh": "本研究介紹了 Helfrich Monte Carlo flexible fitting (HMFF) 方法，透過結合實驗密度數據與物理模擬來測定膜結構，藉此解決三維電子顯微鏡產生的碎片化膜表示無法用於模擬的問題。研究團隊透過 Mosaic 軟體平臺，將 HMFF 應用於流感病毒樣顆粒、肺炎黴漿菌 (Mycoplasma pneumoniae) 細胞以及整個真核生物胞器。所得模型能夠支援包含數百萬個脂質與蛋白質的多尺度模擬，並進行定量形態分析、評估膜定位的不確定性，以及揭示數據中隱含的物理效應。這些能力共同為數據驅動的細胞尺度膜模擬奠定了基礎。",
+      "topicTags": [
+        "computational-biology",
+        "membrane-simulations",
+        "structural-biology"
+      ]
+    },
+    {
+      "id": "10.1038/s41592-026-03246-z",
+      "title": "Extracting biological structure and heterogeneity from the nano to the macro scale",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03246-z",
+      "doi": "10.1038/s41592-026-03246-z",
+      "abstract": "Abstract Fluorescence microscopy is an essential tool in biology. It has revealed great variability at multiple scales, in macromolecular complexes, cells and organisms. Understanding this variability will reveal the mechanisms by which genetically or biochemically identical systems adopt different biological states. Achieving this requires the ability to extract both the underlying biological structure and how it varies across the population. Currently, the field lacks general techniques to deal with arbitrary structures and different types of variability. Here we present SQUASSH, a convolutional neural network-based approach to freely fit structural models to fluorescence microscopy data that simultaneously quantifies variability to reveal correlations, dynamics and systematic distortions. SQUASSH is highly versatile: it accommodates diverse imaging modalities at length scales from nanometer to millimeter. This approach opens up applications such as revealing patterns in shape changes from the nano to the macro scale and characterizing systems biology of dynamical processes.",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "biology"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "從奈米到巨觀尺度萃取生物結構與異質性",
+      "summaryZh": "本研究發表了 SQUASSH，這是一種基於卷積神經網路的方法，能將結構模型自由擬合至螢光顯微鏡數據，並同時量化變異性以揭示相關性、動態及系統性畸變。此方法具備高度通用性，適用於從奈米到毫米等不同長度尺度的多樣化成像模態。這項技術開啟了多項應用，包含揭示從奈米到巨觀尺度的形變模式，以及表徵動態過程的系統生物學。",
+      "topicTags": [
+        "fluorescence-microscopy",
+        "neural-network",
+        "structural-biology",
+        "imaging",
+        "systems-biology"
+      ]
+    },
+    {
+      "id": "10.1038/s41592-026-03318-0",
+      "title": "Cells as single-molecule protein proximity networks",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03318-0",
+      "doi": "10.1038/s41592-026-03318-0",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "作為單分子蛋白質鄰近網絡的細胞"
+    },
+    {
+      "id": "10.1038/s41592-026-03332-2",
+      "title": "Tissue reconstruction with generative AI",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03332-2",
+      "doi": "10.1038/s41592-026-03332-2",
+      "abstract": "Abstract The spatial arrangement of cells is fundamental to their function, but single-cell RNA sequencing dissociates cells from their native spatial context. Here we present LUNA, a generative AI model that reconstructs tissue architecture from dissociated gene expression profiles by learning spatial priors from spatially resolved transcriptomics datasets. We validate LUNA by reconstructing the MERFISH mouse brain atlas comprising over 1.2 million cells, inferring the spatial locations of dissociated cells in a mouse central nervous system single-cell RNA sequencing atlas, and enriching the Slide-tags data by imputing the locations of nuclei lost during profiling. LUNA generalizes to previously unseen cell types in the MERFISH mouse brain atlas and to pathological samples, identifying regions of disease-associated alterations in a mouse model of Parkinson’s disease. Our results establish generative tissue reconstruction as an approach for overcoming current technological limitations in spatial biology and advancing our understanding of tissue organization and function.",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "MERFISH",
+        "biology"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "使用生成式人工智慧進行組織重建",
+      "summaryZh": "本篇研究介紹了 LUNA，這是一個由生成式人工智慧驅動的模型，透過從空間解析轉錄體學資料集中學習空間先驗，從解離的基因表現資料中重建組織架構。研究團隊透過重建包含超過一百二十萬個細胞的 MERFISH 小鼠大腦圖譜、推斷解離細胞在小鼠中樞神經系統單細胞 RNA 定序圖譜中的空間位置，以及補全 Slide-tags 資料中遺失的細胞核位置，驗證了此模型。LUNA 能夠推廣至未見過的細胞型態與病理樣本，並在帕金森氏症小鼠模型中識別出與疾病相關的區域改變。這些結果確立了生成式組織重建作為克服空間生物學技術限制、推進組織組織與功能理解的方法。",
+      "topicTags": [
+        "generative-ai",
+        "spatial-transcriptomics",
+        "tissue-reconstruction",
+        "single-cell-rna-sequencing"
+      ]
+    },
+    {
+      "id": "10.1038/s41587-026-03404-w",
+      "title": "Top ten news stories in 2026",
+      "journal": "Nature Biotechnology",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41587-026-03404-w",
+      "doi": "10.1038/s41587-026-03404-w",
+      "abstract": "Biotech innovation made historic leaps this year, and our readers have been keeping track. Their favorite stories feature gene editors’ march towards universal treatments, the ADC marriage between oligos and antibodies, and the first approved gene therapy for profoundly deaf people. Nature Biotechnology also alerted readers that AI successfully predicts perfect therapeutic antibodies, but companies keep the know-how secret; cheered the first win over treatment resistance in breast cancer; and noted the shift to gene-edited plants in agriculture.",
+      "sourceId": "nature-biotechnology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "cancer"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "2026年十大生技新聞",
+      "summaryZh": "本文回顧了年度生技創新突破，並指出讀者最關注的焦點。內容涵蓋基因編輯朝向通用治療邁進、寡核苷酸與抗體的 ADC 結合，以及針對極重度耳聾患者的首款獲批基因療法。此外，文中也提及人工智慧成功預測理想的治療性抗體但企業將技術保密、克服乳癌治療抗藥性的首度勝利，以及農業轉向基因編輯植物的趨勢。",
+      "topicTags": [
+        "biotechnology",
+        "gene-editing",
+        "gene-therapy",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "id": "10.1038/s41593-026-02552-1",
+      "title": "Crossing the border",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02552-1",
+      "doi": "10.1038/s41593-026-02552-1",
+      "sourceId": "nature-neuroscience",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "跨越邊界"
+    },
+    {
+      "id": "10.1038/s41593-026-02550-3",
+      "title": "Words in the wild",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02550-3",
+      "doi": "10.1038/s41593-026-02550-3",
+      "sourceId": "nature-neuroscience",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "真實環境中的語言"
+    },
+    {
+      "id": "10.1038/s41593-026-02553-0",
+      "title": "Environment and brain health",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02553-0",
+      "doi": "10.1038/s41593-026-02553-0",
+      "sourceId": "nature-neuroscience",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "環境與大腦健康"
+    },
+    {
+      "id": "10.1038/s41593-026-02551-2",
+      "title": "Neuronal selection",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02551-2",
+      "doi": "10.1038/s41593-026-02551-2",
+      "sourceId": "nature-neuroscience",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "神經元選擇"
+    },
+    {
+      "id": "10.1038/s41593-026-02495-7",
+      "title": "How causal perspectives can inform neuroscience data analysis",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-01T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02495-7",
+      "doi": "10.1038/s41593-026-02495-7",
+      "abstract": "Neuroscience often relies on observational data, making causal conclusions difficult to justify. Here, the authors introduce causal inference tools and demonstrate through neuroimaging examples how to evaluate and strengthen causal claims.",
+      "sourceId": "nature-neuroscience",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "neuroscience"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "以因果視角切入，為神經科學數據分析提供新觀點",
+      "summaryZh": "神經科學研究經常依賴觀察性數據，這使得因果推論難以獲得充分 justification。本文介紹了因果推論工具，並透過神經造影範例展示如何評估與強化因果主張。這項研究有助於改善神經科學領域中的數據分析與因果結論評估。",
+      "topicTags": [
+        "neuroscience",
+        "causal-inference",
+        "neuroimaging",
+        "data-analysis"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pbio.3004134",
+      "title": "Social structure may shape fine-scale genetic structure and genetic variance in fitness in spotted hyenas",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-01T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004134",
+      "doi": "10.1371/journal.pbio.3004134",
+      "abstract": "Many animal populations are structured by social relationships that influence dispersal, mating, and the spatial distribution of individuals. Theory predicts that social structure can affect gene flow and population genetic structure, as well as the distribution of genetic variance in fitness. However, these processes have never been examined together in natural populations. Using nearly 30 years of behavioural, life-history, and genomic data from spotted hyenas ( Crocuta crocuta ) in Tanzania’s Ngorongoro Crater, we investigated whether social structure, dispersal, genetic structure, and genetic variation in fitness covary in a spatially continuous population. Genome-wide analyses revealed modest genetic differentiation among social groups (called clans), despite genetic variation being distributed fairly continuously across the population. Genetic differentiation between clans decreased with increasing male dispersal, consistent with dispersal facilitating gene flow. Individuals with greater ancestry from outside the Crater had higher lifetime reproductive success and longer lifespans, suggesting that immigration introduced genetic variation associated with higher fitness. Finally, additive genetic variance in fitness differed among some clans, but not consistently across the population. Together, our findings suggest that social structure can shape fine-scale genetic structure and the genetic basis of fitness, although these patterns are evident in some social groups rather than others. More broadly, our study highlights the value of integrating social, behavioural, genomic, and quantitative genetic data to understand the interplay between social structure and microevolution in wild populations.",
+      "sourceId": "plos-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "evolution",
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "社會結構可能塑造斑點鬣狗的微細觀遺傳結構與適應度遺傳變異",
+      "summaryZh": "本研究利用來自坦尚尼亞恩戈罗恩戈罗火山口（Ngorongoro Crater）斑點鬣狗近三十年的行為、生活史與基因體資料，探討社會結構、遷徙、遺傳結構及適應度遺傳變異之間的共變關係。基因體分析顯示，儘管遺傳變異在整個族群中大致呈連續分佈，但社會群體（稱為氏族）之間仍存在微幅的遺傳分化，且雄性遷徙有助於促進基因流動。此外，擁有較多火山口外祖先的個體具有較高的終生繁殖成功率與較長的壽命，顯示遷徙引入了與較高適應度相關的遺傳變異，而適應度之加成性遺傳變異則在部分氏族間有所不同。這些發現表明社會結構能夠塑造微細觀遺傳結構及適應度的遺傳基礎，並突顯出整合社會、行為、基因體與計量遺傳資料以理解野生族群中社會結構與微觀演化互動的重要性。",
+      "topicTags": [
+        "social-structure",
+        "genetics",
+        "fitness",
+        "evolution"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pbio.3004133",
+      "title": "Regulation of FGF/MAPK signaling at the primary cilium base controls the proliferation-neurogenesis balance in human cerebellar organoids",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-01T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004133",
+      "doi": "10.1371/journal.pbio.3004133",
+      "abstract": "The primary cilium acts as a specialized signaling compartment that coordinates multiple developmental pathways, yet its role in regulating signaling activity during human brain development remains poorly understood. Biallelic mutations in ciliary genes cause neurodevelopmental ciliopathies such as Joubert syndrome, which are characterized by cerebellar hypoplasia and dysplasia. Here, we generated human cerebellar organoids carrying null or patient-derived mutations in RPGRIP1L, a ciliary transition zone gene associated with Joubert syndrome, to investigate how ciliary dysfunction alters human cerebellar neurogenesis. While control organoids robustly express markers of cerebellar glutamatergic and GABAergic lineages including Purkinje cells, RPGRIP1L-deficient organoids display a consistent and severe reduction in Purkinje cell markers, accompanied by impaired neurogenesis and increased progenitor proliferation. These defects coincide with prolonged overactivation of the FGF/MAPK signaling pathway. We further show that the MAPK effector pMEK1/2 localizes at the base of primary cilia, where its levels are significantly increased in RPGRIP1L-deficient cerebellar progenitors. Pharmacological inhibition of FGF receptors reduces pMEK1/2 activation at cilia base and rescues both the proliferation-neurogenesis imbalance and Purkinje lineage defects, without restoring the underlying ciliary abnormalities. Together, our findings identify the primary cilium as a compartment that refines FGF/MAPK signaling in human cerebellar progenitors, and support a model in which RPGRIP1L restrains FGF pathway activity to promote neurogenesis. These results provide a mechanism linking ciliary dysfunction to altered cerebellar development and provide new insight into the developmental origin of cerebellar impairment in neurodevelopmental ciliopathies.",
+      "sourceId": "plos-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "development"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "初級纖毛基部的 FGF/MAPK 訊息調控掌控人類小腦類器官中的增殖與神經發生平衡",
+      "summaryZh": "本研究探討初級纖毛基因 RPGRIP1L 突變如何透過改變 FGF/MAPK 訊息路徑，影響人類小腦類器官的發育。研究發現，RPGRIP1L 缺陷會導致小腦前驅細胞增殖增加、神經發生受損以及 Purkinje 細胞標記顯著減少，並伴隨 FGF/MAPK 訊息路徑的持續過度活化。此外，藥理學抑制 FGF 受體能降低纖毛基部的 pMEK1/2 活化，並挽救增殖與神經發生的失衡及 Purkinje 細胞譜系缺陷。這些結果揭示了初級纖毛在調節人類小腦前驅細胞 FGF/MAPK 訊息中的角色，並為神經發育性纖毛病的小腦損傷提供了可能的發育機制。",
+      "topicTags": [
+        "primary-cilium",
+        "neurogenesis",
+        "organoid",
+        "cerebellum",
+        "signal-transduction"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pbio.3004130",
+      "title": "Evolutionary parallelism of clinal divergence between native and introduced ranges of plant species suggests a two-phased process of invasion and adaptation",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-01T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004130",
+      "doi": "10.1371/journal.pbio.3004130",
+      "abstract": "Invasive species are valuable systems for evaluating evolutionary predictability, as populations in native and introduced ranges evolve separately, yet often encounter similar environmental challenges that select for parallel patterns of local adaptation across each range. However, it remains unclear how pervasive and strong such parallelism is and how rapidly it evolves. To address these questions, we first extended cline theory to predict evolutionary patterns of trait cline parallelism between ranges. We then carried out a meta-analysis of clinal divergence in native and introduced populations of the same plant species and evaluated the tempo of trait cline parallelism between ranges. We found that clines in introduced ranges were somewhat shallower than native range clines, and directions of clinal divergence were, on average, partially aligned between ranges, with extensive variation in parallelism among traits and species, including counter-clines between native and introduced ranges. The degree of evolutionary parallelism of clinal divergence strongly increased, and the prevalence of counter-clines decreased, with the time since introduction, where greater parallelism in older introductions was primarily caused by increased alignment in the direction of clinal divergence between ranges rather than changes in their relative magnitudes of divergence. We argue that these observations are consistent with a two-phased process of cline evolution across introduced ranges. In the first phase, misaligned clines between introduced and native ranges can arise during range expansions, often owing to demographic and genetic constraints that initially hinder the evolution of local adaptation within the new range. During the second phase, the evolution of local adaptation eventually resolves early instances of maladaptation across introduced ranges, leading to strong trait cline parallelism between native and introduced ranges.",
+      "sourceId": "plos-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "evolution"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "植物原生與引進範圍漸群分化的演化平行性，指引出入侵與適應的兩階段過程",
+      "summaryZh": "本研究探討植物入侵種在原生與引進範圍中，漸群分化（clinal divergence）的演化平行性及其演化速度。透過延伸漸群理論並進行統合分析，研究發現引進範圍的漸群較原生範圍平淺，且分化方向僅部分對齊，但平行性會隨著引進時間增加而顯著上升。這些觀察結果支持引進範圍的漸群演化呈現兩階段過程，早期可能因人口與遺傳限制而出現分化不對齊，後期則透過在地適應的演化解決早期適應不良，進而促成高度的特徵漸群平行性。",
+      "topicTags": [
+        "evolution",
+        "plant-biology",
+        "invasion",
+        "adaptation"
+      ]
+    },
+    {
+      "id": "10.64898/2026.11.29.770075",
+      "title": "AMORA: a controlled AI agent for traceable multi-omics analysis",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770075v1",
+      "doi": "10.64898/2026.11.29.770075",
+      "abstract": "Natural-language agents make biomedical analysis more accessible, but their value depends on the accuracy, reproducibility and traceability of their outputs. Here we present Agent-Mediated Omics Research and Analysis tool (AMORA), a desktop platform integrating controlled agent execution, multi-omics analysis and figure preparation under user supervision. AMORA maps user requests to predefined analytical functions and retains inputs, parameters, intermediate results and outputs as inspectable project records. On 154 BixBench questions excluding phylogenetics and evolution, AMORA achieved the highest accuracy on answered questions among all agents evaluated. Reproducibility was maintained across repeated runs, computing environments, underlying models and alternative request formulations. In 12 lung adenocarcinoma cohorts, AMORA prioritised MCM4 as a replicable prognostic candidate through multi-cohort integration, and the MoTrPAC rat exercise resource demonstrated integrated multi-omics analysis across eight data types, six tissues and four training durations. AMORA thus supports reliable, accessible and traceable biomedical analysis of multi-omics data.",
+      "authors": [
+        "Lin, X.",
+        "Liu, Y.",
+        "Guo, X.",
+        "Sun, H.",
+        "Peng, H.",
+        "Guo, Z.",
+        "Du, P.",
+        "Fan, L.",
+        "Hao, Z."
+      ],
+      "articleType": "genomics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "multi-omics",
+        "evolution"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "AMORA：用於可追溯多體學分析的受控 AI 代理",
+      "summaryZh": "本研究發表了 AMORA（Agent-Mediated Omics Research and Analysis tool）桌面平台，旨在透過受控的代理執行、多體學分析與圖表準備，在使用者監督下提升生物醫學分析的準確性、可 reproducibility 與可追溯性。AMORA 將使用者請求對應至預定義的分析函數，並將輸入、參數、中間結果與輸出保留為可檢查的專案記錄。在評估中，AMORA 在已回答問題上達到最高準確性，並在重複執行、運算環境、底層模型及替代請求表述中維持可 reproducibility。研究亦展示了 AMORA 在多個肺腺癌（lung adenocarcinoma）cohorts 及 MoTrPAC 大鼠運動資源中的多體學分析應用，有助於支持可靠且可追溯的生物醫學分析。",
+      "topicTags": [
+        "artificial-intelligence",
+        "multi-omics",
+        "biomedical-analysis",
+        "reproducibility"
+      ]
+    },
+    {
+      "id": "10.64898/2026.11.30.770306",
+      "title": "COMET: Inferring Cell-State Transitions and Gene Regulatory Networks from Unpaired Single-Cell Multiomics",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770306v1",
+      "doi": "10.64898/2026.11.30.770306",
+      "abstract": "Cell state transitions underlie fundamental biological processes like cellular differentiation, development, and disease, yet inferring their direction and associated regulatory programs from single-cell snapshots remains a major challenge. Most trajectory inference methods require prior biological knowledge to orient inferred trajectories. Splicing-based RNA velocity provides directional information but depends on reliable quantification of spliced and unspliced transcripts and assumptions about RNA kinetics. Integrating chromatin accessibility with gene expression provides complementary regulatory information, but connecting directed trajectories with continuously varying gene regulatory networks (GRNs) remains challenging, especially when modalities are measured in different cells. Here, we present COMET, a framework that integrates unpaired single-cell RNA sequencing (scRNA-seq) and single-cell ATAC sequencing (scATAC-seq) data to infer directed cell-state transitions and cell-specific GRNs. COMET orients trajectories using graph-based estimates of cell-state progression, with an origin selected based on chromatin-accessibility patterns. Where these estimates provide weak directional information, accessibility-expression residuals provide an additional local directional signal motivated by chromatin priming. In parallel, COMET learns motif-constrained, sparse cell-specific GRNs through a masked gene expression reconstruction objective, allowing inferred regulatory programs to vary continuously across cells and resolving the regulators associated with distinct cellular fates. These inferred GRNs also provide a regulatory-informed tilt to the trajectory, refining the direction of cell-state progression. Across diverse biological processes, COMET recovers biologically meaningful trajectories while characterizing regulatory programs associated with various cellular fates, providing an interpretable framework for connecting chromatin dynamics, gene regulation, and cell-state transitions from unpaired data.",
+      "authors": [
+        "Chatterjee, S.",
+        "Canter, E.",
+        "Shi, L.",
+        "Zhang, M.",
+        "Zweig, A.",
+        "Myers, J. D.",
+        "Dumitrascu, B.",
+        "Azizi, E."
+      ],
+      "articleType": "genomics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "single-cell ATAC",
+        "scRNA-seq",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "COMET：從未配對單細胞多體學推論細胞狀態轉變與基因調控網路",
+      "summaryZh": "本研究提出了 COMET 框架，整合未配對的單細胞 RNA 定序（scRNA-seq）與單細胞 ATAC 定序（scATAC-seq）資料，以推論具方向性的細胞狀態轉變及細胞特異性基因調控網路（GRNs）。COMET 利用基於圖譜的細胞狀態進展估計來指引軌跡，並結合染色質開放性模式來選擇起點，在訊號微弱時則利用殘差提供額外的局部方向訊號。同時，該框架透過遮罩基因表現重建目標來學習受基元限制且稀疏的細胞特異性 GRNs，使推論出的調控程式能在細胞間持續變化，藉此解析與不同細胞命運相關的調控因子。此方法提供了一個具可解釋性的框架，能連結染色質動態、基因調控與細胞狀態進展。",
+      "topicTags": [
+        "single-cell",
+        "multiomics",
+        "gene-regulatory-networks",
+        "computational-biology"
+      ]
+    },
+    {
+      "id": "10.64898/2026.11.30.770200",
+      "title": "Shared genetic networks in neurodevelopmental and congenital heart diseases",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770200v1",
+      "doi": "10.64898/2026.11.30.770200",
+      "abstract": "Neurodevelopmental disorders (NDDs) and congenital heart disease (CHD) often co-occur, but the underlying mechanisms remain unclear. NDD has often been attributed to downstream consequences of impaired cardiac function, but recent studies point to shared genetic architecture. To provide experimental support for this idea, we tested the role of transcription factor (TF) pleiotropy across differentiating human neural cells and cardiomyocytes (CMs). We performed CRISPRi Perturb-seq in 596,870 human neurons to identify 258 TFs that significantly reshape the neural transcriptome. Compared with matched CM Perturb-seq data, we find that 72 TFs alter the transcriptome in both lineages. More broadly, 132 of 966 TF perturbations converge on shared gene programs, including 5 of 15 genes that carry de novo variants in both NDDs and CHD. Dosage analysis indicates that pleiotropic genes, including LZTR1 and SOX4, retain similar dosage sensitivity across both lineages. Pleiotropic disease genes therefore converge on common gene programs in neurons and CMs, providing experimental support for a shared genetic architecture underlying NDDs and CHD.",
+      "authors": [
+        "Takeuchi, C.",
+        "Chen, W.-C.",
+        "Sivakumar, S.",
+        "Gogate, A.",
+        "Zhao, H.",
+        "Wang, Y.",
+        "Wang, L.",
+        "Liu, Y.",
+        "Nzima, M.",
+        "Deng, M.",
+        "Sundarrajan, A.",
+        "Tan, J. W. H.",
+        "Munshi, N. V.",
+        "Chahrour, M. H.",
+        "Hon, G. C."
+      ],
+      "articleType": "genomics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "Perturb-seq",
+        "development",
+        "CRISPR"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "神經發育疾病與先天性心臟病的共用基因網絡"
+    },
+    {
+      "id": "10.64898/2026.11.30.770131",
+      "title": "scTNT: self-supervised forecasting of single-cell state sequences for clonal fate prediction",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770131v1",
+      "doi": "10.64898/2026.11.30.770131",
+      "abstract": "Differentiation and reprogramming happen within individual cells, each passing through a sequence of states before commitment. Single-cell RNA sequencing is destructive, so methods predict fate from population snapshots, treating cells in the same measured state as interchangeable. Lineage tracing shows that clonally related cells share fate beyond what their transcriptomes explain. Whether a model can read this heritable information from a cell's earlier clonemates remains unclear. Here we present scTNT, a self-supervised dynamical model that forecasts a cell's future state from that cell and a reconstructed history of earlier clonemates. Trained without fate labels on monocyte--neutrophil bifurcation and fibroblast reprogramming, scTNT predicts held-out clonal fate from single early cells more accurately than population methods. Conditioning on earlier clonemates improves the forecast further, with larger gains where more history is available. Modelling a single cell's future state can thus predict fate better than modelling how the population around it flows.",
+      "authors": [
+        "Fan, W.",
+        "Orvieto, A.",
+        "Claassen, M."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single cell",
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "scTNT：用於細胞株命運預測的單細胞狀態序列自我監督預測法"
+    },
+    {
+      "id": "10.64898/2026.11.29.770044",
+      "title": "Single-cell analysis reveals multidimensional fidelity across human cardiac organoid models",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770044v1",
+      "doi": "10.64898/2026.11.29.770044",
+      "abstract": "Human cardiac organoids (hCOs) are increasingly used to model human cardiac biology and disease, yet how faithfully different protocols reproduce the cellular properties of the human heart remains unclear. We systematically evaluated published single-cell and single-nucleus transcriptomic datasets against in vivo heart references to compare cellular composition, maturity, transcriptional identity, adult-heart assignment, and cardiomyocyte chamber identity across models. Cardiomyocytes were consistently represented and were among the more mature organoid-derived populations, whereas several non-cardiomyocyte populations remained substantially less mature. Cell identity varied across cell types and protocols and was largely uncoupled from maturity within individual cell types. Adult-heart-unassigned cells included fetal cardiac-compatible, extra-cardiac, and unresolved populations, while cardiomyocytes showed a recurring ventricular bias in models lacking explicit atrial patterning. Together, these findings demonstrate that hCO fidelity is multidimensional, with distinct limitations across cardiac cell populations and biological properties that should inform model selection and optimisation.",
+      "authors": [
+        "Fredericks, A.",
+        "Zyner, K.",
+        "Long, S.",
+        "Wahlich, C.",
+        "Gonzalez Cordero, A.",
+        "Yang, P."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "single-nucleus",
+        "biology"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "單細胞分析揭示人類心臟類器官模型的多維度真實性"
+    },
+    {
+      "id": "10.64898/2026.11.30.769734",
+      "title": "Selective APOE e4-associated remodeling of cell-type-specific VEGF transcriptional networks in Alzheimer disease",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.769734v1",
+      "doi": "10.64898/2026.11.30.769734",
+      "abstract": "Vascular endothelial growth factor (VEGF) signaling contributes to neurovascular function and neuroinflammation in Alzheimer's disease (AD), but how APOE {varepsilon}4 and sex influence cell-type-specific VEGF transcriptional programs remains unclear. Analyzing 2.6 million single-nucleus transcriptomes from 613 ROS/MAP donors across 24 cortical cell subclasses, we found that most associations between VEGF-family genes and AD endophenotypes were robust to APOE {varepsilon}4 adjustment, while two distinct cell-specific regulation patterns emerged. First, microglial FLT1 showed the strongest APOE {varepsilon}4-associated elevation irrespective of AD neuropathology and was positively associated with {beta}-amyloid burden regardless of genotype. Although FLT1 was concentrated in a minor microglial state, both associations spanned the major states. Its predicted regulator, the microglial PPARG(+) regulon, was also elevated in carriers, largely mediated by neuropathology. Second, excitatory neuronal SP3(+) activity (predicted target NRP1) was likewise elevated in carriers but showed a strong association independent of neuropathology. Sex showed limited evidence of effect modification. Together, these findings confirm robust associations between multiple VEGF family members and AD, while identifying pathology-linked and genotype-associated routes by which APOE {varepsilon}4 engages VEGF signaling across neurons and microglia.",
+      "authors": [
+        "Wu, Y.",
+        "Travaglini, K. J.",
+        "Menon, V.",
+        "Gabitto, M.",
+        "Kaczorowski, C. C.",
+        "De Jager, P.",
+        "Keene, C. D.",
+        "Schneider, J. A.",
+        "Bennett, D. A.",
+        "Dumitrescu, L.",
+        "Hohman, T. J."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-nucleus"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "阿茲海默症中與 APOE e4 相關的細胞類型特異性 VEGF 轉錄網路選擇性重塑"
+    },
+    {
+      "id": "10.64898/2026.11.29.769963",
+      "title": "Memory-guided soft clustering for efficient single-cell integrationwith HarmonyEMA",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.769963v1",
+      "doi": "10.64898/2026.11.29.769963",
+      "abstract": "Integrating increasingly large single-cell atlases requires efficient optimization while retaining biologically useful structure. We introduce HarmonyEMA, an R/C++ implementation that adapts exponential moving average (EMA) mini-batch updates to Harmony's batch-aware soft clustering. The method combines e-means initialization, weighted soft statistics, guarded memory across correction rounds and a final responsibility refresh before mixture-of-experts regression. We analyzed 102 fits spanning large-scale benchmarks, a 24-setting component analysis and a multi-tissue validation. Compared with official Harmony v2.0.5 under matched outer stopping rules and iteration caps, HarmonyEMA reduced mean integration time in all six benchmark settings, with reductions of 17.9-73.6%. For one million OneK1K cells, mean time decreased from 1,809.8 to 477.9 seconds; for one million Human Lung Cell Atlas cells, it decreased from 2,070.2 to 1,415.3 seconds. Cell-weighted neighborhood purity increased in all six settings. Global clustering agreement showed a dataset-dependent tradeoff: OneK1K adjusted Rand index changed from 0.501 to 0.472, while type silhouette and local purity were similar. In 1,136,218 Tabula Sapiens 2.0 cells, HarmonyEMA satisfied the native stopping rule for all three seeds, compared with two for official Harmony v2.0.5. These results support memory-guided soft clustering as a practical optimization strategy for atlas-scale integration within the Harmony framework.",
+      "authors": [
+        "liu, f.",
+        "Cui, X."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "基於記憶引導的軟分群方法，實現 HarmonyEMA 的高效單細胞整合"
+    },
+    {
+      "id": "10.64898/2026.03.04.709491",
+      "title": "What Do Biological Foundation Models Compute? Sparse Autoencoders from Feature Recovery to Mechanistic Interpretability",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.03.04.709491v2",
+      "doi": "10.64898/2026.03.04.709491",
+      "abstract": "Foundation models trained on protein and DNA sequences are increasingly used to interpret variants, design drugs, and predict gene regulation. Existing methods can reveal what biological information these models encode, leaving open how that information shapes their predictions. Sparse autoencoders decompose model activations into features, with only a small subset active for a given input. Some of these features align with recognizable biological concepts. We review studies of sparse dictionary learning published or posted from 2024 to 2026. They cover protein and genomic language models, pathology vision transformers, single-cell foundation models, and protein structure generators. Studies using different architectures and evaluation methods have recovered features associated with protein secondary structure, functional domains, and genomic regulatory elements such as transcription factor binding sites. Matching features to annotations can introduce circularity when the annotations and training sequences come from the same resources. We assess three aspects of the evidence for SAE features. Annotation matching measures their association with known biological properties. Interventions test whether changing a feature's activation affects the model's predictions. Comparisons with independent experimental data test whether predictions based on a feature agree with measured biological effects. We identify randomized baselines, reproducibility checks, and prospective experiments as priorities for connecting feature recovery to biological understanding. This framework clarifies when a recovered feature can help explain a model's predictions and when it can guide an experiment in biology.",
+      "authors": [
+        "Makus, Y. V.",
+        "Orlov, A. V.",
+        "Ashniev, G. A.",
+        "Nikitin, P. I.",
+        "Orlova, N. N."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "biology"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "生物學基礎模型計算了什麼？從特徵恢復到機制可解釋性的稀疏自動編碼器"
+    },
+    {
+      "id": "10.64898/2026.11.24.768982",
+      "title": "RNA profile selection and reuse in pseudo-multiome construction influence downstream gene regulatory network inference",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.768982v1",
+      "doi": "10.64898/2026.11.24.768982",
+      "abstract": "Computational integration of separately measured single-cell RNA sequencing (scRNA-seq) and chromatin accessibility (scATAC-seq) enables enhancer-linked gene regulatory network (GRN) inference, but the effects of RNA-ATAC partner selection and repeated RNA profile assignments on downstream networks remain incompletely characterized. In this study, we applied two previously published pairing constructions to a longitudinal pediatric acute myeloid leukemia cohort as inputs to SCENIC+ and found that they produced substantially divergent inferred networks: shared eRegulons exhibited median cell-type activity correlations of 0.72 to 0.81, whereas median target-gene Jaccard indices ranged from 0.07 to 0.10 across diagnosis and relapse samples. To separately quantify the effects of RNA partner selection and RNA reuse on the downstream network, we benchmarked pairing constructions against native-pairing SCENIC+ networks in peripheral blood and bone marrow datasets, with reuse multiplicities matched in the bone marrow comparison. In the bone marrow benchmark, inference-based pairing recovered more native RNA-ATAC partners than random pairing (982 versus 209 of 69,249 cells at reuse 2.008) but showed lower agreement across all seven network metrics. Across increasing reuse levels, the relative advantage of inference-based pairing reversed, accompanied by lower retention of within-cell-type AUCell variance than reuse-matched random pairing (94.9% versus 99.9% at reuse 2.008). A low-reuse random pairing approach was subsequently applied to the longitudinal leukemia cohort, substantially altering the inferred networks and yielding 55 candidate relapse-associated eRegulons, whose expression-score changes showed directional agreement in 59 paired adult AML patients. Our study demonstrates that cell-matching accuracy and cell-type activity correlation do not necessarily predict downstream GRN agreement, highlighting the importance of evaluating RNA reuse and input-construction sensitivity in multimodal regulatory inference.",
+      "authors": [
+        "Zheng, C.",
+        "Zhai, T.",
+        "Wang, Z.",
+        "Shen, L."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "scRNA-seq"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "偽多體學建構中的 RNA 圖譜選擇與重複使用會影響下游基因調控網路推斷"
+    },
+    {
+      "id": "10.64898/2026.06.11.731638",
+      "title": "Inferring Cell Fate Trajectories in Time-Resolved Metabolic RNA Labeling data",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.11.731638v2",
+      "doi": "10.64898/2026.06.11.731638",
+      "abstract": "Single-cell RNA sequencing provides high-resolution snapshots of cellular states but lacks direct information about transcriptional dynamics. Metabolic RNA labeling addresses this limitation by distinguishing newly synthesized RNA, offering insight into the direction of cell state changes, and providing valuable information when attempting to recover the underlying continuous dynamics from static snapshots of cell distributions. However, existing trajectory inference methods do not fully exploit this additional signal. Here, we propose FLOWSTATE, a framework for single-cell trajectory inference that leverages time-resolved RNA labeling within an Optimal Transport setting. We model cell dynamics as a gradient flow in an inferred potential landscape parameterized by a neural network, integrating both total and labeled RNA across time points. The learned potential enables identification of key genes and transcription factors driving cell fate decisions and supports prediction of future cellular states. We benchmark our approach on its ability to generalize unseen data and recover coherent trajectories . We also apply it to study colorectal cancer response to demethylation treatment as well as neuronal differentiation of embryonic stem cells.",
+      "authors": [
+        "Audit, A.",
+        "Peyre, G.",
+        "Cantini, L."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "從時間解析代謝 RNA 標記數據推断細胞命運軌跡"
+    },
+    {
+      "id": "10.64898/2026.11.30.768344",
+      "title": "SCapyNetworks: a web server for single-cell transcriptomics data analysis pipeline for inferring gene regulatory networks",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.768344v1",
+      "doi": "10.64898/2026.11.30.768344",
+      "abstract": "Analysis of single-cell transcriptomics data (scRNA-seq) provides insight into cellular het-erogeneity and cell type-specific variation in gene expression patterns. However, inference of the un-derlying gene regulatory network is often less investigated. Also, existing tools for single-cell data analysis often require significant computational expertise and cover only limited parts of the analytical pipeline. Here we present SCapyNetworks, a web-based platform and standalone tool that integrates single-cell RNA-seq (scRNA-seq) data analysis steps, from preprocessing and differential gene ex-pression analysis to gene regulatory network (GRN) inference. Designed to be intuitive and easily accessible, our tool simplifies the analysis of diverse single-cell datasets. The key features of our tool, its implementation, and a demonstration of its utility through a representative use case are presented here.",
+      "authors": [
+        "Basu, S.",
+        "Das, T.",
+        "Tiwari, S.",
+        "Mishra, R. K.",
+        "Pandey, R.",
+        "Pandey, V."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "scRNA-seq"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "SCapyNetworks：用於推斷基因調控網路的單細胞轉錄體學數據分析流程網頁伺服器"
+    },
+    {
+      "id": "10.64898/2026.11.29.769901",
+      "title": "Spatial mapping of colorectal cancer reveals conserved epithelial programs and immune niche architecture",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.769901v1",
+      "doi": "10.64898/2026.11.29.769901",
+      "abstract": "Inflammation-driven colorectal cancer (CRC) arises within a regenerating mucosal environment in which reactive, dysplastic, and malignant epithelial states can be transcriptionally intertwined. Accurate and unsupervised delineation of tumor regions is essential for defining tumor-associated cellular niches, however, robust molecular markers that reliably identify these areas across varying environmental conditions remain lacking. This study integrated longitudinal and diet-perturbed models of CRC with single-cell and spatial transcriptomics (ST) to construct a comprehensive atlas of the entire murine colon during tumorigenesis. Spatial and single-cell transcriptomic analysis identified a conserved tumor-intrinsic epithelial transcriptional program across disease stages and dietary conditions. Cross-species analysis demonstrated that a subset of this program, including NOTUM, AXIN2, and NKD1, is conserved and specific to human tumor regions. By generating and deconvoluting a large-scale single-cell atlas of the murine intestine, we uncovered spatially segregated programs of recurrent immune-epithelial niches, involving IgA plasma cells, B cells, neutrophils, and macrophages across intratumoral, tumor-edge, or broader TME compartments. Together, these findings provide a spatially resolved framework of tumor-immune organization with implications for targeting niche-specific interactions in CRC.",
+      "authors": [
+        "Kern, B. C.",
+        "Rifaioglu, A. S.",
+        "He, N.",
+        "Sorini, C.",
+        "Chi, Y.",
+        "Gagliani, N.",
+        "Conrad, C. C.",
+        "Das, S.",
+        "Saez-Rodriguez, J.",
+        "Villablanca, E."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "spatial transcriptomics",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "大腸直腸癌的空間繪圖揭示了保守的上皮程式與免疫生態位架構"
+    },
+    {
+      "id": "10.64898/2026.11.29.770028",
+      "title": "Long-term osimertinib treatment gives rise to a heterogeneous ΔNp63-high state in lung adenocarcinoma",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770028v1",
+      "doi": "10.64898/2026.11.29.770028",
+      "abstract": "Nearly all patients with EGFR-mutant lung adenocarcinoma treated with osimertinib eventually develop resistance. Alongside genetic mechanisms that restore pathway signaling, a subset of tumors acquires resistance through a change in cellular identity, including transdifferentiation from adenocarcinoma to squamous cell carcinoma. Because transformed tumors are generally sampled only at progression and profiled in bulk, the cellular composition of these populations and the course by which they arise during treatment remain poorly defined. Here we derived four independent osimertinib-resistant lines by maintaining PC9 cells in 500 nM osimertinib for 120 days. Whole-exome sequencing revealed convergent acquisition of genomic alterations at RAS-MAPK pathway loci, with copy number gains at RAF1 and activating KRAS or NRAS mutations in all four lines. Despite this genomic convergence, the lines occupied distinct transcriptional states, including a mesenchymal state, a parental-like state, and a {Delta}Np63-high basal-like state. Immunohistochemistry and single-cell RNA sequencing demonstrated that {Delta}Np63 expression was restricted to a minority subpopulation within the {Delta}Np63-high lines, which exhibited a distinct basal transcriptional program. Withdrawal of osimertinib reduced {Delta}Np63 expression, indicating that continued drug exposure contributes to maintenance of this state. Proteomic profiling of the acute drug response identified transient induction of SOX2, and SOX2 loss altered the transcriptional response to sustained EGFR inhibition. These findings indicate that osimertinib-resistant populations remain heterogeneous in cell state, and that transformation-associated states can be confined to a subpopulation of resistant cells.",
+      "authors": [
+        "Srinivasan, S.",
+        "Alvarez, J. V."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "長期奧沙替尼治療導致肺腺癌出現高度異質性的 ΔNp63 高表現狀態"
+    },
+    {
+      "id": "10.64898/2026.11.28.769795",
+      "title": "Multiomic Atlas of Pancreatic Solid Pseudopapillary Neoplasms Identifies Acinar Cells as a Potential Cell of Origin",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.28.769795v1",
+      "doi": "10.64898/2026.11.28.769795",
+      "abstract": "Purpose: Solid pseudopapillary neoplasms (SPNs) of the pancreas are rare tumors with limited treatment options whose underlying biology and developmental origins remain poorly understood. We sought to better understand the molecular mechanisms underlying SPN development and progression. Experimental Design: We performed single-cell RNA sequencing (scRNA-seq) on SPNs from five patients and spatial multiomic profiling of 29 tissue sections from ten patients. Results: scRNA-seq identified three predominant tumor states: a PRSS1+/CPA1+ acinar-like state, a SPARC+/CTNNB1+ state enriched for Wnt/{beta}-catenin signaling and early epithelial-mesenchymal transition (EMT), and a FN1+/LTBP4+ state exhibiting a more advanced EMT program. Spatial profiling revealed distinct distributions of these tumor states: CPB1+ cells were found near normal acinar tissue, MYH11+ cells around pseudopapillary structures, and FN1+ cells within highly cellular tumor regions. Furthermore, the scRNA-seq and spatial transcriptomic trajectory analyses suggested a progression from normal acinar cells through the acinar-like state toward EMT-associated tumor states. Conclusions: Together, these findings reveal transcriptional tumor states and support a model of SPN development involving a potential acinar origin.",
+      "authors": [
+        "Reddy, B.",
+        "Korah, M.",
+        "Bethi, R.",
+        "Agolia, J. P.",
+        "Reveron-Thornton, R. F.",
+        "Flojo, R. A. B.",
+        "Yip, K. A.",
+        "Goncalves, A.",
+        "Tabora, A. D.",
+        "Xie, P. Y.",
+        "Hsu, C.-H.",
+        "Guo, C.",
+        "Sanchez, V. E.",
+        "Sun, B.",
+        "Wan, D. C.",
+        "Norton, J. A.",
+        "Kirane, A. R.",
+        "Visser, B. C.",
+        "Poultsides, G. A.",
+        "Lee, B.",
+        "Foster, D. S.",
+        "Lam, M. M.",
+        "Longaker, M. T.",
+        "Delitto, D."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "scRNA-seq",
+        "biology",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "胰腺實性偽乳頭狀瘤的多體學地圖揭示腺泡細胞為潛在的起源細胞"
+    },
+    {
+      "id": "10.1101/2025.01.20.633951",
+      "title": "An age-stratified single-cell atlas of lung adenocarcinoma links the aged alveolar niche to tumor plasticity and progression",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-01",
+      "url": "https://www.biorxiv.org/content/10.1101/2025.01.20.633951v2",
+      "doi": "10.1101/2025.01.20.633951",
+      "abstract": "Lung adenocarcinoma predominantly afflicts older adults, yet how host aging shapes malignant progression is unclear. Single-cell profiling of identical KRAS-driven lung cancer cells transplanted into young and aged mice revealed that aged hosts favored higher-grade, metastatic disease and stem-like states with reduced alveolar identity, features associated with poorer patient survival. Communication analysis implicated host AT2-derived alveolar differentiation intermediates (ADIs) as a source of stemness-regulating signals in aged tumors. These cells accumulated through an IL-1-dependent response, and their signature was associated with poorer survival. Among candidate pathways, NOTCH was linked to malignant stemness, with increased tumor-cell NOTCH1 in aged mice and older patients. Increased DLL4 expression in ADIs and release from aged ADI-enriched alveolar organoids linked the malignant response to the remodeled host epithelium. Notably, NOTCH inhibition countered stem-like features, restored alveolar identity and reduced tumor burden in aged hosts, identifying an actionable connection between alveolar niche remodeling and malignant plasticity.",
+      "authors": [
+        "Lazure, F.",
+        "Drapela, S.",
+        "Raizada, D.",
+        "Roh, Y.",
+        "Chimeh Rad, R.",
+        "Zelenka, T.",
+        "Liu, X.",
+        "Alvarado-Ortiz, E.",
+        "Lockhart, J.",
+        "Cortez, J. L.",
+        "Kashfi, H.",
+        "Sarigul, N.",
+        "Ilter, D.",
+        "Patel, A. A. H.",
+        "Wiel, C.",
+        "Sayin, V. I.",
+        "Flores, E. R.",
+        "Wang, X.",
+        "Smalley, I.",
+        "Molgora, M.",
+        "Cleveland, J. L.",
+        "Jaeger, A.",
+        "Yu, X.",
+        "Gomes, A. P."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "肺腺癌年齡分層單細胞圖譜將老化肺泡生態位與腫瘤可塑性及進展連結",
+      "summaryZh": "本研究透過單細胞 profiling 探討宿主老化如何影響 KRAS 驅動之肺腺癌的惡性進展，發現老化宿主會促使腫瘤呈現更高惡性度、轉移性疾病以及幹細胞樣狀態。通訊分析顯示，宿主中累積的肺泡分化中介細胞（ADIs）透過 IL-1 依賴性反應產生，並扮演調節腫瘤幹細胞性的信號來源。研究進一步指出 NOTCH 路徑與惡性幹細胞性有關，且抑制 NOTCH 能在老化宿主中對抗幹細胞樣特徵、恢復肺泡身分並減少腫瘤負擔。這項發現確立了肺泡生態位重塑與惡性可塑性之間具可操作性的連結。",
+      "topicTags": [
+        "single-cell",
+        "lung-adenocarcinoma",
+        "aging",
+        "tumor-plasticity"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 44,
+      "passedByScope": 30,
+      "llmClassified": 0,
+      "llmYes": 0,
+      "llmNotSure": 0,
+      "llmNo": 0,
+      "keywordFallbackClassified": 14,
+      "keywordFallbackYes": 1,
+      "keywordFallbackNo": 13,
+      "included": 31,
+      "excluded": 13
+    },
+    "model": {
+      "requested": "meta/muse-glimmer-30b"
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "threshold": 0.75,
+      "llmClassified": 15,
+      "llmTagged": 0,
+      "llmLineA": 0,
+      "llmLineB": 0,
+      "fallback": 15,
+      "fallbackLineA": 1,
+      "fallbackLineB": 14,
+      "failures": 15
+    },
+    "selection": {
+      "total": 30,
+      "candidates": 30,
+      "featured": 12,
+      "overflow": 18,
+      "lineA": 1,
+      "lineB": 14,
+      "preprint": 15,
+      "skip": 0,
+      "featuredLineA": 1,
+      "featuredLineB": 8,
+      "featuredPreprint": 3,
+      "overflowLineA": 0,
+      "overflowLineB": 6,
+      "overflowPreprint": 12
+    },
+    "summarize": {
+      "requested": 12,
+      "llmSummarized": 12,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 12,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 18,
+      "llmTranslated": 18,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 18,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "meta/muse-glimmer-30b",
+        "llmTagged": 0
+      },
+      "summarize": {
+        "requested": 12,
+        "failed": 0,
+        "primary": {
+          "requested": "meta/muse-glimmer-30b",
+          "succeeded": 0
+        },
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 12
+        }
+      },
+      "translate": {
+        "requested": 18,
+        "succeeded": 18,
+        "failed": 0,
+        "model": {
+          "requested": "meta/muse-glimmer-30b"
+        },
+        "primarySucceeded": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 18
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03909-z",
+        "title": "Protected areas must take future ecosystem change into account",
+        "journal": "Nature",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03909-z",
+        "doi": "10.1038/d41586-026-03909-z",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03911-5",
+        "title": "Researchers need more transparency on philanthropic commitments",
+        "journal": "Nature",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03911-5",
+        "doi": "10.1038/d41586-026-03911-5",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03726-4",
+        "title": "Warning: this product contains fluorocarbons",
+        "journal": "Nature",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03726-4",
+        "doi": "10.1038/d41586-026-03726-4",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11486-4",
+        "title": "Hole- and electron-doped infinite-layer cuprate superconductors",
+        "journal": "Nature",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11486-4",
+        "doi": "10.1038/s41586-026-11486-4",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03908-0",
+        "title": "AI could broaden the search for Nobel-worthy science",
+        "journal": "Nature",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03908-0",
+        "doi": "10.1038/d41586-026-03908-0",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03910-6",
+        "title": "Regulators must keep testing AI systems even after initial release",
+        "journal": "Nature",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03910-6",
+        "doi": "10.1038/d41586-026-03910-6",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03913-3",
+        "title": "Anthropic releases quantum code-breaking algorithm — but the Internet is safe for now",
+        "journal": "Nature",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03913-3",
+        "doi": "10.1038/d41586-026-03913-3",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03880-9",
+        "title": "Chinese scientists are flocking home: the transition isn’t always easy",
+        "journal": "Nature",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03880-9",
+        "doi": "10.1038/d41586-026-03880-9",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03848-9",
+        "title": "What universities owe the academics they once needed",
+        "journal": "Nature",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03848-9",
+        "doi": "10.1038/d41586-026-03848-9",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03891-6",
+        "title": "Space arms race ramps up: nations must recommit to peace",
+        "journal": "Nature",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03891-6",
+        "doi": "10.1038/d41586-026-03891-6",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03887-2",
+        "title": "AI-designed molecules look impressive. How often do they work?",
+        "journal": "Nature",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03887-2",
+        "doi": "10.1038/d41586-026-03887-2",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80377-z",
+        "title": "Metasurface accelerated neural networks for gaze estimation in AR and VR",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80377-z",
+        "doi": "10.1038/s41467-026-80377-z",
+        "abstract": "Efficient gaze estimation is important for augmented and virtual reality. Here, the authors demonstrate MetaGaze, a metasurface-based neural network that performs optical feature extraction to reduce digital computation for eye segmentation and gaze estimation.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-79769-y",
+        "title": "Mesophotic refugia for reef corals under past climatic changes",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-01T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-79769-y",
+        "doi": "10.1038/s41467-026-79769-y",
+        "abstract": "Mesophotic coral ecosystems seem to be faring better against climate change than their euphotic counterparts. Here, authors argue we must look to the geological past to test whether mesophotic environments offer genuine long-term refuge for corals.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    }
+  ]
+}
