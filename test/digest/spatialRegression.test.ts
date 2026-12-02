@@ -25,6 +25,7 @@ type FixturePaper = {
   digestLine?: "line-a" | "line-b" | "preprint" | "skip";
   digestTaggingMethod?: "llm" | "keyword-fallback";
   abstract?: string;
+  articleType?: string;
   matchedKeywords?: string[];
 };
 
@@ -45,6 +46,7 @@ function toResolveInput(paper: FixturePaper) {
     sourceId: paper.sourceId,
     section: paper.section,
     abstract: paper.abstract,
+    articleType: paper.articleType,
     matchedKeywords: paper.matchedKeywords,
   };
 }

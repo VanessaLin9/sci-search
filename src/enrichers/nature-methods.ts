@@ -6,6 +6,7 @@ import {
   extractMetaByName,
   extractMetaByProperty,
   extractNatureAbs1Section,
+  extractNatureDcType,
 } from "./htmlMeta.js";
 
 export function extractNatureMethodsAbstractFromHtml(html: string): string | undefined {
@@ -24,14 +25,15 @@ export function extractNatureMethodsAbstractFromHtml(html: string): string | und
   return undefined;
 }
 
-/** Works for any nature.com article URL (Nature, Nature Methods, …). */
+/** Attach type metadata for digest skip and fill missing/teaser abstracts across Nature journals. */
 export async function enrichNatureMethodsPaper(paper: Paper): Promise<Paper> {
-  const existing = paper.abstract?.trim();
-  if (existing && !isNatureRssTeaserAbstract(existing)) return paper;
-
   const html = await fetchHtml(paper.url);
-  const abstract = extractNatureMethodsAbstractFromHtml(html);
-  if (!abstract) return paper;
+  const articleType = extractNatureDcType(html) ?? paper.articleType;
+  const existing = paper.abstract?.trim();
+  const abstract =
+    existing && !isNatureRssTeaserAbstract(existing)
+      ? paper.abstract
+      : extractNatureMethodsAbstractFromHtml(html) ?? paper.abstract;
 
-  return { ...paper, abstract };
+  return { ...paper, articleType, abstract };
 }
