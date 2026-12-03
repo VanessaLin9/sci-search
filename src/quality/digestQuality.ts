@@ -1,0 +1,225 @@
+import { visiblePapers } from "../domain/life-science/email/visibility.js";
+import {
+  describeLlmModelOutcome,
+  type LlmModelUsage,
+} from "../llm/llmModelUsage.js";
+import type { ProcessedPapersFile } from "../processedData.js";
+
+export type EmailOutcome =
+  | "pending"
+  | "sent"
+  | "skipped-empty"
+  | "failed"
+  | "dry-run";
+type Completion = { completed: number; total: number; percent: number | null };
+type ModelStatus = {
+  stage: string;
+  requested: number;
+  primarySucceeded?: number;
+  fallbackSucceeded?: number;
+  failed?: number;
+  primaryModel: string;
+  fallbackModel: string;
+};
+export type DigestQuality = {
+  reportDate: string;
+  status: "complete" | "attention";
+  issues: string[];
+  selected: { featured: number; overflow: number };
+  chinese: { featuredSummary: Completion; overflowTitle: Completion };
+  sources: {
+    known: boolean;
+    succeeded: number;
+    failed: string[];
+    unread: string[];
+  };
+  models: ModelStatus[];
+  email: EmailOutcome;
+};
+
+function completion(completed: number, total: number): Completion {
+  return {
+    completed,
+    total,
+    percent: total ? Math.round((completed / total) * 1000) / 10 : null,
+  };
+}
+
+/** Counts rendered fields, rather than assuming a successful process produced Chinese text. */
+export function buildDigestQuality(
+  input: Pick<
+    ProcessedPapersFile,
+    "reportDate" | "papers" | "routing" | "digest" | "sourceStatus"
+  >,
+  email: EmailOutcome = "pending",
+): DigestQuality {
+  const visible = visiblePapers(input.papers);
+  const featured = visible.filter((paper) => paper.featured);
+  const overflow = visible.filter((paper) => !paper.featured);
+  const chinese = {
+    featuredSummary: completion(
+      featured.filter((p) => p.summaryZh?.trim()).length,
+      featured.length,
+    ),
+    overflowTitle: completion(
+      overflow.filter((p) => p.titleZh?.trim()).length,
+      overflow.length,
+    ),
+  };
+  const sources = {
+    known: Boolean(input.sourceStatus?.length),
+    succeeded:
+      input.sourceStatus?.filter((s) => s.status === "succeeded").length ?? 0,
+    failed:
+      input.sourceStatus
+        ?.filter((s) => s.status === "failed")
+        .map((s) => s.sourceId) ?? [],
+    unread:
+      input.sourceStatus
+        ?.filter((s) => s.status === "not-attempted")
+        .map((s) => s.sourceId) ?? [],
+  };
+  const models: ModelStatus[] = [];
+  function addModel(
+    stage: string,
+    requested: number,
+    primarySucceeded: number | undefined,
+    fallbackSucceeded: number | undefined,
+    failed: number | undefined,
+    primary?: LlmModelUsage,
+    fallback?: LlmModelUsage,
+  ) {
+    if (requested <= 0) return;
+    models.push({
+      stage,
+      requested,
+      primarySucceeded,
+      fallbackSucceeded,
+      failed,
+      primaryModel: describeLlmModelOutcome(primary, primarySucceeded),
+      fallbackModel:
+        stage === "routing" || stage === "spatial"
+          ? "規則備援"
+          : describeLlmModelOutcome(fallback, fallbackSucceeded),
+    });
+  }
+  const r = input.routing;
+  if (r?.enabled) {
+    addModel(
+      "routing",
+      r.stats.llmClassified + r.stats.keywordFallbackClassified,
+      r.stats.llmClassified,
+      r.stats.keywordFallbackClassified,
+      undefined,
+      r.model,
+    );
+  }
+  const d = input.digest;
+  if (d) {
+    addModel(
+      "spatial",
+      Math.max(
+        d.tagging.llmClassified,
+        d.tagging.llmTagged + d.tagging.fallback,
+      ),
+      d.tagging.llmTagged,
+      d.tagging.fallback,
+      d.tagging.failures,
+      d.models?.spatial,
+    );
+    const s = d.summarize;
+    const sm = d.models?.summarize;
+    if (s)
+      addModel(
+        "summarize",
+        s.requested,
+        s.primarySucceeded ?? sm?.primary.succeeded,
+        s.fallbackSucceeded ?? sm?.fallback?.succeeded,
+        s.failed,
+        sm?.primary,
+        sm?.fallback,
+      );
+    const t = d.translate;
+    const tm = d.models?.translate;
+    if (t)
+      addModel(
+        "translate",
+        t.requested,
+        t.primarySucceeded ?? tm?.primarySucceeded,
+        t.fallbackSucceeded ?? tm?.fallback?.succeeded,
+        t.failed,
+        tm?.model,
+        tm?.fallback,
+      );
+  }
+  const issues: string[] = [];
+  if (!visible.length) issues.push("empty-digest");
+  if (Object.values(chinese).some((c) => c.completed < c.total))
+    issues.push("chinese-incomplete");
+  if (!sources.known) issues.push("source-status-unknown");
+  if (sources.failed.length) issues.push("source-failed");
+  if (sources.unread.length) issues.push("source-not-attempted");
+  if (models.some((m) => (m.fallbackSucceeded ?? 0) > 0))
+    issues.push("llm-fallback");
+  if (models.some((m) => (m.failed ?? 0) > 0)) issues.push("llm-failed");
+  if (
+    !d ||
+    !r ||
+    models.some(
+      (m) => m.primarySucceeded == null || m.fallbackSucceeded == null,
+    )
+  ) {
+    issues.push("llm-status-unknown");
+  }
+  if (email !== "sent") issues.push(`email-${email}`);
+  return {
+    reportDate: input.reportDate,
+    status: issues.length ? "attention" : "complete",
+    issues,
+    selected: { featured: featured.length, overflow: overflow.length },
+    chinese,
+    sources,
+    models,
+    email,
+  };
+}
+
+export function sourceQualityLines(
+  sources: DigestQuality["sources"],
+): string[] {
+  if (!sources.known)
+    return ["來源完整性未知：此檔案未記錄來源讀取狀態，不能確認已完整查遍。"];
+  return [
+    `來源讀取成功 ${sources.succeeded}；失敗 ${sources.failed.length}；未讀取 ${sources.unread.length}。`,
+    ...(sources.failed.length
+      ? [`來源失敗：${sources.failed.join("、")}`]
+      : []),
+    ...(sources.unread.length
+      ? [`未讀取來源：${sources.unread.join("、")}`]
+      : []),
+  ];
+}
+
+const EMAIL_LABELS: Record<EmailOutcome, string> = {
+  pending: "尚未寄送",
+  sent: "已寄（Resend 已接受，非收件確認）",
+  "skipped-empty": "因空信未寄",
+  failed: "寄送失敗",
+  "dry-run": "演練，未實際寄送",
+};
+export function digestQualityLines(quality: DigestQuality): string[] {
+  const count = (c: Completion) =>
+    `${c.completed}/${c.total}（${c.percent == null ? "不適用" : `${c.percent}%`}）`;
+  return [
+    `品質狀態：${quality.status === "complete" ? "完整" : "需注意"}；${quality.issues.join("、") || "無降級項目"}`,
+    `精選 ${quality.selected.featured} 篇；延伸 ${quality.selected.overflow} 篇`,
+    `精選中文摘要 summaryZh：${count(quality.chinese.featuredSummary)}`,
+    `延伸中文譯名 titleZh：${count(quality.chinese.overflowTitle)}`,
+    ...sourceQualityLines(quality.sources),
+    ...quality.models.map(
+      (m) =>
+        `${m.stage}：主成功 ${m.primarySucceeded ?? "未知"}/${m.requested}；備援 ${m.fallbackSucceeded ?? "未知"}；失敗 ${m.failed ?? "未知"}；主模型 ${m.primaryModel}；備援模型 ${m.fallbackModel}`,
+    ),
+    `寄送結果：${EMAIL_LABELS[quality.email]}`,
+  ];
+}

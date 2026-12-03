@@ -17,6 +17,8 @@ export type SendDigestEmailOptions = {
 };
 
 export type SendDigestEmailResult = {
+  status: "sent" | "dry-run" | "skipped-empty";
+  skipped?: "empty-digest";
   subject: string;
   to: string[];
   paperCount: number;
@@ -26,9 +28,21 @@ export type SendDigestEmailResult = {
 
 export async function sendDigestEmail(
   options: SendDigestEmailOptions,
+  sendEmail: typeof sendWithResend = sendWithResend,
 ): Promise<SendDigestEmailResult> {
-  const config = loadEmailConfig();
   const visibleCount = options.papers.filter(isVisibleInDigest).length;
+  // Skip before validating credentials or rendering: an empty day needs no email service.
+  if (visibleCount === 0) {
+    return {
+      status: "skipped-empty",
+      skipped: "empty-digest",
+      subject: "",
+      to: [],
+      paperCount: 0,
+      dryRun: Boolean(options.dryRun),
+    };
+  }
+  const config = loadEmailConfig();
   const subject = buildDigestSubject(
     options.reportDate,
     visibleCount,
@@ -46,6 +60,7 @@ export async function sendDigestEmail(
 
   if (options.dryRun) {
     return {
+      status: "dry-run",
       subject,
       to: config.to,
       paperCount: visibleCount,
@@ -53,9 +68,10 @@ export async function sendDigestEmail(
     };
   }
 
-  const { id } = await sendWithResend(config, { subject, html });
+  const { id } = await sendEmail(config, { subject, html });
 
   return {
+    status: "sent",
     subject,
     to: config.to,
     paperCount: visibleCount,

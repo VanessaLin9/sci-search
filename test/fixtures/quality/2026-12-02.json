@@ -1,0 +1,909 @@
+{
+  "reportDate": "2026-12-02",
+  "generatedAt": "2026-12-03T12:43:36.338Z",
+  "papers": [
+    {
+      "id": "10.1038/s41588-026-02836-z",
+      "title": "Multi-omics analysis of human bone marrow across fetal and adult stages informs strategies for in vitro B lymphopoiesis",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-02T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02836-z",
+      "sourceId": "nature-genetics",
+      "matchedKeywords": [
+        "single-cell",
+        "multi-omics",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "featured": true,
+      "summaryZh": "本研究建立了涵蓋人類全生命週期中免疫與基質細胞群、超過 150 萬個骨髓細胞的基因表現與染色質可及性單細胞圖譜。研究團隊整合此世代與公開資料集，解析了產前與成人 B 細胞淋巴球生成的內在與外在調節因子，並發現了具有白血病相關特徵的產前細胞。此外，此資料集亦為利用人類誘導性多能幹細胞生成 B 細胞前驅體的無飼養層（feeder-free）協定提供了重要資訊。這些活體內與體外圖譜為探討 B 細胞淋巴球生成及血液惡性腫瘤的分子特徵提供了重要資源。",
+      "titleZh": "人類骨髓在胎兒與成人階段的多體學分析為體外 B 細胞淋巴球生成策略提供資訊"
+    },
+    {
+      "id": "10.1038/s41588-026-02846-x",
+      "title": "Mapping whole-tissue spatial multi-omics at single-cell resolution with STEP",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-02T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02846-x",
+      "sourceId": "nature-genetics",
+      "matchedKeywords": [
+        "single-cell",
+        "multi-omics"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "featured": false,
+      "titleZh": "使用 STEP 以單細胞解析度繪製全組織空間多體學地圖"
+    },
+    {
+      "id": "10.1038/s41588-026-02858-7",
+      "title": "Mitochondrial mutation, drift and selection during human development and aging",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-02T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02858-7",
+      "sourceId": "nature-genetics",
+      "matchedKeywords": [
+        "single-cell",
+        "development",
+        "evolution",
+        "genome"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "featured": true,
+      "summaryZh": "本研究利用來自12名個體的4,049個單細胞衍生造血幹細胞與祖細胞群落，以及來自結腸、子宮內膜、支氣管上皮與淋巴球的3,831個基因體進行全基因體定序，探討粒線體在人體一生中的突變、漂變與選擇機制。研究發現點突變隨著年齡以線性速率累積，且多數組織的速率相近，而編碼變異在血球幹細胞中則展現出依賴異質性比例（heteroplasmy）的正向與負向選擇。這些發現揭示了粒線體基因體作為獨立且動態的演化系統，如何形塑異質性並可能對老化產生影響。",
+      "titleZh": "人類發育與老化過程中的粒線體突變、基因漂變與選擇"
+    },
+    {
+      "id": "10.1038/s41559-026-03252-6",
+      "title": "Climate shapes trait–phenology relationships across northern temperate plant communities",
+      "journal": "Nature Ecology & Evolution",
+      "publishedDate": "2026-12-02T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41559-026-03252-6",
+      "sourceId": "nature-ecology-evolution",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": true
+    },
+    {
+      "id": "10.1038/s41593-026-02541-4",
+      "title": "Science in the open: lessons from the FlyWire connectome",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-02T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02541-4",
+      "sourceId": "nature-neuroscience",
+      "matchedKeywords": [
+        "neuroscience"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "featured": true,
+      "summaryZh": "大型、具突觸解析度的連接體對神經科學發現具有變革性影響，考量到其所需的資源，開放共享至關重要。FlyWire 聯盟透過在完成與發表前即開放整個果蠅大腦的突觸接線圖供編輯與分析，展現了開放方法的強大力量。FlyWire 的模式同時讓該資源的使用者與創建者受益，並指出未來的工作應採用類似的社群導向方法。",
+      "titleZh": "開放科學：來自 FlyWire 連接體研究的經驗教訓"
+    },
+    {
+      "id": "10.1038/s41593-026-02513-8",
+      "title": "A slow-breathing state of immobility facilitates recovery from stress",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-02T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02513-8",
+      "sourceId": "nature-neuroscience",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": true,
+      "summaryZh": "本研究指出，小鼠在遠離危險後會進入一種慢呼吸的靜止狀態，能透過平衡累積的壓力來積極促進恢復。這種恢復狀態與快速學會的迴避反應不同，是逐漸發展出來的，且僅在環境中確認安全地點後才會被觀察到，並由海馬迴（hippocampus）對厭惡經驗的重新活化所支持。這項發現揭示了特定生理與神經機制在壓力恢復中的作用。",
+      "titleZh": "慢呼吸的靜止狀態有助於從壓力中恢復"
+    },
+    {
+      "id": "10.1371/journal.pbio.3004120",
+      "title": "The ferret higher visual cortex encodes different features of naturalistic motion in a temporally ordered sequence",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-02T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004120",
+      "sourceId": "plos-biology",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false,
+      "titleZh": "雪貂高等視覺皮質以時間順序序列編碼自然動態的不同特徵"
+    },
+    {
+      "id": "10.1371/journal.pbio.3004111",
+      "title": "High-frequency broadband activity in a distributed set of regions encodes subjective value and decision difficulty in the human brain",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-02T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004111",
+      "sourceId": "plos-biology",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false,
+      "titleZh": "人腦中一組分佈式區域的高頻寬頻活動編碼了主觀價值與決策難度"
+    },
+    {
+      "id": "10.1371/journal.pbio.3003844",
+      "title": "DNA-damaging bacteriocins from human gut Escherichia coli trigger prophage induction and promote lysogeny",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-02T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3003844",
+      "sourceId": "plos-biology",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false,
+      "titleZh": "來自人體腸道大腸桿菌的DNA損傷性細菌素會觸發前噬菌體誘導並促進溶原性"
+    },
+    {
+      "id": "10.64898/2026.11.30.770140",
+      "title": "High-Throughput Profiling Approach of Adaptive and Innate Immunity Cross-Talk Reveals Enhancers of Monocyte Priming",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770140v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "適應性與先天性免疫交互作用的高通量分析方法揭示了單核細胞啟動的增強子"
+    },
+    {
+      "id": "10.64898/2026.11.30.768367",
+      "title": "Identification of TAX1BP3 as an essential regulator of junctional complexes required for right ventricular development and arrhythmogenic cardiomyopathy",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.768367v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "鑑定 TAX1BP3 為右心室發育與心律不整性心肌病變所需的連接複合體之關鍵調節因子"
+    },
+    {
+      "id": "10.64898/2026.12.01.770521",
+      "title": "A colon epithelial regulatory atlas reveals candidate non-coding somatic drivers across 5224 colorectal cancer genomes",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.01.770521v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "cancer",
+        "genome"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "結腸上皮調節圖譜揭示了 5224 個大腸直腸癌基因組中的候選非編碼體細胞驅動因子"
+    },
+    {
+      "id": "10.64898/2026.11.30.769216",
+      "title": "Single-Cell RNA Sequencing of Muscle-Associated Cells in the Tail and Quadriceps of the Highly Regenerative Green Anole Lizard",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.769216v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "scRNA-seq",
+        "evolution"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "高度再生能力綠安樂蜥尾部與股四頭肌肌肉相關細胞的單細胞 RNA 定序"
+    },
+    {
+      "id": "10.64898/2026.11.30.770350",
+      "title": "CARVE: State-Aware Single-Cell eQTL Mapping Guides Cell-Type Resolution in the Human Prefrontal Cortex",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770350v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "CARVE：狀態感知單細胞eQTL對應引導人類前額葉皮質的細胞類型解析"
+    },
+    {
+      "id": "10.64898/2026.11.24.769075",
+      "title": "Multi-level Prediction and Landscape Characterization of Human γδ T Cells Across Single-Cell and Spatial Transcriptomic Atlases",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.769075v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "spatial transcriptomics",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "跨單細胞與空間轉錄體圖譜的人類γδ T細胞多層次預測與景觀特徵化"
+    },
+    {
+      "id": "10.64898/2026.12.01.770660",
+      "title": "Towards automated development of computational biology methods",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.01.770660v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "biology",
+        "development",
+        "genome"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "邁向計算生物學方法的自動化開發"
+    },
+    {
+      "id": "10.64898/2026.11.30.770329",
+      "title": "Capabilities and limitations of methods for clonal and phylogenetic inference from single-cell DNA sequencing data",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770329v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "cancer",
+        "evolution"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "從單細胞DNA定序資料進行株系與系統發生推論之方法的能力與限制"
+    },
+    {
+      "id": "10.64898/2026.12.01.770668",
+      "title": "Imputing transcriptome-wide CRISPR perturbation responses from small gene panels",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.01.770668v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "CRISPR",
+        "genome"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "從小型基因組推測全轉錄體CRISPR干擾反應"
+    },
+    {
+      "id": "10.1101/2025.04.08.647764",
+      "title": "EasyDecon: Efficient Cell Type Mapping for High-Definition Spatial Transcriptomic Data",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.1101/2025.04.08.647764v5",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "spatial transcriptomics",
+        "Xenium",
+        "Visium"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "EasyDecon：高解析度空間轉錄體資料之高效細胞類型對應"
+    },
+    {
+      "id": "10.64898/2026.12.01.770639",
+      "title": "A heart cell atlas reveals cell-type diversity enabling prediction of disease severity and drug response",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.01.770639v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "single-nucleus",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "心臟細胞圖譜揭示細胞類型多樣性以預測疾病嚴重度與藥物反應"
+    },
+    {
+      "id": "10.64898/2026.12.02.770721",
+      "title": "What is a cell state? A Schrödinger-inspired cell state language for foundation models of life",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.02.770721v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "Perturb-seq"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false,
+      "titleZh": "什麼是細胞狀態？適用於生命基礎模型的薛丁格啟發式細胞狀態語言"
+    },
+    {
+      "id": "10.64898/2026.12.02.770478",
+      "title": "A single-molecule atlas of human mitochondrial RNA processing and modification across 15 tissues.",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.02.770478v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "multi-omics"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.09.10.750561",
+      "title": "RamiGlyph: Self-Supervised Learning for Quantifying Continuous 3D Microglial Morphological Variation",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.09.10.750561v2",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.11.30.769898",
+      "title": "Sampling-Calibrated Adjustment of Perturbation Effects harmonizes Perturb-Seq datasets and improves Virtual Cell models",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.769898v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "Perturb-seq",
+        "CRISPR"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.11.30.770318",
+      "title": "Cell type identity across human tissues at the gene, network and cell level",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770318v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.11.30.770045",
+      "title": "Genotype-informed spatial profiling reveals immune escape in myelofibrosis",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770045v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.11.30.770196",
+      "title": "Exploiting apoptotic vulnerabilities in lung cancer cells during KIF11 inhibition",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770196v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "multi-omics",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.11.30.770186",
+      "title": "Repeat Element Dysregulation Induces CD8+ T cell Dysfunctional States in Cancer",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770186v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "cancer",
+        "genome"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.11.30.768814",
+      "title": "SPP1 mediates cisplatin resistance in Basal/Squamous urothelial cancer cells via alphaV-integrin",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.768814v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.11.23.768752",
+      "title": "FN1 is produced by cancer-associated fibroblasts and carries no immune-exclusion signal beyond the collagen program: a two-cohort single-cell re-examination in non-small cell lung cancer",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.23.768752v2",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.11.30.770377",
+      "title": "Longitudinal scRNAseq-derived tumor and immune cell state alterations define Ewing sarcoma heterogeneity",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770377v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.11.30.770151",
+      "title": "Multi-omic characterisation of the prognostically significant signet ring cell state in Oesophageal Adenocarcinoma",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.30.770151v1",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-nucleus",
+        "spatial transcriptomics",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.05.22.726988",
+      "title": "Spatially-Resolved Multiomic Atlas of Leiomyosarcoma Identifies Two Clinically Relevant Epigenetically-Driven Cell States",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.05.22.726988v2",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-nucleus",
+        "spatial transcriptomics"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.10.07.757165",
+      "title": "Tumour-stroma signaling drives a reversible program with neural-like features in cancer-associated fibroblasts",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.07.757165v2",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.08.06.743042",
+      "title": "Nrl expression and promoter activity in developing cone photoreceptors",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-02",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.08.06.743042v2",
+      "sourceId": "biorxiv",
+      "matchedKeywords": [
+        "single cell",
+        "development",
+        "evolution"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "featured": false
+    },
+    {
+      "id": "10.1038/d41586-026-03917-z",
+      "title": "‘We are very scared right now’ — super El Niño linked to mass animal die-offs",
+      "journal": "Nature",
+      "publishedDate": "2026-12-02T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/d41586-026-03917-z",
+      "sourceId": "nature",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": true
+    },
+    {
+      "id": "10.1038/d41586-026-03613-y",
+      "title": "Clinical trials happen where the resources are, not where the diseases are",
+      "journal": "Nature",
+      "publishedDate": "2026-12-02T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/d41586-026-03613-y",
+      "sourceId": "nature",
+      "matchedKeywords": [
+        "development"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "featured": true,
+      "summaryZh": "本研究指出，臨床試驗的參與情形偏向高所得國家。這種現象影響了研究結果的普遍適用性、健康權益以及研究系統的發展。了解此一偏誤有助於改善全球臨床試驗的資源分配與公平性。",
+      "titleZh": "臨床試驗集中於資源豐富地區而非疾病好發地"
+    },
+    {
+      "id": "10.1038/s41586-026-11358-x",
+      "title": "Fungal–bacterial cooperation secures plant growth under nitrogen limitation",
+      "journal": "Nature",
+      "publishedDate": "2026-12-02T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41586-026-11358-x",
+      "sourceId": "nature",
+      "matchedKeywords": [
+        "development"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "featured": true,
+      "summaryZh": "本研究揭示了一種由根部內生菌 Colletotrichum tofieldiae 所協調的三方共生策略，能在氮貧乏的條件下促進多種植物的生長。研究顯示，此真菌能透過特定的硝酸鹽同化調節因子直接轉移氮，並增強植物自身的硝酸鹽吸收。同時，植物生長促進細菌 Paraburkholderia monticola 透過降解胺基酸來增強氮獲取，並與真菌相互限制彼此的根部定殖以維持夥伴關係的穩定。這些發現揭示了跨界的多重生物交互作用，有助於未來開發減少化學氮肥依賴的微生物接種劑。",
+      "titleZh": "真菌與細菌的合作在氮限制下確保植物生長"
+    },
+    {
+      "id": "10.1038/s41586-026-11356-z",
+      "title": "Expanding the lexicon of composite elements in the gene regulatory code",
+      "journal": "Nature",
+      "publishedDate": "2026-12-02T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41586-026-11356-z",
+      "sourceId": "nature",
+      "matchedKeywords": [
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "featured": true,
+      "summaryZh": "本研究結合基因體規模的計算發現與客製化大規模平行報導基因檢定，顯示複合元件構成基因調控密碼中廣泛且具細胞特異性的更高層級詞彙庫。研究團隊開發名為 GRACE 的深度學習模型，能學習此複合元件詞彙庫並預測未包含在實驗設計中的變異與替代構型之活性。這項擴展的詞彙庫有助於實現考量複合元件的預測，並對與疾病相關的非編碼變異進行機制判讀。",
+      "titleZh": "擴展基因調控密碼中複合元件的詞彙庫"
+    },
+    {
+      "id": "10.1038/s41586-026-11357-y",
+      "title": "Condensate dynamics drive adaptive METTL3 inhibitor resistance",
+      "journal": "Nature",
+      "publishedDate": "2026-12-02T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41586-026-11357-y",
+      "sourceId": "nature",
+      "matchedKeywords": [
+        "cancer",
+        "CRISPR",
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "featured": true,
+      "summaryZh": "本研究探討細胞對 RNA 甲基轉移酶 METTL3 催化抑制的動態反應機制，並指出核內 m6A 讀取蛋白 YTHDC1 是決定 METTL3 抑制劑反應的關鍵因素。研究發現，YTHDC1 的缺失會顯著提高癌細胞對 METTL3 抑制的敏感性，而其過度表達則會賦予抗藥性；阻斷 METTL3 催化會降低敏感性癌症模型和患者樣本中 YTHDC1 凝聚體的生物物理動態。結合多項定序與蛋白質體學分析顯示，細胞能透過殘餘的 m6A、增強的 YTHDC1 結合以及 YTHDC1 驅動的基因表現恢復來因應 METTL3 抑制。這些發現揭示了 m6A 機制的適應性重組，並指出 YTHDC1 路徑及其凝聚體狀態可作為 METTL3 標靶癌症的潛在生物標記與增強治療療效的策略。",
+      "titleZh": "凝聚體動態驅動適應性 METTL3 抑制劑抗藥性"
+    },
+    {
+      "id": "10.1126/sciadv.ady1529",
+      "title": "High-throughput antibody screening with high-quality factor nanophotonics and bioprinting",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.ady1529?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false
+    },
+    {
+      "id": "10.1126/sciadv.aee6869",
+      "title": "Prebiotic-microalgal bio-robot capable of precision intestinal braking and retention for targeted therapy of inflammatory bowel disease",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aee6869?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false
+    },
+    {
+      "id": "10.1126/sciadv.aeg4021",
+      "title": "A reversible surface engineering strategy for converting biomass into strong and tough structural materials",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeg4021?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": true,
+      "summaryZh": "本研究開發了一種可逆的表面工程策略，透過順丁烯二酸酐進行酯化反應與鹼性皂化反應，解決了木質纖維素奈米纖維（LCNFs）在脫水與解纖之間的長期矛盾。此方法能將木材廢料快速升級回收為緻密的木質纖維素結構材料（LCSM）。LCSM具備層狀結構以及能與塑膠競爭的機械性能，包含高抗拉強度、抗彎強度、邵氏硬度與斷裂韌性。此外，與常見塑膠相比，LCSM展現出更優異的熱穩定性、阻燃性、可回收性、生物降解性以及降低對環境的影響。",
+      "titleZh": "一種可逆表面工程策略，可將生質物轉化為堅固且具韌性的結構材料"
+    },
+    {
+      "id": "10.1126/sciadv.aeh8250",
+      "title": "Dopamine D2 autoreceptors gate cocaine abuse vulnerability with discriminative marker of risk",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeh8250?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false
+    },
+    {
+      "id": "10.1126/sciadv.aei0163",
+      "title": "The CUTIN SYNTHASE enzyme family mediates an ancestral and conserved polymerization mechanism for cuticle formation in land plants",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aei0163?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [
+        "development",
+        "evolution"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "featured": false
+    },
+    {
+      "id": "10.1126/sciadv.aei2225",
+      "title": "Molecular insights into vectorial phosphorylation–coupled sugar transport in the bacterial phosphotransferase system",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aei2225?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false
+    },
+    {
+      "id": "10.1126/sciadv.aei3782",
+      "title": "Water stress adaptive responses in plants require movement of ABA and abscisic aldehyde from vascular to target tissues",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aei3782?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false
+    },
+    {
+      "id": "10.1126/sciadv.aej1399",
+      "title": "Bead-on-string nonmetallic nanoprobes with enhanced magnetic resonance imaging sensitivity for imaging-guided therapy of colitis",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aej1399?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false
+    },
+    {
+      "id": "10.1126/sciadv.aej7778",
+      "title": "Ultrasound-controlled nanohybrid probiotic alleviates T cell exhaustion and metabolic dysfunction for synergistic immunotherapy",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aej7778?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [
+        "cancer"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "featured": false
+    },
+    {
+      "id": "10.1126/sciadv.aek3272",
+      "title": "SIX6OS1 couples synapsis extension and crossover designation in mice",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aek3272?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false
+    },
+    {
+      "id": "10.1126/sciadv.aek5915",
+      "title": "Targeting the adverse effects of nuclear caspase-8 breaks chemoresistance of malignant melanoma",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aek5915?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false
+    },
+    {
+      "id": "10.1126/sciadv.aed1877",
+      "title": "Household confinement of primates as a major driver of potential bidirectional malaria transmission in Gabon: A risk for emergence",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aed1877?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false,
+      "titleZh": "加彭靈 primate 家戶囚禁為潛在雙向瘧疾傳播的主要驅動因素：一項群聚感染風險"
+    },
+    {
+      "id": "10.1126/sciadv.aee1273",
+      "title": "Physiological mechanisms driving the global distribution of N2 fixation activity by UCYN-A",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aee1273?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "featured": false,
+      "titleZh": "驅動 UCYN-A 固氮活性全球分佈的生理機制"
+    },
+    {
+      "id": "10.1126/sciadv.aeg6821",
+      "title": "CXCL14 orchestrates astrocyte-microglia cross-talk to promote amyloid plaque clearance in Alzheimer’s disease",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-02T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeg6821?af=R",
+      "sourceId": "science-advances",
+      "matchedKeywords": [
+        "single-nucleus"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "featured": true,
+      "summaryZh": "本研究探討了阿茲海默症（AD）中促成有益小膠質細胞反應的內生性信號，並識別出由星形膠質細胞產生的趨化因子 CXCL14。分析人類和小鼠的定序數據顯示，星形膠質細胞的 CXCL14 在 AD 進展過程中全面減少，但仍有部分表現 CXCL14 的星形膠質細胞持續存在並在類澱粉蛋白斑塊周圍聚集。透過在 5xFAD 小鼠模型中過度表現星形膠質細胞來源的 CXCL14，研究發現其能減少早期類澱粉蛋白斑塊負擔並增加小膠質細胞對斑塊的包圍。單核 RNA 定序與體外實驗進一步證實，CXCL14 透過與受體 CXCR4 作用，直接增強小膠質細胞的遷移與吞噬作用，同時抑制慢性干擾素信號。這些發現闡明了 CXCL14-CXCR4 信號軸能促進保護性的小膠質細胞功能並清除類澱粉蛋白斑塊。",
+      "titleZh": "CXCL14 調控星形膠質細胞與小膠質細胞的訊息傳遞以促進阿茲海默症中的類澱粉蛋白斑塊清除"
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 123,
+      "passedByScope": 35,
+      "llmClassified": 0,
+      "llmYes": 0,
+      "llmNotSure": 0,
+      "llmNo": 0,
+      "keywordFallbackClassified": 88,
+      "keywordFallbackYes": 29,
+      "keywordFallbackNo": 59,
+      "included": 64,
+      "excluded": 59
+    },
+    "model": {
+      "requested": "meta/muse-glimmer-30b"
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "threshold": 0.75,
+      "llmClassified": 28,
+      "llmTagged": 0,
+      "llmLineA": 0,
+      "llmLineB": 0,
+      "fallback": 28,
+      "fallbackLineA": 4,
+      "fallbackLineB": 24,
+      "failures": 28
+    },
+    "selection": {
+      "total": 54,
+      "candidates": 54,
+      "featured": 12,
+      "overflow": 42,
+      "lineA": 4,
+      "lineB": 24,
+      "preprint": 26,
+      "skip": 0,
+      "featuredLineA": 3,
+      "featuredLineB": 9,
+      "featuredPreprint": 0,
+      "overflowLineA": 1,
+      "overflowLineB": 15,
+      "overflowPreprint": 26
+    },
+    "summarize": {
+      "requested": 12,
+      "llmSummarized": 10,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 10,
+      "failed": 2
+    },
+    "translate": {
+      "requested": 42,
+      "llmTranslated": 18,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 18,
+      "failed": 24
+    },
+    "models": {
+      "spatial": {
+        "requested": "meta/muse-glimmer-30b",
+        "llmTagged": 0
+      },
+      "summarize": {
+        "requested": 12,
+        "failed": 2,
+        "primary": {
+          "requested": "meta/muse-glimmer-30b",
+          "succeeded": 0
+        },
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 10
+        }
+      },
+      "translate": {
+        "requested": 42,
+        "succeeded": 18,
+        "failed": 24,
+        "model": {
+          "requested": "meta/muse-glimmer-30b"
+        },
+        "primarySucceeded": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 18
+        }
+      }
+    }
+  }
+}
