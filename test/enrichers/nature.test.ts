@@ -36,6 +36,20 @@ test("Nature family attaches Comment type without an HTML abstract and leaves sk
   assert.equal(shouldSkipForDigest(enriched), true);
 });
 
+test("Nature family retains news dc.type for digest skip instead of dropping it during enrichment", async () => {
+  for (const articleType of ["News", "News And Views", " NEWS  AND  VIEWS ", "News Feature"]) {
+    const paper = naturePaper({ id: "news-type", abstract: "An existing usable abstract." });
+    const enriched = await enrichNatureMethodsPaper(
+      paper,
+      async () => `<meta name="dc.type" content="${articleType}">`,
+    );
+    assert.ok(enriched);
+    assert.equal(enriched.articleType, articleType.trim());
+    assert.equal(enriched.abstract, paper.abstract);
+    assert.equal(shouldSkipForDigest(enriched), true);
+  }
+});
+
 test("Nature family fills missing and teaser abstracts alongside articleType", async (t) => {
   mockHtml(t, `
     <meta name="dc.type" content="OriginalPaper">
@@ -378,7 +392,11 @@ test("Nature main preserves type gating before Crossref fallback", async (t) => 
     undefined,
     "",
     "Editorial",
+    "News",
     "News & Views",
+    "News And Views",
+    "NEWS  AND  VIEWS",
+    "News Feature",
     "Author Correction",
   ]) {
     const result = await enrichNatureMainPaper(

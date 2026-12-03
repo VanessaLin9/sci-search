@@ -1,27 +1,9 @@
+import {
+  isExcludedArticleType,
+  normalizeArticleType,
+} from "../articleTypes.js";
 import { isPreprintSource } from "../sources.js";
 import type { PaperSection } from "../types.js";
-
-/** dc.type / articleType values treated as non-research（對齊 nature-main enrich 排除清單）。 */
-const EXCLUDED_ARTICLE_TYPES = new Set(
-  [
-    "Book Review",
-    "Nature Podcast",
-    "Nature Careers Podcast",
-    "Futures",
-    "Editorial",
-    "Comment",
-    "World View",
-    "Career Column",
-    "Books & Arts",
-    "Outlook",
-    "News & Views",
-    "News Feature",
-    "Publisher Correction",
-    "Author Correction",
-    "Corrigendum",
-    "Erratum",
-  ].map((value) => value.toLowerCase()),
-);
 
 const TITLE_NON_RESEARCH =
   /^(editorial(\s+note)?|author correction|publisher correction|corrigendum|erratum|obituary|reply to)\b/i;
@@ -29,6 +11,11 @@ const TITLE_NON_RESEARCH =
 const TITLE_CAREER_ADVICE = /\b(trainee advice|career advice|career column)\b/i;
 
 const OBITUARY_YEARS = /\(\d{4}\s*[–-]\s*\d{4}\)\s*$/;
+
+// Full-title news roundups observed on 2026-12-01 and 2026-11-10.
+// Apply only to typeless Nature-family items; a DOI prefix alone is not a news signal.
+const NATURE_NEWS_ROUNDUP =
+  /^(top\s+ten\s+news\s+stories\s+in\s+\d{4}|biotech\s+news\s+from\s+around\s+the\s+world)$/i;
 
 export type DigestSkipInput = {
   title: string;
@@ -48,9 +35,16 @@ export function shouldSkipForDigest(paper: DigestSkipInput): boolean {
   if (isPreprintSource(paper.sourceId)) return false;
 
   const title = paper.title.trim();
-  const articleType = paper.articleType?.trim().toLowerCase() ?? "";
 
-  if (articleType && EXCLUDED_ARTICLE_TYPES.has(articleType)) {
+  if (isExcludedArticleType(paper.articleType)) {
+    return true;
+  }
+
+  if (
+    !normalizeArticleType(paper.articleType) &&
+    (paper.sourceId === "nature" || paper.sourceId.startsWith("nature-")) &&
+    NATURE_NEWS_ROUNDUP.test(title)
+  ) {
     return true;
   }
 
