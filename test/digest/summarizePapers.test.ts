@@ -175,6 +175,223 @@ after(() => {
 });
 
 describe("summarizeFeaturedPapers dual-model fallback", () => {
+  for (const fixture of [
+    { date: "12/02", missing: 2, primaryStatus: 410 },
+    { date: "11/12", missing: 9, primaryStatus: 404 },
+  ]) {
+    for (const recovers of [true, false]) {
+      test(`${fixture.date}: ${fixture.missing}/12 fallback 503s ${recovers ? "recover" : "remain visible"} without redoing successes`, async (t) => {
+        const clock = createFakeClock();
+        const papers = Array.from({ length: 12 }, (_, i) =>
+          featuredPaper(`p${i}`),
+        );
+        const missingIds = papers
+          .slice(0, fixture.missing)
+          .map((paper) => paper.id);
+        const fallbackCalls = new Map<string, number>();
+        const { requests } = installSummarizeFetch((request) => {
+          if (request.model === "primary-model") {
+            return httpError(
+              fixture.primaryStatus,
+              "primary endpoint unavailable",
+            );
+          }
+          const calls = (fallbackCalls.get(request.paperId) ?? 0) + 1;
+          fallbackCalls.set(request.paperId, calls);
+          if (
+            missingIds.includes(request.paperId) &&
+            (calls === 1 || !recovers)
+          ) {
+            return httpError(503, "fallback temporarily unavailable");
+          }
+          return jsonOk(request.paperId, request.model);
+        });
+        const logs: string[] = [];
+        t.mock.method(console, "log", (...args: unknown[]) =>
+          logs.push(args.join(" ")),
+        );
+
+        const result = await summarizeFeaturedPapers({
+          papers,
+          scopeBySourceId,
+          config: digestConfig({
+            summarizeConcurrency: 1,
+            summarizeFallbackConcurrency: 1,
+          }),
+          clock,
+          jitterMs: () => 0,
+        });
+
+        assert.equal(
+          requests.filter((request) => request.model === "primary-model")
+            .length,
+          12,
+        );
+        for (const paper of papers) {
+          assert.equal(
+            fallbackCalls.get(paper.id),
+            missingIds.includes(paper.id) ? 2 : 1,
+          );
+          if (recovers || !missingIds.includes(paper.id)) {
+            assert.deepEqual(result.fieldsById.get(paper.id), {
+              titleZh: `繁中標題 ${paper.id}`,
+              summaryZh: `繁中摘要 ${paper.id}`,
+              topicTags: ["tag-a", "tag-b"],
+            });
+          } else {
+            assert.equal(result.fieldsById.has(paper.id), false);
+          }
+        }
+        assert.deepEqual(
+          clock.sleeps,
+          missingIds.map(() => 1_000),
+        );
+        assert.equal(result.stats.failed, recovers ? 0 : fixture.missing);
+        assert.equal(
+          result.stats.fallbackSucceeded,
+          recovers ? 12 : 12 - fixture.missing,
+        );
+        assert.equal(
+          result.models.fallback?.succeeded,
+          result.stats.fallbackSucceeded,
+        );
+        assert.match(
+          logs.join("\n"),
+          /transient failure kind=server_error status=503/,
+        );
+        const warning = logs.find((line) =>
+          line.includes("WARNING chinese_incomplete"),
+        );
+        if (recovers) {
+          assert.equal(warning, undefined);
+        } else {
+          assert.ok(
+            warning?.includes(
+              `failed=${fixture.missing} ids=${JSON.stringify(missingIds)}`,
+            ),
+          );
+        }
+      });
+    }
+  }
+
+  test("503 recovery preserves primary success and only retries the failed fallback paper", async () => {
+    const { requests } = installSummarizeFetch((request, index) => {
+      if (request.paperId === "good") return jsonOk("good", request.model);
+      if (request.model === "primary-model") return httpError(410, "gone");
+      return index === 2
+        ? httpError(503, "unavailable")
+        : jsonOk("missing", request.model);
+    });
+    const result = await summarizeFeaturedPapers({
+      papers: [featuredPaper("good"), featuredPaper("missing")],
+      scopeBySourceId,
+      config: digestConfig({ summarizeConcurrency: 1 }),
+      clock: createFakeClock(),
+      jitterMs: () => 0,
+    });
+    assert.deepEqual(
+      requests.map((r) => [r.paperId, r.model]),
+      [
+        ["good", "primary-model"],
+        ["missing", "primary-model"],
+        ["missing", "gemini-3.5-flash-lite"],
+        ["missing", "gemini-3.5-flash-lite"],
+      ],
+    );
+    assert.equal(result.fieldsById.get("good")?.summaryZh, "繁中摘要 good");
+    assert.equal(
+      result.fieldsById.get("missing")?.summaryZh,
+      "繁中摘要 missing",
+    );
+    assert.equal(result.stats.failed, 0);
+  });
+
+  test("permanent fallback 410 and malformed output are not retried", async () => {
+    for (const malformed of [false, true]) {
+      const clock = createFakeClock();
+      const { requests } = installSummarizeFetch((request) => {
+        if (request.model === "primary-model" || !malformed)
+          return httpError(410, "gone");
+        return new Response(
+          JSON.stringify(chatCompletion("not json", request.model)),
+          {
+            status: 200,
+            headers: { "content-type": "application/json" },
+          },
+        );
+      });
+      const result = await summarizeFeaturedPapers({
+        papers: [featuredPaper("missing")],
+        scopeBySourceId,
+        config: digestConfig(),
+        clock,
+      });
+      assert.equal(requests.length, 2);
+      assert.deepEqual(clock.sleeps, []);
+      assert.equal(result.stats.failed, 1);
+    }
+  });
+
+  test("fallback 503 retry is skipped when wait plus useful request exceeds shared budget", async (t) => {
+    const clock = createFakeClock();
+    const logs: string[] = [];
+    t.mock.method(console, "log", (...args: unknown[]) =>
+      logs.push(args.join(" ")),
+    );
+    const { requests } = installSummarizeFetch((request) => {
+      if (request.model === "primary-model") return httpError(410, "gone");
+      clock.advance(1_001);
+      return httpError(503, "unavailable");
+    });
+    const result = await summarizeFeaturedPapers({
+      papers: [featuredPaper("missing")],
+      scopeBySourceId,
+      config: digestConfig({ summarizeStageBudgetMs: 3_000 }),
+      clock,
+      jitterMs: () => 0,
+    });
+    assert.equal(requests.length, 2);
+    assert.deepEqual(clock.sleeps, []);
+    assert.equal(result.stats.failed, 1);
+    assert.match(
+      logs.join("\n"),
+      /transient retry skipped · reason=budget_exhausted/,
+    );
+    assert.match(
+      logs.join("\n"),
+      /WARNING chinese_incomplete stage=summarize failed=1 ids=\["missing"\]/,
+    );
+  });
+
+  test("fallback retry timeout is clipped to the shared time left after request and backoff", async (t) => {
+    const clock = createFakeClock();
+    const logs: string[] = [];
+    t.mock.method(console, "log", (...args: unknown[]) =>
+      logs.push(args.join(" ")),
+    );
+    const { requests } = installSummarizeFetch((request, index) => {
+      if (index === 0) return httpError(410, "gone");
+      if (index === 1) {
+        clock.advance(500);
+        return httpError(503, "unavailable");
+      }
+      return jsonOk(request.paperId, request.model);
+    });
+    const result = await summarizeFeaturedPapers({
+      papers: [featuredPaper("missing")],
+      scopeBySourceId,
+      config: digestConfig({ summarizeStageBudgetMs: 3_000 }),
+      clock,
+      jitterMs: () => 0,
+    });
+    assert.equal(requests.length, 3);
+    assert.equal(result.stats.failed, 0);
+    assert.match(
+      logs.join("\n"),
+      /transient-retry.*HTTP create.*timeout=1500ms/,
+    );
+  });
   test("primary success keeps fields and does not call fallback", async () => {
     const paper = featuredPaper("p1");
     const { requests } = installSummarizeFetch((request) => jsonOk(request.paperId, request.model));

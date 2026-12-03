@@ -6,6 +6,7 @@ import { resetDigestLlmClientCache } from "../../src/digest/digestLlmClient.js";
 import { translateOverflowTitles } from "../../src/digest/translateTitles.js";
 import type { ClassifiedPaper } from "../../src/types.js";
 import { installPipelineTestEnv } from "../helpers/pipelineTestEnv.js";
+import { createFakeClock } from "../routing/helpers/fakeClock.js";
 
 type RequestRecord = {
   model: string;
@@ -149,6 +150,219 @@ after(() => {
 });
 
 describe("translateOverflowTitles fallback", () => {
+  for (const fixture of [
+    { date: "12/02", total: 42, missing: 24, batchSize: 8, primaryStatus: 410 },
+    { date: "11/12", total: 26, missing: 18, batchSize: 6, primaryStatus: 404 },
+  ]) {
+    for (const recovers of [true, false]) {
+      test(`${fixture.date}: ${fixture.missing}/${fixture.total} fallback title 503s ${recovers ? "recover" : "remain visible"}`, async (t) => {
+        const clock = createFakeClock();
+        const papers = Array.from({ length: fixture.total }, (_, i) =>
+          overflowPaper(`p${i}`),
+        );
+        const missingIds = papers
+          .slice(0, fixture.missing)
+          .map((paper) => paper.id);
+        const fallbackCalls = new Map<string, number>();
+        const { requests } = installTranslateFetch((request) => {
+          if (request.model === "primary-model")
+            return httpError(fixture.primaryStatus);
+          for (const id of request.paperIds)
+            fallbackCalls.set(id, (fallbackCalls.get(id) ?? 0) + 1);
+          if (
+            missingIds.includes(request.paperIds[0]!) &&
+            (fallbackCalls.get(request.paperIds[0]!) === 1 || !recovers)
+          )
+            return httpError(503);
+          return jsonOk(request.paperIds, request.model);
+        });
+        const logs: string[] = [];
+        t.mock.method(console, "log", (...args: unknown[]) =>
+          logs.push(args.join(" ")),
+        );
+        const result = await translateOverflowTitles({
+          papers,
+          config: digestConfig({ maxPapersPerBatch: fixture.batchSize }),
+          clock,
+          jitterMs: () => 0,
+        });
+
+        assert.equal(
+          requests.filter((request) => request.model === "primary-model")
+            .length,
+          Math.ceil(fixture.total / fixture.batchSize),
+        );
+        for (const paper of papers) {
+          assert.equal(
+            fallbackCalls.get(paper.id),
+            missingIds.includes(paper.id) ? 2 : 1,
+          );
+          assert.equal(
+            result.titleZhById.get(paper.id),
+            recovers || !missingIds.includes(paper.id)
+              ? `繁中標題 ${paper.id}`
+              : undefined,
+          );
+        }
+        assert.deepEqual(clock.sleeps, [1_000, 1_000, 1_000]);
+        assert.equal(result.stats.failed, recovers ? 0 : fixture.missing);
+        assert.equal(
+          result.stats.fallbackSucceeded,
+          recovers ? fixture.total : fixture.total - fixture.missing,
+        );
+        assert.equal(
+          result.models.fallback?.succeeded,
+          result.stats.fallbackSucceeded,
+        );
+        assert.match(
+          logs.join("\n"),
+          /transient failure kind=server_error status=503/,
+        );
+        const warning = logs.find((line) =>
+          line.includes("WARNING chinese_incomplete"),
+        );
+        if (recovers) assert.equal(warning, undefined);
+        else
+          assert.ok(
+            warning?.includes(
+              `failed=${fixture.missing} ids=${JSON.stringify(missingIds)}`,
+            ),
+          );
+      });
+    }
+  }
+
+  test("fallback 503 recovery preserves primary titles and only requests missing ids", async () => {
+    const { requests } = installTranslateFetch((request, index) => {
+      if (index === 0) return jsonOk(["good"], request.model);
+      if (index === 1) return httpError(503);
+      return jsonOk(request.paperIds, request.model);
+    });
+    const clock = createFakeClock();
+    const result = await translateOverflowTitles({
+      papers: [overflowPaper("good"), overflowPaper("missing")],
+      config: digestConfig(),
+      clock,
+      jitterMs: () => 0,
+    });
+    assert.deepEqual(
+      requests.map((request) => request.paperIds),
+      [["good", "missing"], ["missing"], ["missing"]],
+    );
+    assert.equal(result.titleZhById.get("good"), "繁中標題 good");
+    assert.equal(result.titleZhById.get("missing"), "繁中標題 missing");
+    assert.equal(result.stats.primarySucceeded, 1);
+    assert.equal(result.stats.fallbackSucceeded, 1);
+    assert.equal(result.stats.failed, 0);
+    assert.deepEqual(clock.sleeps, [1_000]);
+  });
+
+  test("partial fallback recovery keeps valid titles without retrying malformed or missing rows", async () => {
+    const { requests } = installTranslateFetch((request, index) => {
+      if (index === 0) return jsonOk(["primary-good"], request.model);
+      if (index === 1) return httpError(503);
+      return jsonOk(["fallback-good"], request.model);
+    });
+    const result = await translateOverflowTitles({
+      papers: [
+        overflowPaper("primary-good"),
+        overflowPaper("fallback-good"),
+        overflowPaper("missing"),
+      ],
+      config: digestConfig(),
+      clock: createFakeClock(),
+      jitterMs: () => 0,
+    });
+    assert.deepEqual(
+      requests.map((request) => request.paperIds),
+      [
+        ["primary-good", "fallback-good", "missing"],
+        ["fallback-good", "missing"],
+        ["fallback-good", "missing"],
+      ],
+    );
+    assert.equal(
+      result.titleZhById.get("primary-good"),
+      "繁中標題 primary-good",
+    );
+    assert.equal(
+      result.titleZhById.get("fallback-good"),
+      "繁中標題 fallback-good",
+    );
+    assert.equal(result.stats.llmTranslated, 2);
+    assert.equal(result.stats.failed, 1);
+  });
+
+  test("410 on both endpoints is not retried", async () => {
+    const { requests } = installTranslateFetch(() => httpError(410));
+    const clock = createFakeClock();
+    const result = await translateOverflowTitles({
+      papers: [overflowPaper("missing")],
+      config: digestConfig(),
+      clock,
+    });
+    assert.equal(requests.length, 2);
+    assert.deepEqual(clock.sleeps, []);
+    assert.equal(result.stats.failed, 1);
+  });
+
+  test("budget covers all batches and skips retry and later HTTP when exhausted", async (t) => {
+    const clock = createFakeClock();
+    const logs: string[] = [];
+    t.mock.method(console, "log", (...args: unknown[]) =>
+      logs.push(args.join(" ")),
+    );
+    const { requests } = installTranslateFetch((request) => {
+      if (request.model === "primary-model") return httpError(410);
+      clock.advance(2_001);
+      return httpError(503);
+    });
+    const result = await translateOverflowTitles({
+      papers: [overflowPaper("a"), overflowPaper("b")],
+      config: digestConfig({ maxPapersPerBatch: 1 }),
+      clock,
+      stageBudgetMs: 3_000,
+      jitterMs: () => 0,
+    });
+    assert.equal(requests.length, 2);
+    assert.deepEqual(clock.sleeps, []);
+    assert.equal(result.stats.failed, 2);
+    assert.match(logs.join("\n"), /timeout=3000ms/);
+    assert.match(
+      logs.join("\n"),
+      /transient retry skipped · reason=budget_exhausted/,
+    );
+    assert.match(
+      logs.join("\n"),
+      /WARNING chinese_incomplete stage=translate failed=2 ids=\["a","b"\]/,
+    );
+  });
+
+  test("retry timeout is recomputed after fallback request and backoff", async (t) => {
+    const clock = createFakeClock();
+    const logs: string[] = [];
+    t.mock.method(console, "log", (...args: unknown[]) =>
+      logs.push(args.join(" ")),
+    );
+    const { requests } = installTranslateFetch((request, index) => {
+      if (index === 0) return httpError(410);
+      if (index === 1) {
+        clock.advance(500);
+        return httpError(503);
+      }
+      return jsonOk(request.paperIds, request.model);
+    });
+    const result = await translateOverflowTitles({
+      papers: [overflowPaper("missing")],
+      config: digestConfig(),
+      clock,
+      stageBudgetMs: 3_000,
+      jitterMs: () => 0,
+    });
+    assert.equal(requests.length, 3);
+    assert.equal(result.stats.failed, 0);
+    assert.match(logs.join("\n"), /HTTP create.*timeout=1500ms/);
+  });
   test("primary success does not call fallback", async () => {
     const { requests } = installTranslateFetch((request) => jsonOk(request.paperIds, request.model));
     const result = await translateOverflowTitles({
@@ -158,6 +372,8 @@ describe("translateOverflowTitles fallback", () => {
         overflowPaper("skipped", { digestLine: "skip" }),
       ],
       config: digestConfig(),
+      clock: createFakeClock(),
+      jitterMs: () => 0,
     });
 
     assert.deepEqual(requests.map((request) => request.paperIds), [["keep"]]);
@@ -207,6 +423,8 @@ describe("translateOverflowTitles fallback", () => {
     const result = await translateOverflowTitles({
       papers: [overflowPaper("a"), overflowPaper("b")],
       config: digestConfig(),
+      clock: createFakeClock(),
+      jitterMs: () => 0,
     });
 
     assert.equal(result.titleZhById.size, 0);

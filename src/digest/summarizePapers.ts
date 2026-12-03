@@ -10,6 +10,7 @@
  * - 429：尊重 Retry-After／reset hint，最多一次 budget-aware primary retry；仍失敗才 fallback
  * - 529／其他 5xx／timeout／network／empty／malformed／id mismatch：不做同模型無差別 retry，直接 fallback
  * - Fallback 前檢查剩餘 budget；不足則 budget skip，該篇保留英文卡
+ * - Fallback 短暫故障最多 backoff 後重試一次；與 primary 共用 stage budget
  *
  * SDK `summarizeMaxRetries` 應為 0；retry／wait／fallback 由本層決定（避免 SDK 再撞同一個 overloaded worker）。
  * LLM HTTP 走 `callDigestChatCompletion`（gate=`digest-summarize`）。
@@ -36,6 +37,7 @@ import {
 } from "./config.js";
 import { extractDigestMessageContent } from "./extractDigestContent.js";
 import { logDigest } from "./digestLog.js";
+import { waitForDigestFallbackRetry } from "./digestFallbackRetry.js";
 import { runWithConcurrency } from "./runWithConcurrency.js";
 import { llmModelUsage, observedLlmModel, type DigestSummarizeModels } from "../llm/llmModelUsage.js";
 import {
@@ -89,7 +91,7 @@ function summarizeLabel(options: {
   total: number;
   paper: ClassifiedPaper;
   role: SummarizeModelRole;
-  attempt?: "429-retry";
+  attempt?: "429-retry" | "transient-retry";
 }): string {
   const idHint = options.paper.doi ?? options.paper.id;
   const attempt = options.attempt ? ` ${options.attempt}` : "";
@@ -117,7 +119,7 @@ async function attemptSummarize(options: {
   /** Role cap before stage-budget clip（primary vs fallback timeout）. */
   configuredTimeoutMs: number;
   budget: RoutingBudget;
-  attempt?: "429-retry";
+  attempt?: "429-retry" | "transient-retry";
   clock: Clock;
 }): Promise<SummarizeOneResult> {
   const {
@@ -326,6 +328,7 @@ async function summarizeFallbackPaper(options: {
   config: DigestLlmConfig;
   budget: RoutingBudget;
   clock: Clock;
+  jitterMs: () => number;
 }): Promise<SummarizeOneResult> {
   const { paper, index, total, scopeBySourceId, config, budget, clock } = options;
   const model = config.model;
@@ -365,17 +368,22 @@ async function summarizeFallbackPaper(options: {
     };
   }
 
-  return attemptSummarize({
+  const attemptOptions = {
     paper,
     index,
     total,
     scopeBySourceId,
     config,
-    role: "fallback",
+    role: "fallback" as const,
     configuredTimeoutMs: config.summarizeFallbackTimeoutMs,
     budget,
     clock,
-  });
+  };
+  const first = await attemptSummarize(attemptOptions);
+  if (first.ok || !(await waitForDigestFallbackRetry(options, first.failure, label, [paper.id]))) {
+    return first;
+  }
+  return attemptSummarize({ ...attemptOptions, attempt: "transient-retry" });
 }
 
 /** 對 `featured` 論文並行 summarize；primary 失敗篇再走 fallback（若有設定）。 */
@@ -479,6 +487,7 @@ export async function summarizeFeaturedPapers(options: {
           config: fallbackConfig,
           budget,
           clock,
+          jitterMs,
         }),
     );
 
@@ -499,6 +508,12 @@ export async function summarizeFeaturedPapers(options: {
   }
 
   const llmSummarized = primarySucceeded + fallbackSucceeded;
+  const failedIds = featured.filter((paper) => !fieldsById.has(paper.id)).map((paper) => paper.id);
+  if (failedIds.length > 0) {
+    logDigest(
+      `WARNING chinese_incomplete stage=summarize failed=${failed} ids=${JSON.stringify(failedIds)}`,
+    );
+  }
   logDigest(
     `summarize done: ${llmSummarized} LLM ` +
       `(primary=${primarySucceeded}, fallback=${fallbackSucceeded}), ${failed} failed`,

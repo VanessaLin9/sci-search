@@ -5,11 +5,16 @@
  * - 整批 HTTP／JSON 失敗 → 同一批改打 digest fallback endpoint（若有設定）（PR #41）
  * - fallback 也失敗 → 該批留英文標題，繼續下一批，不中斷 daily（PR #41）
  * - 部分 item schema invalid → 保留合法項（PR #31 salvage）；缺的 id 才送 fallback（PR #41）
+ * - fallback 短暫故障最多 backoff 後重試一次；所有 batch／等待共用五分鐘 deadline
  *
  * LLM HTTP 走 `callDigestChatCompletion`（gate=`digest-translate`）。
  * 逐項解析契約 owner：`parseTranslateBatchResponse`。
  */
 import { callDigestChatCompletion } from "./callDigestChat.js";
+import { systemClock, type Clock } from "../routing/clock.js";
+import { classifyRoutingFailure } from "../routing/classifyRoutingFailure.js";
+import { createRoutingBudget, type RoutingBudget } from "../routing/routingBudget.js";
+import { waitForDigestFallbackRetry, type DigestRetryContext } from "./digestFallbackRetry.js";
 import { getDigestLlmConfig, withDigestFallbackEndpoint, type DigestLlmConfig } from "./config.js";
 import { extractDigestMessageContent } from "./extractDigestContent.js";
 import { logDigest } from "./digestLog.js";
@@ -33,6 +38,10 @@ type TranslateItem = ReturnType<typeof toDigestTranslateInput>;
 export async function translateOverflowTitles(options: {
   papers: ClassifiedPaper[];
   config?: DigestLlmConfig;
+  clock?: Clock;
+  jitterMs?: () => number;
+  /** All primary/fallback batches, queue waits and backoffs; default five minutes. */
+  stageBudgetMs?: number;
 }): Promise<{
   titleZhById: Map<string, string>;
   stats: DigestTranslateStats;
@@ -42,6 +51,12 @@ export async function translateOverflowTitles(options: {
     (paper) => !paper.featured && paper.digestLine && paper.digestLine !== "skip",
   );
   const config = options.config ?? getDigestLlmConfig();
+  const clock = options.clock ?? systemClock;
+  const retryContext: DigestRetryContext = {
+    budget: createRoutingBudget(clock, options.stageBudgetMs),
+    clock,
+    jitterMs: options.jitterMs ?? (() => Math.floor(Math.random() * 1_001)),
+  };
   const fallbackConfig = withDigestFallbackEndpoint(config);
   const titleZhById = new Map<string, string>();
   const primaryObserved: string[] = [];
@@ -74,7 +89,8 @@ export async function translateOverflowTitles(options: {
   logDigest(
     `translate ${overflow.length} overflow title(s) in ${batchTotal} batch(es)` +
       ` · primary=${config.model}` +
-      (fallbackConfig ? ` fallback=${fallbackConfig.model}` : " fallback=off"),
+      (fallbackConfig ? ` fallback=${fallbackConfig.model}` : " fallback=off") +
+      ` stageBudgetMs=${retryContext.budget.totalMs}`,
   );
 
   for (let index = 0; index < batches.length; index += 1) {
@@ -87,6 +103,7 @@ export async function translateOverflowTitles(options: {
       batchLabel,
       primaryObserved,
       fallbackObserved,
+      retryContext,
     });
 
     for (const [id, titleZh] of outcome.titleZhById) {
@@ -103,6 +120,12 @@ export async function translateOverflowTitles(options: {
   }
 
   const llmTranslated = primarySucceeded + fallbackSucceeded;
+  if (failed > 0) {
+    const failedIds = overflow.filter((paper) => !titleZhById.has(paper.id)).map((paper) => paper.id);
+    logDigest(
+      `WARNING chinese_incomplete stage=translate failed=${failed} ids=${JSON.stringify(failedIds)}`,
+    );
+  }
   logDigest(
     `translate done: ${llmTranslated} LLM (primary=${primarySucceeded}, fallback=${fallbackSucceeded}), ${failed} without titleZh`,
   );
@@ -158,6 +181,7 @@ async function translateBatchWithFallback(options: {
   batchLabel: string;
   primaryObserved: string[];
   fallbackObserved: string[];
+  retryContext: DigestRetryContext;
 }): Promise<BatchWithFallbackOutcome> {
   let primary: TranslateBatchOutcome;
   try {
@@ -166,6 +190,7 @@ async function translateBatchWithFallback(options: {
       options.config,
       options.batchLabel,
       options.primaryObserved,
+      options.retryContext.budget,
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -188,6 +213,7 @@ async function translateBatchWithFallback(options: {
       fallbackConfig: options.fallbackConfig,
       batchLabel: options.batchLabel,
       fallbackObserved: options.fallbackObserved,
+      retryContext: options.retryContext,
     });
   }
 
@@ -211,6 +237,7 @@ async function translateBatchWithFallback(options: {
     fallbackConfig: options.fallbackConfig,
     batchLabel: options.batchLabel,
     fallbackObserved: options.fallbackObserved,
+    retryContext: options.retryContext,
   });
 }
 
@@ -221,14 +248,31 @@ async function retryMissingOnFallback(options: {
   fallbackConfig: DigestLlmConfig;
   batchLabel: string;
   fallbackObserved: string[];
+  retryContext: DigestRetryContext;
 }): Promise<BatchWithFallbackOutcome> {
-  try {
-    const outcome = await translateBatchOnce(
+  const label = `${options.batchLabel} fallback`;
+  const attempt = () =>
+    translateBatchOnce(
       options.items,
       options.fallbackConfig,
-      `${options.batchLabel} fallback`,
+      label,
       options.fallbackObserved,
+      options.retryContext.budget,
     );
+  try {
+    let outcome: TranslateBatchOutcome;
+    try {
+      outcome = await attempt();
+    } catch (error) {
+      const retry = await waitForDigestFallbackRetry(
+        options.retryContext,
+        classifyRoutingFailure(error),
+        label,
+        options.items.map((item) => item.id),
+      );
+      if (!retry) throw error;
+      outcome = await attempt();
+    }
     const titleZhById = new Map(options.kept);
     for (const [id, titleZh] of outcome.titleZhById) {
       titleZhById.set(id, titleZh);
@@ -285,7 +329,11 @@ async function translateBatchOnce(
   config: ReturnType<typeof getDigestLlmConfig>,
   batchLabel: string,
   observedSink: string[],
+  budget: RoutingBudget,
 ): Promise<TranslateBatchOutcome> {
+  if (!budget.canStartRequest()) {
+    throw new Error("translate stage budget exhausted before request");
+  }
   const completion = await callDigestChatCompletion(
     config,
     (maxTokens, useJsonResponseFormat) =>
@@ -295,6 +343,8 @@ async function translateBatchOnce(
       gate: "digest-translate",
       estimatedCompletionTokens: estimateTranslateCompletionTokens(batch.length),
       completionFloor: 1024,
+      resolveRequestTimeoutMs: () => budget.requestTimeoutMs(config.timeoutMs),
+      resolveDeadlineAtMs: () => Date.now() + Math.max(0, budget.remainingMs()),
     },
   );
   noteObservedModel(observedSink, completion);
