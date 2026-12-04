@@ -1,3 +1,7 @@
+import {
+  isExcludedArticleType,
+  normalizeArticleType,
+} from "../domain/life-science/articleTypes.js";
 import { fetchHtml } from "../fetchHtml.js";
 import type { Paper } from "../types.js";
 import { extractNatureDcType } from "./htmlMeta.js";
@@ -6,32 +10,9 @@ import {
   fetchNatureArticleHtml,
 } from "./nature-methods.js";
 
-/** dc.type values we drop from the Nature main-journal feed. */
-const EXCLUDED_DC_TYPES = new Set(
-  [
-    "Book Review",
-    "Nature Podcast",
-    "Nature Careers Podcast",
-    "Futures",
-    "Editorial",
-    "Comment",
-    "World View",
-    "Career Column",
-    "Books & Arts",
-    "Outlook",
-    "News & Views",
-    "News Feature",
-    "Publisher Correction",
-    "Author Correction",
-    "Corrigendum",
-    "Erratum",
-  ].map((value) => value.toLowerCase()),
-);
-
 export function isNatureMainIncludedType(dcType: string | undefined): boolean {
-  const normalized = dcType?.trim().toLowerCase() ?? "";
-  if (!normalized) return false;
-  return !EXCLUDED_DC_TYPES.has(normalized);
+  if (!normalizeArticleType(dcType)) return false;
+  return !isExcludedArticleType(dcType);
 }
 
 /**
