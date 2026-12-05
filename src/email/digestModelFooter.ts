@@ -2,8 +2,11 @@
  * Digest footer 組字（PR #40）：名稱只來自 persisted usage，禁止硬編碼 provider id。
  * 缺 models／殘缺欄位 fail-open：省略該行，不讓 render 炸掉。
  */
-import type { DigestLlmModelsSnapshot, LlmModelUsage } from "../llm/llmModelUsage.js";
-import { displayLlmModel } from "../llm/llmModelUsage.js";
+import type {
+  DigestLlmModelsSnapshot,
+  LlmModelUsage,
+} from "../llm/llmModelUsage.js";
+import { describeLlmModelOutcome } from "../llm/llmModelUsage.js";
 
 export type DigestModelFooterSource = {
   routing?: {
@@ -46,8 +49,8 @@ function formatRoutingLine(
   if (!routing.enabled) return "routing: off";
   if (!routing.model?.requested) return undefined;
 
-  const name = displayLlmModel(routing.model);
   const llm = routing.stats?.llmClassified;
+  const name = describeLlmModelOutcome(routing.model, llm);
   if (llm == null) return `routing: ${name}`;
   return `routing: ${name} · llm ${llm}`;
 }
@@ -57,8 +60,8 @@ function formatSpatialLine(
   llmTaggedFromStats?: number,
 ): string | undefined {
   if (!spatial?.requested) return undefined;
-  const name = displayLlmModel(spatial);
   const llm = spatial.llmTagged ?? llmTaggedFromStats;
+  const name = describeLlmModelOutcome(spatial, llm);
   if (llm == null) return `spatial: ${name}`;
   return `spatial: ${name} · llm ${llm}`;
 }
@@ -69,12 +72,18 @@ function formatSummarizeLine(
   if (!summarize || summarize.requested <= 0) return undefined;
 
   const total = summarize.requested;
-  const primaryName = displayLlmModel(summarize.primary);
+  const primaryName = describeLlmModelOutcome(
+    summarize.primary,
+    summarize.primary.succeeded,
+  );
   // 分母是精選篇數；每篇只算 primary 或 fallback 一側。fallback 未設定則省略子句（PR #40）
   let line = `summarize: ${primaryName} ${summarize.primary.succeeded}/${total}`;
 
   if (summarize.fallback) {
-    const fallbackName = displayLlmModel(summarize.fallback);
+    const fallbackName = describeLlmModelOutcome(
+      summarize.fallback,
+      summarize.fallback.succeeded,
+    );
     line += `，fallback: ${fallbackName} ${summarize.fallback.succeeded}/${total}`;
   }
   if (summarize.failed > 0) {
@@ -87,17 +96,20 @@ function formatTranslateLine(
   translate: DigestLlmModelsSnapshot["translate"],
 ): string | undefined {
   if (!translate || translate.requested <= 0) return undefined;
-  const name = displayLlmModel(translate.model);
+  const primarySucceeded =
+    translate.primarySucceeded ??
+    (translate.fallback
+      ? translate.succeeded - translate.fallback.succeeded
+      : translate.succeeded);
+  const name = describeLlmModelOutcome(translate.model, primarySucceeded);
   // 沒有 fallback 紀錄時分子用 succeeded，舊信尾格式不變（PR #41）。
   if (!translate.fallback) {
     return `translate: ${name} ${translate.succeeded}/${translate.requested}`;
   }
 
-  const primarySucceeded =
-    translate.primarySucceeded ?? translate.succeeded - translate.fallback.succeeded;
   let line =
     `translate: ${name} ${primarySucceeded}/${translate.requested}` +
-    `，fallback: ${displayLlmModel(translate.fallback)} ${translate.fallback.succeeded}/${translate.requested}`;
+    `，fallback: ${describeLlmModelOutcome(translate.fallback, translate.fallback.succeeded)} ${translate.fallback.succeeded}/${translate.requested}`;
   if (translate.failed > 0) {
     line += `，failed ${translate.failed}`;
   }

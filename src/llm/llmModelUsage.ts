@@ -178,3 +178,14 @@ function sanitizeTranslateModels(raw: unknown): DigestTranslateModels | undefine
   return translate;
 }
 
+/** A request or even an API response is not evidence of a usable result. */
+export function describeLlmModelOutcome(
+  usage: LlmModelUsage | undefined,
+  succeeded: number | undefined,
+): string {
+  const requested = usage?.requested ? `（請求：${usage.requested}）` : "";
+  if (succeeded === 0) return `無成功${requested}`;
+  if (succeeded == null) return `成功數未知${requested}`;
+  if (!usage?.observed?.length) return `成功但 API 未回報模型${requested}`;
+  return displayLlmModel(usage);
+}

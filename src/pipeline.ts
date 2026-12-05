@@ -43,6 +43,8 @@ export type SourcePipelineStats = {
 };
 
 export type SourceProcessResult = {
+  status: "succeeded" | "failed";
+  reason?: string;
   papers: Paper[];
   normalized: Paper[];
   stats: SourcePipelineStats;
@@ -224,7 +226,16 @@ async function processBiorxivSource(
       papers: onReportDate,
     });
 
+    const skippedCategories = categoryStats.filter(
+      (entry) => entry.status === "skipped",
+    );
     return {
+      status: skippedCategories.length ? "failed" : "succeeded",
+      ...(skippedCategories.length
+        ? {
+            reason: `biorxiv-categories-skipped: ${skippedCategories.map((entry) => entry.category).join(", ")}`,
+          }
+        : {}),
       papers: onReportDate,
       normalized: keywordMatched,
       stats: {
@@ -242,6 +253,7 @@ async function processBiorxivSource(
       error instanceof Error ? error.message : error,
     );
     return {
+      status: "failed",
       papers: [],
       normalized: [],
       stats: {
@@ -271,6 +283,7 @@ async function processRssSource(source: Source, reportDate: string): Promise<Sou
     const { deduped, onReportDate } = applyPerSourceFilters(normalized, reportDate);
 
     return {
+      status: "succeeded",
       papers: onReportDate,
       normalized,
       stats: {
@@ -288,6 +301,7 @@ async function processRssSource(source: Source, reportDate: string): Promise<Sou
       error instanceof Error ? error.message : error,
     );
     return {
+      status: "failed",
       papers: [],
       normalized: [],
       stats: {

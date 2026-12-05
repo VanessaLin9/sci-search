@@ -1,3 +1,7 @@
+import {
+  sourceStatusSchema,
+  type SourceStatus,
+} from "./quality/sourceStatus.js";
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
 import {
@@ -123,6 +127,7 @@ const digestStatsSchema = z.object({
   });
 
 const processedPapersFileSchema = z.object({
+  sourceStatus: z.array(sourceStatusSchema).optional(),
   reportDate: z.string(),
   generatedAt: z.string().optional(),
   papers: z.array(classifiedPaperSchema),
@@ -138,6 +143,7 @@ const processedPapersFileSchema = z.object({
 });
 
 export type ProcessedPapersFile = {
+  sourceStatus?: SourceStatus[];
   reportDate: string;
   generatedAt?: string;
   papers: ClassifiedPaper[];
@@ -154,6 +160,7 @@ export type ProcessedPapersFile = {
 
 /** 把 pipeline 當日 model snapshot 寫進 papers.json；render／寄信只讀檔、不讀當下 env（PR #40）。 */
 export function toProcessedPapersFile(input: {
+  sourceStatus?: SourceStatus[];
   reportDate: string;
   generatedAt?: string;
   papers: ClassifiedPaper[];
@@ -162,6 +169,7 @@ export function toProcessedPapersFile(input: {
 }): ProcessedPapersFile {
   return {
     reportDate: input.reportDate,
+    ...(input.sourceStatus ? { sourceStatus: input.sourceStatus } : {}),
     generatedAt: input.generatedAt,
     papers: input.papers,
     routing: {

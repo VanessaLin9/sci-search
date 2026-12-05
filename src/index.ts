@@ -1,3 +1,6 @@
+import { summarizeSourceStatuses } from "./quality/sourceStatus.js";
+import { buildDigestQuality } from "./quality/digestQuality.js";
+import { reportDigestQuality } from "./quality/reportDigestQuality.js";
 import { loadEnvFile } from "./loadEnv.js";
 import { loadSources, loadKeywords } from "./config.js";
 
@@ -111,16 +114,16 @@ async function main() {
   }
 
   const outputPath = `data/processed/${reportDate}/papers.json`;
-  await writeJsonFile(
-    outputPath,
-    toProcessedPapersFile({
-      reportDate,
-      generatedAt: new Date().toISOString(),
-      papers: result.papers,
-      routing: result.routing,
-      digest: result.digest,
-    }),
-  );
+  const processed = toProcessedPapersFile({
+    sourceStatus: summarizeSourceStatuses(sources, result.sourceResults),
+    reportDate,
+    generatedAt: new Date().toISOString(),
+    papers: result.papers,
+    routing: result.routing,
+    digest: result.digest,
+  });
+  await writeJsonFile(outputPath, processed);
+  await reportDigestQuality(buildDigestQuality(processed));
 
   console.log(
     `Wrote ${outputPath} (${result.papers.length} papers` +

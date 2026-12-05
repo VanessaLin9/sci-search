@@ -1,3 +1,5 @@
+import { buildDigestQuality } from "../quality/digestQuality.js";
+import { reportDigestQuality } from "../quality/reportDigestQuality.js";
 import { loadEnvFile } from "../loadEnv.js";
 
 loadEnvFile();
@@ -45,16 +47,29 @@ async function main() {
     );
   }
 
-  const result = await sendDigestEmail({
-    reportDate,
-    papers: processed.papers,
-    generatedAt: processed.generatedAt,
-    dryRun: cli.dryRun,
-    modelFooter: {
-      routing: processed.routing,
-      digest: processed.digest,
-    },
-  });
+  let result;
+  try {
+    result = await sendDigestEmail({
+      reportDate,
+      papers: processed.papers,
+      generatedAt: processed.generatedAt,
+      dryRun: cli.dryRun,
+      modelFooter: {
+        routing: processed.routing,
+        digest: processed.digest,
+      },
+    });
+  } catch (error) {
+    await reportDigestQuality(buildDigestQuality(processed, "failed"));
+    throw error;
+  }
+  await reportDigestQuality(buildDigestQuality(processed, result.status));
+  if (result.skipped) {
+    console.log(
+      `${result.dryRun ? "[dry-run] Would skip" : "Skipped"} empty digest: 0 visible papers from ${path}; no email sent.`,
+    );
+    return;
+  }
 
   if (result.dryRun) {
     console.log(`[dry-run] Would send "${result.subject}"`);

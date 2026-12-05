@@ -63,6 +63,7 @@ async function main() {
   const html = renderDigestHtml({
     reportDate,
     papers: processed.papers,
+    sourceStatus: processed.sourceStatus,
     generatedAt: processed.generatedAt,
     priorityBySourceId: buildSourcePriorityById(sources),
     modelFooter: {
