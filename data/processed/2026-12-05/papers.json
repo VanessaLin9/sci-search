@@ -1,0 +1,515 @@
+{
+  "reportDate": "2026-12-05",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "science",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-methods",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-genetics",
+      "status": "failed",
+      "reason": "source-processing-failed"
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "status": "failed",
+      "reason": "source-processing-failed"
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-immunology",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "science-advances",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "pnas",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "elife",
+      "status": "not-attempted",
+      "reason": "not-collected"
+    },
+    {
+      "sourceId": "plos-biology",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-communications",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "biorxiv",
+      "status": "succeeded"
+    }
+  ],
+  "generatedAt": "2026-12-05T18:49:44.271Z",
+  "papers": [
+    {
+      "id": "10.64898/2026.11.20.767850",
+      "title": "β-tubulin tyrosination expands the tubulin code in Trypanosoma brucei",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-05",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.20.767850v2",
+      "doi": "10.64898/2026.11.20.767850",
+      "abstract": "Post-translational modifications of tubulin diversify microtubule function by generating distinct molecular states collectively known as the tubulin code. Whereas the reversible tyrosination cycle is a conserved feature of -tubulin throughout eukaryotes, in trypanosomatid parasites, {beta}-tubulin also carries a genetically encoded C-terminal tyrosine, which is subjected to detyrosination and whose biological role remains unknown. Here, we show that {beta}-tubulin tyrosination is rare across eukaryotes but highly conserved across trypanosomatids. Using genome editing to uncouple the tyrosination states of - and {beta}-tubulin in Trypanosoma brucei, we demonstrate that the {beta}-tubulin C-terminal tyrosine independently contributes to the regulation of microtubule glutamylation. Rather than depending on - or {beta}-tubulin alone, glutamylation levels reflect the combined tyrosination states of both subunits. Strikingly, either increasing or reducing {beta}-tubulin tyrosination produces opposing changes in parasite morphometry, single-cell motility and collective migration. Together, these findings establish {beta}-tubulin (de)tyrosination as an evolutionarily conserved component of the trypanosomatid tubulin code that contributes to microtubule regulation and function in T. brucei, extending the significance of tubulin tyrosination beyond the canonical -tubulin tyrosination cycle.",
+      "authors": [
+        "VINCENT, J.",
+        "VELTZ, N.",
+        "CROBU, L.",
+        "CORRALES, R. M.",
+        "TUYISHIME, A.",
+        "GIRARD-BLANC, C.",
+        "MONERON, G.",
+        "URBACH, S.",
+        "STERKERS, Y.",
+        "ROGOWSKI, K.",
+        "BONNEFOY, S.",
+        "BASTIN, P.",
+        "LEVEQUE, M. F."
+      ],
+      "articleType": "cell biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "evolution",
+        "genome"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "β-微管蛋白酪胺酸化擴展了錐蟲的微管蛋白密碼",
+      "summaryZh": "本研究探討了錐蟲寄生蟲中 β-微管蛋白帶有的 C 端酪胺酸化及其生物學角色。研究團隊利用基因編輯技術，在布氏錐蟲中解偶聯了 α- 與 β-微管蛋白的酪胺酸化狀態，證明 β-微管蛋白的 C 端酪胺酸化能獨立參與微管麩胺醯化作用的調節。麩胺醯化水準並非單獨取決於 α- 或 β-微管蛋白，而是反映兩者的組合酪胺酸化狀態。此外，增加或減少 β-微管蛋白酪胺酸化會導致寄生蟲的形貌、單細胞運動性及群體遷移發生相對應的改變。這些發現確立了 β-微管蛋白的去酪胺酸化與酪胺酸化是錐蟲微管蛋白密碼中演化上高度保守的組成部分，並將微管蛋白酪胺酸化的意義延伸至傳統的 α-微管蛋白酪胺酸化循環之外。",
+      "topicTags": [
+        "microtubules",
+        "trypanosoma-brucei",
+        "post-translational-modifications",
+        "tubulin-code"
+      ]
+    },
+    {
+      "id": "10.64898/2026.04.30.720820",
+      "title": "Clonal embeddings allow exploratory analysis of lineage-resolved single-cell data",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-05",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.04.30.720820v2",
+      "doi": "10.64898/2026.04.30.720820",
+      "abstract": "Assays coupling high-throughput lineage tracing with single-cell transcriptomics are transforming studies of development and disease biology, revealing not only major differentiation routes but also continuous fate biases and their putative regulators. Yet, analysis of such data presents challenges due to the sparse nature of clonal data and annotation dependencies. Towards that aim we developed a machine learning approach - clone2vec - which learns informative clone embeddings directly from the cellular expression manifold, bypassing discrete cell-type labels and remaining stable when clones are represented by few cells. This representation summarizes clonal variation as an interpretable geometry that supports exploration, identification of associated expression programs, and cross-dataset alignment. In prospective barcoding datasets spanning embryogenesis, tumorigenesis, and hematopoiesis, clone2vec recapitulates established clonal patterns and uncovers new axes of continuous variation in progenitor fate biases and differentiation status. In tumor microenvironments profiled with TCR sequencing, clone2vec recovers distinct Treg lineages as well as conserved CD8+ T cell sublineages across cancer types, including several bystander-like clonal subsets. Overall, clone2vec provides a robust solution for the exploratory analysis of lineage-coupled scRNA-seq data.",
+      "authors": [
+        "Isaev, S.",
+        "Erickson, A. G.",
+        "Adameyko, I.",
+        "Kharchenko, P. V."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "scRNA-seq",
+        "biology",
+        "cancer",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "選殖嵌入支援譜系解析之單細胞資料的探索性分析",
+      "summaryZh": "本研究開發了一種名為 clone2vec 的機器學習方法，直接從細胞表達流形中學習資訊豐富的選殖嵌入，以應對將高通量譜系追蹤與單細胞轉錄體學結合時所面臨的稀疏性與標註依賴等分析挑戰。此方法無需依賴離散的細胞類型標籤，便能將選殖變異總結為具可解釋性的幾何結構，藉此支援探索、識別相關表達程式以及進行跨資料集對齊。在涵蓋胚胎發生、腫瘤發生與造血作用的前瞻性條形碼資料集，以及利用 TCR 定序進行分析的腫瘤微環境中，clone2vec 成功再現已知的選殖模式並揭示了新的連續變異軸線。這項研究為譜系偶聯之單細胞 RNA 定序資料的探索性分析提供了穩健的解決方案。",
+      "topicTags": [
+        "single-cell",
+        "machine-learning",
+        "lineage-tracing",
+        "transcriptomics"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.03.770233",
+      "title": "Apoptotic Caspases Limit Drug-Induced Inflammatory Response in Small Cell Lung Cancer",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-05",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.03.770233v2",
+      "doi": "10.64898/2026.12.03.770233",
+      "abstract": "Small-cell lung cancer (SCLC) is an aggressive malignancy characterized by an immunologically cold tumor microenvironment (TME) and limited long-term therapeutic responses. Although apoptotic caspases are central mediators of programmed cell death, their role in regulating tumor immunogenicity remains poorly understood. Here, we employed spatial, single-cell and bulk transcriptomic analyses of in vitro and in vivo SCLC models, to demonstrate that SCLC cells exhibit high basal caspase activity that is, however, disconnected from their cell death commitment. Instead, caspase suppression during cytotoxic treatment markedly enhances inflammatory signalling, characterized by the activation of interferon (IFN)- and NF-{kappa}B-associated transcriptional programs and increased expression of inflammatory chemokines. Notably, disruption of mitochondrial apoptosis through BAX/BAK depletion substantially reduces cell death without abolishing inflammatory signalling, suggesting that cell death execution and inflammatory activation can be uncoupled. In autochthonous SCLC mouse models, combined caspase inhibition and cytotoxic treatment increases intratumoral T-cell abundance. Moreover, Casp9-deficient tumors exhibit enhanced inflammatory and antigen-presentation programs even in the absence of chemotherapy, accompanied by alterations in the immune microenvironment and improved responses to cisplatin-etoposide treatment. Overall, our data suggest that caspases may represent therapeutically actionable targets to reprogram the TME of SCLC and improve the efficacy of chemotherapeutic regimens.",
+      "authors": [
+        "Sothyratnam, S.",
+        "Dammert, M. A.",
+        "Tumbrink, H. L.",
+        "Zickler, P.",
+        "Dekker, A.",
+        "Winkels, K.",
+        "Androulidaki, A.",
+        "Doreth, C.",
+        "Nottebrock, A.",
+        "Koerner, L.",
+        "Pasparakis, M.",
+        "Gruell, H.",
+        "Lindemeyer, J.",
+        "Beleggia, F.",
+        "von Karstedt, S.",
+        "Froehlich, L. M.",
+        "Braegelmann, J.",
+        "Sos, M. L."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "細胞凋亡半胱天冬酶限制小細胞肺癌中藥物誘導的發炎反應",
+      "summaryZh": "本研究利用空間、單細胞與巨量轉錄體分析探討小細胞肺癌（SCLC）中細胞凋亡半胱天冬酶（caspases）的作用，發現 SCLC 細胞具備高基礎 caspase 活性，但此活性與細胞死亡無直接關聯。研究顯示，在細胞毒性治療期間抑制 caspase 會顯著增強干擾素與 NF-κB 相關的發炎訊息傳遞及發炎趨化因子表現，且細胞死亡執行與發炎活化可被解偶聯。此外，在小鼠模型中結合 caspase 抑制與細胞毒性治療能增加腫瘤內 T 細胞豐度，而 Casp9 缺乏的腫瘤則展現出增強的發炎與抗原呈現程序，並改善對化療的反應。這些結果表明 caspase 可能作為一項具潛力的治療標靶，藉此重塑 SCLC 的腫瘤微環境並提升化療療效。",
+      "topicTags": [
+        "small-cell-lung-cancer",
+        "apoptosis",
+        "caspases",
+        "tumor-microenvironment",
+        "immunology"
+      ]
+    },
+    {
+      "id": "10.1101/2023.05.29.542713",
+      "title": "Ripply1 and Gsc collectively suppress anterior endoderm differentiation from prechordal plate progenitors",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-05",
+      "url": "https://www.biorxiv.org/content/10.1101/2023.05.29.542713v4",
+      "doi": "10.1101/2023.05.29.542713",
+      "abstract": "During gastrulation, the mesendoderm is firstly specified by morphogens such as Nodal, and then segregates into endoderm and mesoderm in a Nodal concentration-dependent manner. However, the mechanism underlying the segregation and crosstalk of different sub-groups within the meso- and endoderm lineages remains unclear. Here, taking zebrafish prechordal plate (PP) and anterior endoderm (Endo) as research model, we integrate single-cell multi-omics analyses with live imaging to provide evidence that anterior Endo progenitors can arise directly from PP progenitors during gastrulation. A single-cell transcriptomic trajectory analysis of wild-type, ndr1 knockdown and lft1 knockout Nodal explants confirms the diversification of anterior Endo fate from PP progenitors. Gene Ontology (GO) enrichment analysis identifies that the change of chromatin organization potentiates the segregation of anterior endodermal cell fate from PP progenitors. Single-cell ATAC & RNA sequencing further reveals that two transcriptional regulators, gsc and ripply1, exhibit varied activation patterns in PP and anterior Endo cell trajectories at both the chromatin and RNA expression levels. Functional analyses further suggest that Gsc and Ripply1 coordinately contribute to the repression of anterior Endo fate, potentially through regulation of the sox32 cis-regulatory elements. Modulating the expression levels of these regulators tilts the cell fate decision between the PP and anterior Endo.",
+      "authors": [
+        "Cheng, T.",
+        "Liu, X.",
+        "Dong, Y.",
+        "Tian, Y.",
+        "Xing, Y.-Y.",
+        "Chen, C.-Y.",
+        "Liu, C.",
+        "Li, Y.-F.",
+        "Huang, Y.",
+        "Zhuo, D.-H.",
+        "Xu, X.",
+        "Luan, J.-Y.",
+        "Fu, X.-X.",
+        "Jin, Z.-X.",
+        "Mo, J.",
+        "Xu, X.",
+        "Liang, H.",
+        "Xu, P.-F."
+      ],
+      "articleType": "developmental biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "single-cell ATAC",
+        "multi-omics"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "Ripply1 與 Gsc 共同抑制來自脊索前板祖細胞的前端內胚層分化",
+      "summaryZh": "本研究利用斑馬魚脊索前板（PP）與前端內胚層（Endo）作為研究模型，結合單細胞多體學分析與活細胞成像，探討中內胚層譜系的隔離與串話機制。結果顯示，前端內胚層祖細胞可在原腸胚形成期間直接由脊索前板祖細胞產生，且染色質組織的改變有助於此細胞命運的分離。單細胞 ATAC 與 RNA 定序進一步揭示，gsc 與 ripply1 這兩個轉錄調節因子在 PP 與前端內胚層細胞軌跡中展現出不同的活化模式，且兩者共同有助於抑制前端內胚層命運。透過調節這些調節因子的表現量，可傾斜 PP 與前端內胚層之間的細胞命運決定。",
+      "topicTags": [
+        "single-cell",
+        "transcriptomics",
+        "developmental-biology",
+        "gene-regulation",
+        "zebrafish"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80378-y",
+      "title": "Aromatic grafting reprograms rituximab for enhanced CD20 recognition and potent complement-driven tumor clearance",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-05T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80378-y",
+      "doi": "10.1038/s41467-026-80378-y",
+      "abstract": "Enhancing antibody binding to CD20 remains challenging due to its small, membrane proximal epitope. The authors here show that grafting a polycyclic aromatic compound onto rituximab promotes lipid-mediated engagement, strengthens complement activation, and improves antitumor activity.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "芳香族接枝改造利妥昔單抗以增強 CD20 識別並促進補體驅動的腫瘤清除",
+      "summaryZh": "增強抗體對 CD20 的結合向來具挑戰性，因為其表位較小且接近膜端。本研究顯示，將多環芳香化合物接枝到利妥昔單抗上，能促進脂質介導的結合、強化補體活化並改善抗腫瘤活性。此技術提供了一種改善抗體功能的方法。",
+      "topicTags": [
+        "antibody",
+        "cd20",
+        "tumor-clearance",
+        "complement-activation"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 13,
+      "passedByScope": 4,
+      "llmClassified": 0,
+      "llmYes": 0,
+      "llmNotSure": 0,
+      "llmNo": 0,
+      "keywordFallbackClassified": 9,
+      "keywordFallbackYes": 1,
+      "keywordFallbackNo": 8,
+      "included": 5,
+      "excluded": 8
+    },
+    "model": {
+      "requested": "meta/muse-glimmer-30b"
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "threshold": 0.75,
+      "llmClassified": 1,
+      "llmTagged": 0,
+      "llmLineA": 0,
+      "llmLineB": 0,
+      "fallback": 1,
+      "fallbackLineA": 0,
+      "fallbackLineB": 1,
+      "failures": 1
+    },
+    "selection": {
+      "total": 5,
+      "candidates": 5,
+      "featured": 5,
+      "overflow": 0,
+      "lineA": 0,
+      "lineB": 1,
+      "preprint": 4,
+      "skip": 0,
+      "featuredLineA": 0,
+      "featuredLineB": 1,
+      "featuredPreprint": 4,
+      "overflowLineA": 0,
+      "overflowLineB": 0,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 5,
+      "llmSummarized": 5,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 5,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 0,
+      "llmTranslated": 0,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "meta/muse-glimmer-30b",
+        "llmTagged": 0
+      },
+      "summarize": {
+        "requested": 5,
+        "failed": 0,
+        "primary": {
+          "requested": "meta/muse-glimmer-30b",
+          "succeeded": 0
+        },
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 5
+        }
+      },
+      "translate": {
+        "requested": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "model": {
+          "requested": "meta/muse-glimmer-30b"
+        },
+        "primarySucceeded": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "succeeded": 0
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03994-0",
+        "title": "OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI",
+        "journal": "Nature",
+        "publishedDate": "2026-12-05T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03994-0",
+        "doi": "10.1038/d41586-026-03994-0",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-79888-6",
+        "title": "Computational vibrational spectroscopy identifies the bond asymmetry in hexagonal diamond",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-05T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-79888-6",
+        "doi": "10.1038/s41467-026-79888-6",
+        "abstract": "The bond lengths in hexagonal diamond have been disputed. Here the author uses first-principles lattice dynamics to show that its Raman spectrum gauges the axial bond, and inverting published spectra finds it is 24 mÅ longer than the basal bond.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-79950-3",
+        "title": "Metasurface-empowered polarization LiDAR for multi-dimensional perception",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-05T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-79950-3",
+        "doi": "10.1038/s41467-026-79950-3",
+        "abstract": "A metasurface-integrated polarization FMCW LiDAR simultaneously measures distance, velocity, and full-Stokes polarization information, enabling multidimensional perception and distinguishing real objects from virtual images.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80486-9",
+        "title": "Raw lacquer-derived sustainable interface enables stable Zn negative electrode for high-rate and low-temperature Zn-ion batteries",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-05T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80486-9",
+        "doi": "10.1038/s41467-026-80486-9",
+        "abstract": "Low-temperature Zn-ion batteries are limited by corrosion and uneven Zn deposition. Here, authors develop a raw lacquer-derived interface that implements a molecular sieving effect, enabling stable and high-rate Zn-ion battery operation at −50 °C.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80175-7",
+        "title": "Heterogeneous oxygen intermediate coupling mechanism enables long-term seawater electrolysis",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-05T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80175-7",
+        "doi": "10.1038/s41467-026-80175-7",
+        "abstract": "Seawater electrolysis is limited by slow oxygen evolution and chloride corrosion. Here, the authors report a spin-state engineering strategy in cobalt oxides that suppresses chloride adsorption, enabling efficient and durable seawater electrolysis.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-79842-6",
+        "title": "Nanostructured indium tin oxide interfacial contact layers for enhanced light harvesting and carrier transport in all-perovskite tandems",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-05T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-79842-6",
+        "doi": "10.1038/s41467-026-79842-6",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-79531-4",
+        "title": "Recovery Dynamics and Operational Stability of Proton-Irradiated Perovskite Solar Cells",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-05T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-79531-4",
+        "doi": "10.1038/s41467-026-79531-4",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-79786-x",
+        "title": "Crop yield response to drought-pluvial volatility over the contiguous United States",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-05T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-79786-x",
+        "doi": "10.1038/s41467-026-79786-x",
+        "abstract": "Droughts and floods threaten crop yields globally, yet their compound effects remain poorly understood. Pluvial-to-drought transitions cause greater yield losses than the recovery benefit of drought-to-pluvial transitions for U.S. corn and soybeans.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    }
+  ]
+}
