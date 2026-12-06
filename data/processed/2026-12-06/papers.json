@@ -1,0 +1,309 @@
+{
+  "reportDate": "2026-12-06",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "science",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-methods",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-genetics",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "status": "failed",
+      "reason": "source-processing-failed"
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-immunology",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "science-advances",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "pnas",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "elife",
+      "status": "not-attempted",
+      "reason": "not-collected"
+    },
+    {
+      "sourceId": "plos-biology",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "nature-communications",
+      "status": "succeeded"
+    },
+    {
+      "sourceId": "biorxiv",
+      "status": "succeeded"
+    }
+  ],
+  "generatedAt": "2026-12-06T18:46:21.658Z",
+  "papers": [
+    {
+      "id": "10.1038/s41467-026-79924-5",
+      "title": "Statistical significance of protein structure alignments",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-06T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-79924-5",
+      "doi": "10.1038/s41467-026-79924-5",
+      "abstract": "DALI, TM-align and Foldseek severely overestimate protein structure alignment significance, solved in Reseek via empirically fitted p-values.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "蛋白質結構比對的統計顯著性",
+      "summaryZh": "本研究指出 DALI、TM-align 與 Foldseek 等工具會嚴重高估蛋白質結構比對的顯著性。為了解決此問題，研究團隊開發了 Reseek，透過經驗擬合的 p 值來提供更準確的評估。這項方法有助於更可靠地進行蛋白質結構比對與分析。",
+      "topicTags": [
+        "protein-structure",
+        "computational-biology",
+        "structural-alignments"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 8,
+      "passedByScope": 0,
+      "llmClassified": 0,
+      "llmYes": 0,
+      "llmNotSure": 0,
+      "llmNo": 0,
+      "keywordFallbackClassified": 8,
+      "keywordFallbackYes": 1,
+      "keywordFallbackNo": 7,
+      "included": 1,
+      "excluded": 7
+    },
+    "model": {
+      "requested": "meta/muse-glimmer-30b"
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "threshold": 0.75,
+      "llmClassified": 1,
+      "llmTagged": 0,
+      "llmLineA": 0,
+      "llmLineB": 0,
+      "fallback": 1,
+      "fallbackLineA": 0,
+      "fallbackLineB": 1,
+      "failures": 1
+    },
+    "selection": {
+      "total": 1,
+      "candidates": 1,
+      "featured": 1,
+      "overflow": 0,
+      "lineA": 0,
+      "lineB": 1,
+      "preprint": 0,
+      "skip": 0,
+      "featuredLineA": 0,
+      "featuredLineB": 1,
+      "featuredPreprint": 0,
+      "overflowLineA": 0,
+      "overflowLineB": 0,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 1,
+      "llmSummarized": 1,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 1,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 0,
+      "llmTranslated": 0,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "meta/muse-glimmer-30b",
+        "llmTagged": 0
+      },
+      "summarize": {
+        "requested": 1,
+        "failed": 0,
+        "primary": {
+          "requested": "meta/muse-glimmer-30b",
+          "succeeded": 0
+        },
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 1
+        }
+      },
+      "translate": {
+        "requested": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "model": {
+          "requested": "meta/muse-glimmer-30b"
+        },
+        "primarySucceeded": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "succeeded": 0
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80351-9",
+        "title": "Cooperative organocatalysis in polymer science",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-06T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80351-9",
+        "doi": "10.1038/s41467-026-80351-9",
+        "abstract": "Cooperative organocatalysis uses two or more catalytic sites synergistically to achieve enhanced catalytic efficiency and selectivity. Here, the authors review its use in polymer synthesis, such as in hydrogen-bonding systems and borane-based Lewis pairs, providing an overview of their development, design principles and future directions.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-79781-2",
+        "title": "A molecular pump for the synthesis and diversification of mechanically planar chiral rotaxanes",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-06T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-79781-2",
+        "doi": "10.1038/s41467-026-79781-2",
+        "abstract": "Artificial molecular pumps can bias molecular motion but their application to mechanical stereochemistry remains underdeveloped. Here the authors integrate stereochemical control with a stepwise transamidation-driven molecular pump to generate and diversify mechanically planar chiral rotaxanes.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80030-9",
+        "title": "Decoding the global spatial patterns of surficial organic carbon content on continental margins",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-06T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80030-9",
+        "doi": "10.1038/s41467-026-80030-9",
+        "abstract": "This data-driven study identifies global patterns of organic carbon content in continental margin sediments. Cold, low-oxygen and permafrost-fed margins hold more organic carbon, while warm, oxygen-rich and broad margins hold less organic carbon.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80436-5",
+        "title": "Grid cells encode distance along goal-directed trajectories during path integration in cue-rich environments",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-06T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80436-5",
+        "doi": "10.1038/s41467-026-80436-5",
+        "abstract": "This study shows that grid cells in mice can switch from representing environmental landmarks to tracking distance toward a goal, and provides evidence for a theta interference mechanism underlying their spatial coding.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-79877-9",
+        "title": "Nonequilibrium polarization in triboelectric materials",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-06T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-79877-9",
+        "doi": "10.1038/s41467-026-79877-9",
+        "abstract": "By tuning lattice, defect, and interfacial polarization, a framework of matching triboelectric layers to transient electromechanical fields could enable controllable polarization bandwidth, durable charge retention, and predictable performance.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80128-0",
+        "title": "Crystallographic observation of Fe–NO bond photoactivation in a nonheme iron nitrosyl complex",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-06T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80128-0",
+        "doi": "10.1038/s41467-026-80128-0",
+        "abstract": "The interplay between nitric oxide and iron centers in metalloenzymes is central to many biological functions. Here, the authors present structural evidence for the stepwise elongation of the Fe−NO bond in a crystalline nonheme iron nitrosyl complex, captured through photocrystallography under visible light.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80347-5",
+        "title": "Super-lubricated suction for stable and flexible joints inspired by human shoulder",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-06T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80347-5",
+        "doi": "10.1038/s41467-026-80347-5",
+        "abstract": "The human shoulder combines exceptional mobility and stability, but the role of suction within the joint remains unclear. Here, the authors show that lubricated suction enables stable, low-friction robotic joints with broad motion and reconfigurable designs.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    }
+  ]
+}
