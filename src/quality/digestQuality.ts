@@ -4,6 +4,8 @@ import {
   type LlmModelUsage,
 } from "../llm/llmModelUsage.js";
 import type { ProcessedPapersFile } from "../processedData.js";
+import type { SourceStatus } from "./sourceStatus.js";
+import { sourceCoverageLine } from "./sourceCoverage.js";
 
 export type EmailOutcome =
   | "pending"
@@ -32,6 +34,7 @@ export type DigestQuality = {
     succeeded: number;
     failed: string[];
     unread: string[];
+    details?: SourceStatus[];
   };
   models: ModelStatus[];
   email: EmailOutcome;
@@ -67,6 +70,7 @@ export function buildDigestQuality(
     ),
   };
   const sources = {
+    ...(input.sourceStatus ? { details: input.sourceStatus } : {}),
     known: Boolean(input.sourceStatus?.length),
     succeeded:
       input.sourceStatus?.filter((s) => s.status === "succeeded").length ?? 0,
@@ -159,6 +163,8 @@ export function buildDigestQuality(
   if (!sources.known) issues.push("source-status-unknown");
   if (sources.failed.length) issues.push("source-failed");
   if (sources.unread.length) issues.push("source-not-attempted");
+  if (sources.details?.some((s) => s.coverage?.missingDateCount))
+    issues.push("source-date-unusable");
   if (models.some((m) => (m.fallbackSucceeded ?? 0) > 0))
     issues.push("llm-fallback");
   if (models.some((m) => (m.failed ?? 0) > 0)) issues.push("llm-failed");
@@ -189,14 +195,30 @@ export function sourceQualityLines(
 ): string[] {
   if (!sources.known)
     return ["來源完整性未知：此檔案未記錄來源讀取狀態，不能確認已完整查遍。"];
+  const describeFailure = (id: string) => {
+    const source = sources.details?.find((s) => s.sourceId === id);
+    return source?.sourceName
+      ? `${source.sourceName}（抓取失敗${source.reason ? `：${source.reason}` : ""}）`
+      : id;
+  };
   return [
     `來源讀取成功 ${sources.succeeded}；失敗 ${sources.failed.length}；未讀取 ${sources.unread.length}。`,
     ...(sources.failed.length
-      ? [`來源失敗：${sources.failed.join("、")}`]
+      ? [`來源失敗：${sources.failed.map(describeFailure).join("、")}`]
       : []),
     ...(sources.unread.length
       ? [`未讀取來源：${sources.unread.join("、")}`]
       : []),
+    ...(sources.details ?? []).flatMap((source) => {
+      if (!source.coverage) return [];
+      const line = sourceCoverageLine(
+        source.sourceName ?? source.sourceId,
+        source.coverage,
+      );
+      return line
+        ? [`${source.status === "failed" ? "部分資料（來源仍缺席）：" : ""}${line}`]
+        : [];
+    }),
   ];
 }
 

@@ -1,10 +1,13 @@
 import { z } from "zod";
 import type { Source } from "../types.js";
+import { sourceCoverageSchema, type SourceCoverage } from "./sourceCoverage.js";
 
 export const sourceStatusSchema = z.object({
   sourceId: z.string(),
   status: z.enum(["succeeded", "failed", "not-attempted"]),
   reason: z.string().optional(),
+  sourceName: z.string().optional(),
+  coverage: sourceCoverageSchema.optional(),
 });
 
 export type SourceStatus = z.infer<typeof sourceStatusSchema>;
@@ -16,6 +19,7 @@ export function summarizeSourceStatuses(
     stats: { sourceId: string };
     status: "succeeded" | "failed";
     reason?: string;
+    coverage?: SourceCoverage;
   }[],
 ): SourceStatus[] {
   return sources.map((source) => {
@@ -23,13 +27,16 @@ export function summarizeSourceStatuses(
     if (!result) {
       return {
         sourceId: source.id,
+        sourceName: source.name,
         status: "not-attempted",
         reason: "not-collected",
       };
     }
     return {
       sourceId: source.id,
+      sourceName: source.name,
       status: result.status,
+      ...(result.coverage ? { coverage: result.coverage } : {}),
       ...(result.status === "failed"
         ? { reason: result.reason ?? "source-processing-failed" }
         : {}),

@@ -28,6 +28,11 @@ import {
   type LifeScienceKeywordsConfig,
 } from "./domain/life-science/index.js";
 import type { ClassifiedPaper, Paper, Source, SourceScope } from "./types.js";
+import {
+  buildSourceCoverage,
+  sourceFailureReason,
+  type SourceCoverage,
+} from "./quality/sourceCoverage.js";
 
 export { DEFAULT_BIORXIV_SOURCE_IDS, DEFAULT_RSS_SOURCE_IDS };
 
@@ -45,6 +50,7 @@ export type SourcePipelineStats = {
 export type SourceProcessResult = {
   status: "succeeded" | "failed";
   reason?: string;
+  coverage?: SourceCoverage;
   papers: Paper[];
   normalized: Paper[];
   stats: SourcePipelineStats;
@@ -233,11 +239,18 @@ async function processBiorxivSource(
       status: skippedCategories.length ? "failed" : "succeeded",
       ...(skippedCategories.length
         ? {
-            reason: `biorxiv-categories-skipped: ${skippedCategories.map((entry) => entry.category).join(", ")}`,
+            reason: `biorxiv-categories-skipped: ${skippedCategories
+              .map((entry) => `${entry.category} (${sourceFailureReason(entry.error ?? "unknown")})`)
+              .join(", ")}`,
           }
         : {}),
       papers: onReportDate,
       normalized: keywordMatched,
+      coverage: buildSourceCoverage(
+        records.map((record) => record.date),
+        reportDate,
+        onReportDate.length,
+      ),
       stats: {
         sourceId: source.id,
         feedTitle: source.name,
@@ -254,6 +267,7 @@ async function processBiorxivSource(
     );
     return {
       status: "failed",
+      reason: sourceFailureReason(error),
       papers: [],
       normalized: [],
       stats: {
@@ -286,6 +300,11 @@ async function processRssSource(source: Source, reportDate: string): Promise<Sou
       status: "succeeded",
       papers: onReportDate,
       normalized,
+      coverage: buildSourceCoverage(
+        feed.items.map((item) => item.isoDate ?? item.pubDate),
+        reportDate,
+        onReportDate.length,
+      ),
       stats: {
         sourceId: source.id,
         feedTitle: feed.title ?? source.name,
@@ -302,6 +321,7 @@ async function processRssSource(source: Source, reportDate: string): Promise<Sou
     );
     return {
       status: "failed",
+      reason: sourceFailureReason(error),
       papers: [],
       normalized: [],
       stats: {
