@@ -1,7 +1,12 @@
+import { noteEndpointFallback } from "../llm/llmModelAvailability.js";
+import { getClassificationFallbackConfig } from "../llm/classificationFallback.js";
+import type { RoutingLlmConfig } from "../routing/config.js";
+import { classifyRoutingFailure } from "../routing/classifyRoutingFailure.js";
 /**
  * Phase 2b：以 ROUTING_LLM_MODEL 對非預印本打 spatial_confidence，再派生 A/B（PR #38）。
  *
- * 失敗契約：單 batch／單篇失敗 → keyword fallback（PRIMARY_KEYWORDS → A，否則 B），
+ * 失敗契約：primary batch 失敗 → digest 主端點備援一次（若設定且不同），
+ * 再失敗 → keyword fallback（PRIMARY_KEYWORDS → A，否則 B），
  * 不中斷後續 batch；預印本不進此 classifier。取代舊 digest tagging 的二次 A/B 決策。
  */
 import { z } from "zod";
@@ -67,7 +72,10 @@ export async function classifySpatialWithLlm(options: {
   papers: ClassifiedPaper[];
 }): Promise<ClassifySpatialWithLlmResult> {
   const { papers } = options;
-  const routingConfig = getRoutingLlmConfig();
+  const routingConfig: RoutingLlmConfig = { ...getRoutingLlmConfig(), modelState: { stage: "spatial", role: "primary" } };
+  const fallbackConfig = getClassificationFallbackConfig(routingConfig);
+  const fallbackObserved: string[] = [];
+  let fallbackSucceeded = 0;
   const digestFile = loadDigestFileConfig();
   const threshold = digestFile.spatialConfidenceThreshold;
   const paperById = new Map(papers.map((paper) => [paper.id, paper]));
@@ -111,7 +119,29 @@ export async function classifySpatialWithLlm(options: {
       batchTotal > 1 ? `spatial batch ${index + 1}/${batchTotal}` : "spatial batch 1/1";
 
     try {
-      const outcome = await classifySpatialBatch(batch, threshold, batchLabel, observedModels);
+      let outcome: BatchSpatialOutcome;
+      if (!fallbackConfig) {
+        outcome = await classifySpatialBatch(batch, threshold, batchLabel, observedModels, routingConfig);
+      } else {
+        let failureKind: ReturnType<typeof classifyRoutingFailure>["kind"] = "parse";
+        try {
+          outcome = await classifySpatialBatchOnce(batch, threshold, batchLabel, observedModels, routingConfig);
+        } catch (error) {
+          failureKind = classifyRoutingFailure(error).kind;
+          outcome = { lineById: new Map(), llmClassifiedIds: new Set(), keywordFallbackIds: batch.map((item) => item.id), failures: batch.length };
+        }
+        const missing = batch.filter((item) => outcome.keywordFallbackIds.includes(item.id));
+        if (missing.length) {
+          noteEndpointFallback(routingConfig.modelState, failureKind);
+          try {
+            const recovered = await classifySpatialBatchOnce(missing, threshold, `${batchLabel} fallback`, fallbackObserved, fallbackConfig);
+            fallbackSucceeded += recovered.llmClassifiedIds.size;
+            outcome = mergeBatchOutcomes({ ...outcome, keywordFallbackIds: [], failures: 0 }, recovered);
+          } catch (error) {
+            logRouting(`${batchLabel}: fallback failed (${classifyRoutingFailure(error).kind}); keyword fallback`);
+          }
+        }
+      }
       for (const [id, line] of outcome.lineById) {
         lineById.set(id, line);
         llmClassifiedIds.add(id);
@@ -157,14 +187,22 @@ export async function classifySpatialWithLlm(options: {
   }
 
   logRouting(
-    `spatial-classify done: LLM A ${llmLineA} / B ${llmLineB}, keyword fallback A ${fallbackLineA} / B ${fallbackLineB}, failures ${failures}`,
+    `spatial-classify done: LLM A ${llmLineA} / B ${llmLineB} (primary=${llmTagged - fallbackSucceeded}, endpoint_fallback=${fallbackSucceeded}), keyword fallback A ${fallbackLineA} / B ${fallbackLineB}, failures ${failures}`,
   );
 
   return {
     lineById,
     llmClassifiedIds,
-    model: llmModelUsage(routingConfig.model, observedModels),
+    model: {
+      ...llmModelUsage(routingConfig.model, observedModels, routingConfig.modelState),
+      primarySucceeded: llmTagged - fallbackSucceeded,
+      keywordFallback: fallback,
+      ...(fallbackConfig ? { fallback: { ...llmModelUsage(fallbackConfig.model, fallbackObserved, fallbackConfig.modelState), succeeded: fallbackSucceeded } } : {}),
+    },
     stats: {
+      primarySucceeded: llmTagged - fallbackSucceeded,
+      fallbackSucceeded,
+      keywordFallback: fallback,
       threshold,
       llmClassified: candidates.length,
       llmTagged,
@@ -224,9 +262,10 @@ async function classifySpatialBatch(
   threshold: number,
   batchLabel: string,
   observedSink: string[],
+  config: RoutingLlmConfig,
 ): Promise<BatchSpatialOutcome> {
   try {
-    return await classifySpatialBatchOnce(items, threshold, batchLabel, observedSink);
+    return await classifySpatialBatchOnce(items, threshold, batchLabel, observedSink, config);
   } catch (error) {
     if (items.length <= 1 || !shouldRetrySplitLlmBatch(error, "unknown")) {
       throw error;
@@ -238,12 +277,14 @@ async function classifySpatialBatch(
       threshold,
       `${batchLabel}a`,
       observedSink,
+      config,
     );
     const second = await classifySpatialBatch(
       items.slice(mid),
       threshold,
       `${batchLabel}b`,
       observedSink,
+      config,
     );
     return mergeBatchOutcomes(first, second);
   }
@@ -254,8 +295,8 @@ async function classifySpatialBatchOnce(
   threshold: number,
   batchLabel: string,
   observedSink: string[],
+  config: RoutingLlmConfig,
 ): Promise<BatchSpatialOutcome> {
-  const config = getRoutingLlmConfig();
   const completion = await callSpatialClassifyCompletion(items, config, { label: batchLabel });
   const finishReason = completion.choices[0]?.finish_reason ?? "unknown";
   noteObservedModel(observedSink, completion);

@@ -40,7 +40,7 @@ test("fallback retry accepts transient failures and rejects permanent/output fai
   }
 });
 
-test("fallback 429 respects Retry-After and 503 respects its retry hint", async () => {
+test("fallback 429 is owned by transport; 503 respects its retry hint", async () => {
   for (const kind of ["rate_limit", "server_error"] as const) {
     const clock = createFakeClock();
     const result = await waitForDigestFallbackRetry(
@@ -58,8 +58,8 @@ test("fallback 429 respects Retry-After and 503 respects its retry hint", async 
       "fallback",
       ["missing"],
     );
-    assert.equal(result, true);
-    assert.deepEqual(clock.sleeps, [2_000]);
+    assert.equal(result, kind === "server_error");
+    assert.deepEqual(clock.sleeps, kind === "server_error" ? [2_000] : []);
   }
 });
 
@@ -69,9 +69,9 @@ test("fallback retry caps provider waits and checks budget again after late slee
   const result = await waitForDigestFallbackRetry(
     { clock, budget, jitterMs: () => 0 },
     {
-      kind: "rate_limit",
-      status: 429,
-      message: "rate limited",
+      kind: "server_error",
+      status: 503,
+      message: "temporarily unavailable",
       headers: new Headers({ "retry-after": "9999" }),
     },
     "fallback",

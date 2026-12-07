@@ -1,3 +1,4 @@
+import type { ModelEndpointState } from "../llm/llmModelAvailability.js";
 import { loadRoutingFileConfig } from "../config.js";
 import { isLifeScienceRoutingEnabled } from "../domain/life-science/routing/config.js";
 import {
@@ -10,6 +11,7 @@ import {
 export { isLifeScienceRoutingEnabled, isNvidiaIntegrateApi };
 
 export type RoutingLlmConfig = {
+  modelState?: ModelEndpointState;
   apiKey: string;
   baseUrl: string;
   model: string;

@@ -1,5 +1,7 @@
+import type { ModelEndpointState } from "../llm/llmModelAvailability.js";
 import { loadDigestFileConfig } from "../config.js";
 import {
+  isGeminiOpenAiCompatibleApi,
   readLlmProviderProfileId,
   resolveLlmProviderProfile,
   type LlmProviderProfile,
@@ -18,6 +20,7 @@ export function isDigestLlmEnabled(): boolean {
 }
 
 export type DigestLlmConfig = {
+  modelState?: ModelEndpointState;
   apiKey: string;
   baseUrl: string;
   model: string;
@@ -62,7 +65,7 @@ export function resolveDigestProviderFlags(
 /**
  * Featured-summarize fallback endpoint view（PR #34）：換 key／baseUrl／model／flags，
  * 不能只改 model 字串還打 primary NVIDIA client。fallback 未開 → undefined。
- * Overflow translate 也走這個 endpoint（PR #41）。Spatial／routing 不接。
+ * Overflow translate 也走這個 endpoint（PR #41）。Spatial／routing 的備援取 digest 主端點，與這組 fallback 分開。
  */
 export function withDigestFallbackEndpoint(config: DigestLlmConfig): DigestLlmConfig | undefined {
   const model = config.fallbackModel?.trim();
@@ -90,6 +93,7 @@ export function withDigestFallbackEndpoint(config: DigestLlmConfig): DigestLlmCo
     apiKey,
     baseUrl: normalizedBase,
     model,
+    modelState: config.modelState ? { stage: config.modelState.stage, role: "fallback" } : undefined,
     providerProfile,
     preferJsonResponseFormat: providerProfile.preferJsonResponseFormat,
     disableThinking: providerProfile.disableThinking,
@@ -98,6 +102,11 @@ export function withDigestFallbackEndpoint(config: DigestLlmConfig): DigestLlmCo
 
 export function getDigestLlmConfig(): DigestLlmConfig {
   const file = loadDigestFileConfig();
+
+  const baseUrl = (process.env.DIGEST_LLM_BASE_URL?.trim() || file.baseUrl).replace(/\/$/, "");
+  if (isGeminiOpenAiCompatibleApi(baseUrl) && !process.env.DIGEST_LLM_API_KEY?.trim()) {
+    throw new Error("DIGEST_LLM_API_KEY is required for the Google endpoint; refusing to reuse the ROUTING_LLM_API_KEY/NVIDIA key chain.");
+  }
 
   const apiKey =
     process.env.DIGEST_LLM_API_KEY?.trim() ||
@@ -133,12 +142,11 @@ export function getDigestLlmConfig(): DigestLlmConfig {
   if (fallbackModel && !fallbackApiKey) {
     throw new Error(
       "DIGEST_LLM_FALLBACK_MODEL is set but DIGEST_LLM_FALLBACK_API_KEY is missing. " +
-        "Fallback is a separate provider endpoint (e.g. Gemini); do not reuse the primary NVIDIA key chain.",
+        "Fallback is a separate provider endpoint; set its own provider API key.",
     );
   }
 
-  // 未設時沿用 digest.json。換端點只改 env，不必改 repo（PR #41）。
-  const baseUrl = (process.env.DIGEST_LLM_BASE_URL?.trim() || file.baseUrl).replace(/\/$/, "");
+  // 未設時沿用 digest.json；不變更 production 預設。
   const primaryProfile = resolveDigestProviderFlags(
     baseUrl,
     file.enableThinking,
@@ -186,10 +194,12 @@ export function getDigestLlmConfig(): DigestLlmConfig {
     maxTokens: file.maxTokens,
     maxRetries: file.maxRetries,
     summarizeTimeoutMs: file.summarizeTimeoutMs,
-    summarizeFallbackTimeoutMs: file.summarizeFallbackTimeoutMs,
+    summarizeFallbackTimeoutMs: primaryProfile.id === "gemini" && fallbackFields.fallbackProviderProfile?.id === "nvidia"
+      ? Math.min(file.summarizeFallbackTimeoutMs, file.summarizeTimeoutMs)
+      : file.summarizeFallbackTimeoutMs,
     summarizeStageBudgetMs: file.summarizeStageBudgetMs,
     summarizeMaxRetries: file.summarizeMaxRetries,
-    summarizeConcurrency: file.summarizeConcurrency,
+    summarizeConcurrency: primaryProfile.id === "gemini" ? 1 : file.summarizeConcurrency,
     summarizeFallbackConcurrency: file.summarizeFallbackConcurrency,
     preferJsonResponseFormat: primaryProfile.preferJsonResponseFormat,
     disableThinking: primaryProfile.disableThinking,

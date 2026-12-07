@@ -1,9 +1,10 @@
+import { getClassificationFallbackConfig } from "../../src/llm/classificationFallback.js";
 /**
  * Routing probe：正式 life-science routing prompt（生醫／physics fixture）。
  *
  *   npm run probe:routing --
  *   npm run probe:routing -- --fixture physics
- *   npm run probe:routing -- --model meta/muse-glimmer-30b
+ *   npm run probe:routing -- --use-routing-fallback
  *   npm run probe:routing -- --use-digest-fallback
  */
 import { readFileSync } from "node:fs";
@@ -68,9 +69,16 @@ async function main(): Promise<void> {
   const cli = parseVerdictTestCli(process.argv.slice(2));
   const fixtures = loadFixtures();
   const paper = buildSamplePaper(cli, fixtures);
-  const config = getRoutingLlmConfig();
+  let config = getRoutingLlmConfig();
+  const useRoutingFallback = process.argv.includes("--use-routing-fallback");
+  if (useRoutingFallback && cli.useDigestFallback) throw new Error("Choose only one fallback role flag.");
 
-  if (cli.useDigestFallback) {
+  if (useRoutingFallback) {
+    const fallback = getClassificationFallbackConfig(config);
+    if (!fallback) throw new Error("Routing fallback is off: configure a distinct DIGEST_LLM_* primary endpoint.");
+    config = fallback;
+    if (cli.model) config.model = cli.model;
+  } else if (cli.useDigestFallback) {
     const digest = getDigestLlmConfig();
     const fallbackModel = digest.fallbackModel?.trim();
     const fallbackApiKey = digest.fallbackApiKey?.trim();

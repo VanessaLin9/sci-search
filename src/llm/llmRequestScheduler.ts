@@ -19,10 +19,20 @@ import {
   type RateLimitWaitPlan,
 } from "../routing/routingRetryPolicy.js";
 
-/** NVIDIA integrate API：保守 2,000 ms start-to-start（~30 RPM；quota 40 RPM）。 */
+/** NVIDIA 2s = 30 RPM < FAQ "Up to 40 rpm"; 10,000 requests/day.
+ * 2026-12-07 (owner verified): limits vary by model/shared traffic; no token quota stated;
+ * trial/prototyping terms. https://build.nvidia.com/faq
+ */
 export const NVIDIA_MIN_START_INTERVAL_MS = 2_000;
-/** Gemini project：保守 5,000 ms start-to-start（~12 RPM；AI Studio active 15 RPM）。 */
-export const GEMINI_MIN_START_INTERVAL_MS = 5_000;
+/** Gemini 7.5s = 8 RPM, about half the owner's measured 15 RPM (2026-12-07).
+ * Quotas are per project/model: RPM, input TPM, RPD (resets midnight Pacific).
+ * Free-tier numbers live in AI Studio, not the rate-limit docs; ~500 RPD/~250k TPM
+ * are unverified third-party estimates. Observed Google retryDelay: 52s.
+ * https://ai.google.dev/gemini-api/docs/rate-limits
+ * Flash-lite free tier is free of charge; inputs/outputs may improve Google products.
+ * https://aistudio.google.com/docs/models/gemini-3.5-flash-lite
+ */
+export const GEMINI_MIN_START_INTERVAL_MS = 7_500;
 
 export type LlmQuotaBucketPolicy = {
   minStartIntervalMs: number;
@@ -37,6 +47,15 @@ export const NVIDIA_LLM_RATE_POLICY: LlmQuotaBucketPolicy = {
 export const GEMINI_LLM_RATE_POLICY: LlmQuotaBucketPolicy = {
   minStartIntervalMs: GEMINI_MIN_START_INTERVAL_MS,
 };
+
+/** Synthetic 429: no HTTP request was sent while the shared bucket cooled down. */
+export class LlmCooldownError extends Error {
+  readonly status = 429;
+  readonly cooldown = true;
+  constructor(readonly remainingMs: number, readonly perDay = false) {
+    super(perDay ? "daily quota exhausted for this run" : `quota bucket cooling down (${remainingMs}ms)`);
+  }
+}
 
 export type LlmRequestSchedulerErrorKind = "deadline" | "aborted" | "invariant";
 
@@ -85,6 +104,8 @@ export type ScheduleLlmRequestOptions<T> = {
   /** Absolute deadline on the injected clock；permit 前超時則永不 execute。 */
   deadlineAtMs?: number;
   signal?: AbortSignal;
+  /** Managed callers fall back immediately during cooldown; a short retry may queue. */
+  rejectDuringCooldown?: boolean;
   execute: (context: LlmSchedulePermitContext) => Promise<T>;
   /** Observability for terminal 429（不等下一發 permit 才看得到 cooldown）（PR #35）。 */
   onCooldownUpdate?: (event: LlmCooldownUpdateEvent) => void;
@@ -94,6 +115,8 @@ export type LlmRequestScheduler = {
   schedule: <T>(options: ScheduleLlmRequestOptions<T>) => Promise<T>;
   /** Test／觀測：該 bucket 目前 blockedUntil（無此 bucket 時為 0）。 */
   getBlockedUntilMs: (bucket: string) => number;
+  getCooldownRemainingMs: (bucket: string) => number;
+  nowMs: () => number;
   /** Test／觀測：queue 深度（不含 in-flight；無此 bucket 時為 0）。 */
   getQueueSize: (bucket: string) => number;
 };
@@ -110,6 +133,7 @@ type QueueItem<T> = {
   enqueuedAtMs: number;
   deadlineAtMs?: number;
   signal?: AbortSignal;
+  rejectDuringCooldown?: boolean;
   onCooldownUpdate?: (event: LlmCooldownUpdateEvent) => void;
   resolve: (value: T) => void;
   reject: (reason: unknown) => void;
@@ -227,19 +251,21 @@ export function createLlmRequestScheduler(
     if (failure.kind !== "rate_limit") return;
     const plan = planRateLimitWait({
       headers: failure.headers,
+      error,
       nowMs: clock.now(),
       jitterMs,
     });
     const previousBlockedUntilMs = bucket.blockedUntilMs;
     // 較短的新 cooldown 不得覆蓋較長既有 blockedUntil（PR #35）。
-    const nextBlockedUntil = clock.now() + plan.waitMs;
+    const waitMs = plan.hintedWaitMs ?? plan.waitMs;
+    const nextBlockedUntil = clock.now() + waitMs;
     bucket.blockedUntilMs = Math.max(bucket.blockedUntilMs, nextBlockedUntil);
     // Observer 失敗不得阻斷 settle；cooldown 狀態已更新（PR #35）。
     try {
       onCooldownUpdate?.({
         bucket: bucket.id,
         source: plan.source,
-        waitMs: plan.waitMs,
+        waitMs,
         previousBlockedUntilMs,
         blockedUntilMs: bucket.blockedUntilMs,
         changed: bucket.blockedUntilMs !== previousBlockedUntilMs,
@@ -341,6 +367,10 @@ export function createLlmRequestScheduler(
           continue;
         }
 
+        if (item.rejectDuringCooldown && bucket.blockedUntilMs > now) {
+          rejectQueuedItem(item, new LlmCooldownError(bucket.blockedUntilMs - now));
+          continue;
+        }
         const earliest = earliestStartMs(bucket, now);
         if (item.deadlineAtMs != null && earliest > item.deadlineAtMs) {
           rejectQueuedItem(item, deadlineError());
@@ -407,6 +437,7 @@ export function createLlmRequestScheduler(
         enqueuedAtMs: clock.now(),
         deadlineAtMs: options.deadlineAtMs,
         signal: options.signal,
+        rejectDuringCooldown: options.rejectDuringCooldown,
         onCooldownUpdate: options.onCooldownUpdate,
         resolve,
         reject,
@@ -446,6 +477,8 @@ export function createLlmRequestScheduler(
   return {
     schedule: enqueue,
     getBlockedUntilMs: (bucketId: string) => getBucket(bucketId)?.blockedUntilMs ?? 0,
+    getCooldownRemainingMs: (bucketId: string) => Math.max(0, (getBucket(bucketId)?.blockedUntilMs ?? 0) - clock.now()),
+    nowMs: () => clock.now(),
     getQueueSize: (bucketId: string) => getBucket(bucketId)?.queue.length ?? 0,
   };
 }

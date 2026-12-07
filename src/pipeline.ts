@@ -1,3 +1,4 @@
+import { withLlmModelRun } from "./llm/llmModelAvailability.js";
 import type { Item } from "rss-parser";
 import { loadBiorxivFileConfig } from "./config.js";
 import { fetchBiorxivRecords } from "./fetchBiorxiv.js";
@@ -74,6 +75,10 @@ export type PipelineRunResult = {
  *（routing/gate 見 PR #11–#19；digest 失敗契約見 `runDigestPhase` / Phase 2b）。
  */
 export async function runPipeline(options: RunPipelineOptions): Promise<PipelineRunResult> {
+  return withLlmModelRun(() => runPipelineWithModels(options));
+}
+
+async function runPipelineWithModels(options: RunPipelineOptions): Promise<PipelineRunResult> {
   const sourceResults = await collectPapersFromSources(options);
   const deduped = dedupePapers(sourceResults.flatMap((result) => result.papers));
   const routing = await routeLifeSciencePapers({

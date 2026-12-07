@@ -1,3 +1,4 @@
+import type { ModelEndpointState, ModelUnavailable, LlmFallbackReasons } from "./llmModelAvailability.js";
 /**
  * 當日 LLM model 紀錄（PR #40）：digest footer 用 requested env + API `completion.model`。
  * 顯示層禁止硬編碼 muse／Gemini 等 provider id。
@@ -8,6 +9,12 @@ export type LlmModelUsage = {
   requested: string;
   /** Unique API-returned model ids from completions that came back. */
   observed?: string[];
+  unavailable?: ModelUnavailable;
+  /** Logical calls transferred to fallback, grouped by cause (not paper count). */
+  fallbackReasons?: LlmFallbackReasons;
+  primarySucceeded?: number;
+  keywordFallback?: number;
+  fallback?: LlmModelUsage & { succeeded: number };
 };
 
 export type DigestSummarizeModels = {
@@ -54,9 +61,10 @@ export function uniqueModels(models: Array<string | undefined | null>): string[]
 export function llmModelUsage(
   requested: string,
   observed: Array<string | undefined | null> = [],
+  state?: ModelEndpointState,
 ): LlmModelUsage {
   const unique = uniqueModels(observed);
-  return unique.length > 0 ? { requested, observed: unique } : { requested };
+  return { requested, ...(unique.length ? { observed: unique } : {}), ...(state?.unavailable ? { unavailable: state.unavailable } : {}), ...(state?.fallbackReasons ? { fallbackReasons: { ...state.fallbackReasons } } : {}) };
 }
 
 /** Footer 顯示契約（PR #40）：有 observed 用 API 回傳 id；否則退回當天 requested env。 */
@@ -88,7 +96,32 @@ export function sanitizePersistedLlmModelUsage(raw: unknown): LlmModelUsage | un
   const observed = Array.isArray(record.observed)
     ? record.observed.filter((item): item is string => typeof item === "string")
     : [];
-  return llmModelUsage(requested, observed);
+  const usage = llmModelUsage(requested, observed);
+  const unavailable = record.unavailable as Record<string, unknown> | undefined;
+  if (unavailable?.kind === "model_unavailable" && (unavailable.status === 404 || unavailable.status === 410) && typeof unavailable.host === "string") {
+    usage.unavailable = { kind: "model_unavailable", status: unavailable.status, host: unavailable.host };
+  }
+  if (record.fallbackReasons && typeof record.fallbackReasons === "object") {
+    const reasons = record.fallbackReasons as Record<string, unknown>;
+    const valid: LlmFallbackReasons = {};
+    for (const key of ["rate_limit", "model_unavailable", "provider_error", "parse_or_other"] as const) {
+      const count = finiteNumber(reasons[key]);
+      if (count != null && Number.isInteger(count) && count > 0) valid[key] = count;
+    }
+    if (Object.keys(valid).length) usage.fallbackReasons = valid;
+  }
+  const primarySucceeded = finiteNumber(record.primarySucceeded);
+  const keywordFallback = finiteNumber(record.keywordFallback);
+  if (primarySucceeded != null) usage.primarySucceeded = primarySucceeded;
+  if (keywordFallback != null) usage.keywordFallback = keywordFallback;
+  // Only one fallback level is written by our producers.
+  const fallback = record.fallback as Record<string, unknown> | undefined;
+  if (fallback && typeof fallback === "object") {
+    const fallbackUsage = sanitizePersistedLlmModelUsage({ ...fallback, fallback: undefined });
+    const succeeded = finiteNumber(fallback.succeeded);
+    if (fallbackUsage && succeeded != null) usage.fallback = { ...fallbackUsage, succeeded };
+  }
+  return usage;
 }
 
 export function sanitizeDigestLlmModelsSnapshot(raw: unknown): DigestLlmModelsSnapshot | undefined {
@@ -183,6 +216,7 @@ export function describeLlmModelOutcome(
   usage: LlmModelUsage | undefined,
   succeeded: number | undefined,
 ): string {
+  if (usage?.unavailable) return `${usage.requested} 已下線或不存在（HTTP ${usage.unavailable.status}）`;
   const requested = usage?.requested ? `（請求：${usage.requested}）` : "";
   if (succeeded === 0) return `無成功${requested}`;
   if (succeeded == null) return `成功數未知${requested}`;

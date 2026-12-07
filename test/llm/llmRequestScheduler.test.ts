@@ -113,7 +113,7 @@ describe("llmRequestScheduler", { concurrency: false }, () => {
     assert.deepEqual(clock.sleeps, [NVIDIA_MIN_START_INTERVAL_MS]);
   });
 
-  test("different buckets do not wait on each other; Gemini uses 5s policy", async () => {
+  test("different buckets do not wait on each other; Gemini uses 7.5s policy", async () => {
     const clock = createFakeClock();
     const scheduler = createLlmRequestScheduler({
       clock,
@@ -166,7 +166,7 @@ describe("llmRequestScheduler", { concurrency: false }, () => {
     assert.equal(nvidiaStarts[0], geminiStarts[0]);
   });
 
-  test("distinct Gemini quota ids both use 5s policy and stay isolated", async () => {
+  test("distinct Gemini quota ids both use 7.5s policy and stay isolated", async () => {
     const clock = createManualClock(1_000_000);
     const scheduler = createLlmRequestScheduler({
       clock,
@@ -218,7 +218,7 @@ describe("llmRequestScheduler", { concurrency: false }, () => {
       },
     });
     await flushMicrotasks();
-    // B waits only Gemini 5s spacing; A is held by its own 20s cooldown.
+    // B waits only Gemini 7.5s spacing; A is held by its own 20s cooldown.
     assert.ok(clock.pendingSleeps.includes(GEMINI_MIN_START_INTERVAL_MS));
     assert.ok(clock.pendingSleeps.includes(20_000));
 
@@ -235,7 +235,7 @@ describe("llmRequestScheduler", { concurrency: false }, () => {
     const bStarts = starts.filter((s) => s.bucket === geminiB).map((s) => s.at);
     assert.equal(aStarts.length, 2);
     assert.equal(bStarts.length, 2);
-    // Fingerprinted Gemini ids keep 5s policy (not NVIDIA 2s) and do not share cooldown.
+    // Fingerprinted Gemini ids keep 7.5s policy (not NVIDIA 2s) and do not share cooldown.
     assert.ok(bStarts[1]! - bStarts[0]! >= GEMINI_MIN_START_INTERVAL_MS);
     assert.ok(bStarts[1]! - bStarts[0]! < 20_000);
     assert.ok(aStarts[1]! - aStarts[0]! >= 20_000);

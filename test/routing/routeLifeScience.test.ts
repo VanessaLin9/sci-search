@@ -191,7 +191,7 @@ describe("routeLifeSciencePapers gate boundary", { concurrency: 1 }, () => {
     assert.equal(result.excluded[0]?.method, "routing-keyword-fallback");
     assert.equal(result.stats.keywordFallbackNo, 1);
     assert.equal(result.stats.llmNo, 0);
-    assert.ok(clock.sleeps.length >= 1, "429 should wait before retry");
+    assert.deepEqual(clock.sleeps, [], "429 without a short hint should degrade immediately");
   });
 
   test("classifier degrade uses keyword fallback: invalid JSON → broad-science excluded", async () => {

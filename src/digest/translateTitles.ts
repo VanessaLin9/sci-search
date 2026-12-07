@@ -1,3 +1,4 @@
+import { noteEndpointFallback } from "../llm/llmModelAvailability.js";
 /**
  * Phase 2b：overflow（非 featured）批次翻英文標題 → `titleZh`。
  *
@@ -50,7 +51,7 @@ export async function translateOverflowTitles(options: {
   const overflow = options.papers.filter(
     (paper) => !paper.featured && paper.digestLine && paper.digestLine !== "skip",
   );
-  const config = options.config ?? getDigestLlmConfig();
+  const config: DigestLlmConfig = { ...(options.config ?? getDigestLlmConfig()), modelState: { stage: "translate", role: "primary" } };
   const clock = options.clock ?? systemClock;
   const retryContext: DigestRetryContext = {
     budget: createRoutingBudget(clock, options.stageBudgetMs),
@@ -72,6 +73,7 @@ export async function translateOverflowTitles(options: {
         fallbackSucceeded: 0,
         failed: 0,
         primaryModel: config.model,
+        primaryState: config.modelState,
         primaryObserved,
         fallbackConfig,
         fallbackObserved,
@@ -145,6 +147,7 @@ export async function translateOverflowTitles(options: {
       fallbackSucceeded,
       failed,
       primaryModel: config.model,
+      primaryState: config.modelState,
       primaryObserved,
       fallbackConfig,
       fallbackObserved,
@@ -206,6 +209,7 @@ async function translateBatchWithFallback(options: {
     logDigest(
       `${options.batchLabel}: primary failed (${message}); fallback for ${options.batch.length} paper(s)`,
     );
+    noteEndpointFallback(options.config.modelState, classifyRoutingFailure(error).kind);
     return retryMissingOnFallback({
       items: options.batch,
       kept: new Map(),
@@ -230,6 +234,7 @@ async function translateBatchWithFallback(options: {
   logDigest(
     `${options.batchLabel}: primary salvaged ${primary.titleZhById.size}; fallback for ${missing.length} paper(s)`,
   );
+  noteEndpointFallback(options.config.modelState, "parse");
   return retryMissingOnFallback({
     items: missing,
     kept: primary.titleZhById,
@@ -264,6 +269,7 @@ async function retryMissingOnFallback(options: {
     try {
       outcome = await attempt();
     } catch (error) {
+      if (options.fallbackConfig.providerProfile?.id === "nvidia") throw error;
       const retry = await waitForDigestFallbackRetry(
         options.retryContext,
         classifyRoutingFailure(error),
@@ -303,6 +309,7 @@ function translateModels(options: {
   fallbackSucceeded: number;
   failed: number;
   primaryModel: string;
+  primaryState?: DigestLlmConfig["modelState"];
   primaryObserved: string[];
   fallbackConfig: DigestLlmConfig | undefined;
   fallbackObserved: string[];
@@ -311,12 +318,12 @@ function translateModels(options: {
     requested: options.requested,
     succeeded: options.primarySucceeded + options.fallbackSucceeded,
     failed: options.failed,
-    model: llmModelUsage(options.primaryModel, options.primaryObserved),
+    model: llmModelUsage(options.primaryModel, options.primaryObserved, options.primaryState),
     primarySucceeded: options.primarySucceeded,
     ...(options.fallbackConfig
       ? {
           fallback: {
-            ...llmModelUsage(options.fallbackConfig.model, options.fallbackObserved),
+            ...llmModelUsage(options.fallbackConfig.model, options.fallbackObserved, options.fallbackConfig.modelState),
             succeeded: options.fallbackSucceeded,
           },
         }

@@ -217,7 +217,7 @@ describe("llmTransportRateLimit integration", { concurrency: false }, () => {
     assert.ok(starts[1]! - starts[0]! >= NVIDIA_MIN_START_INTERVAL_MS);
   });
 
-  test("Gemini digest attempts use 5s policy and do not block NVIDIA", async () => {
+  test("Gemini digest attempts use 7.5s policy and do not block NVIDIA", async () => {
     const clock = createFakeClock(1_000_000);
     installLlmRateLimitTestHarness({ useProviderPolicies: true, clock });
     resetRoutingLlmClientCache();

@@ -4,7 +4,7 @@
  * `--use-digest-fallback` 讓這次 probe 一開始就打 fallback endpoint。
  * 預設讀 `fixtures/translate-samples.json`（不綁 processed date）。
  *
- *   npm run probe:translate -- --model meta/muse-glimmer-30b
+ *   npm run probe:translate -- --model gemini-3.5-flash-lite
  *   npm run probe:translate -- --use-digest-fallback
  *   npm run probe:translate -- --limit 5
  *   npm run probe:translate -- --smoke-only

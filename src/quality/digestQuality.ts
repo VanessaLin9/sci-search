@@ -20,6 +20,9 @@ type ModelStatus = {
   failed?: number;
   primaryModel: string;
   fallbackModel: string;
+  keywordFallback?: number;
+  fallbackReasons?: LlmModelUsage["fallbackReasons"];
+  issues?: string[];
 };
 export type DigestQuality = {
   reportDate: string;
@@ -88,6 +91,7 @@ export function buildDigestQuality(
     failed: number | undefined,
     primary?: LlmModelUsage,
     fallback?: LlmModelUsage,
+    keywordFallback?: number,
   ) {
     if (requested <= 0) return;
     models.push({
@@ -97,8 +101,11 @@ export function buildDigestQuality(
       fallbackSucceeded,
       failed,
       primaryModel: describeLlmModelOutcome(primary, primarySucceeded),
+      keywordFallback,
+      fallbackReasons: primary?.fallbackReasons,
+      issues: [...modelUnavailableIssues(stage, primary, fallback), ...fallbackReasonIssues(stage, primary)],
       fallbackModel:
-        stage === "routing" || stage === "spatial"
+        !fallback && (stage === "routing" || stage === "spatial")
           ? "規則備援"
           : describeLlmModelOutcome(fallback, fallbackSucceeded),
     });
@@ -108,10 +115,12 @@ export function buildDigestQuality(
     addModel(
       "routing",
       r.stats.llmClassified + r.stats.keywordFallbackClassified,
-      r.stats.llmClassified,
-      r.stats.keywordFallbackClassified,
+      r.model?.primarySucceeded ?? r.stats.llmClassified,
+      r.model?.fallback ? r.model.fallback.succeeded : r.stats.keywordFallbackClassified,
       undefined,
       r.model,
+      r.model?.fallback,
+      r.stats.keywordFallbackClassified,
     );
   }
   const d = input.digest;
@@ -122,10 +131,12 @@ export function buildDigestQuality(
         d.tagging.llmClassified,
         d.tagging.llmTagged + d.tagging.fallback,
       ),
-      d.tagging.llmTagged,
-      d.tagging.fallback,
+      d.models?.spatial?.primarySucceeded ?? d.tagging.llmTagged,
+      d.models?.spatial?.fallback ? d.models.spatial.fallback.succeeded : d.tagging.fallback,
       d.tagging.failures,
       d.models?.spatial,
+      d.models?.spatial?.fallback,
+      d.tagging.fallback,
     );
     const s = d.summarize;
     const sm = d.models?.summarize;
@@ -172,6 +183,9 @@ export function buildDigestQuality(
     issues.push("llm-status-unknown");
   }
   if (email !== "sent") issues.push(`email-${email}`);
+  issues.push(...models.flatMap((model) => model.issues ?? []));
+  if (!issues.includes("llm-fallback") && models.some((m) => (m.keywordFallback ?? 0) > 0))
+    issues.push("llm-fallback");
   return {
     reportDate: input.reportDate,
     status: issues.length ? "attention" : "complete",
@@ -218,8 +232,24 @@ export function digestQualityLines(quality: DigestQuality): string[] {
     ...sourceQualityLines(quality.sources),
     ...quality.models.map(
       (m) =>
-        `${m.stage}：主成功 ${m.primarySucceeded ?? "未知"}/${m.requested}；備援 ${m.fallbackSucceeded ?? "未知"}；失敗 ${m.failed ?? "未知"}；主模型 ${m.primaryModel}；備援模型 ${m.fallbackModel}`,
+        `${m.stage}：主成功 ${m.primarySucceeded ?? "未知"}/${m.requested}；備援 ${m.fallbackSucceeded ?? "未知"}；失敗 ${m.failed ?? "未知"}；主模型 ${m.primaryModel}；備援模型 ${m.fallbackModel}${m.keywordFallback == null ? "" : `；規則備援 ${m.keywordFallback}`}${m.issues?.length ? `；${m.issues.join("、")}` : ""}`,
     ),
     `寄送結果：${EMAIL_LABELS[quality.email]}`,
   ];
+}
+
+function modelUnavailableIssues(stage: string, primary?: LlmModelUsage, fallback?: LlmModelUsage): string[] {
+  const label = ({ routing: "路由", spatial: "空間分類", summarize: "摘要", translate: "翻譯" } as Record<string, string>)[stage] ?? stage;
+  return ([["主", primary], ["備援", fallback]] as const).flatMap(([role, usage]) =>
+    usage?.unavailable ? [`${label}${role}模型 ${usage.requested} 已下線或不存在（HTTP ${usage.unavailable.status}）`] : [],
+  );
+}
+
+function fallbackReasonIssues(stage: string, primary?: LlmModelUsage): string[] {
+  const label = ({ routing: "路由", spatial: "空間分類", summarize: "摘要", translate: "翻譯" } as Record<string, string>)[stage] ?? stage;
+  const reasons = primary?.fallbackReasons;
+  const labels = { rate_limit: "限流", model_unavailable: "模型下線或不存在", provider_error: "伺服器或連線失敗／逾時", parse_or_other: "回應缺漏或格式問題" };
+  return (Object.keys(labels) as Array<keyof typeof labels>).flatMap((kind) =>
+    reasons?.[kind] ? [`${label}因${labels[kind]}改用備援 ${reasons[kind]} 次`] : [],
+  );
 }

@@ -1,3 +1,4 @@
+import { normalizeLlmModelId } from "../llm/llmProviderProfile.js";
 import type { ChatCompletionCreateParamsNonStreaming } from "openai/resources/chat/completions";
 import { DIGEST_TRANSLATE_SYSTEM_PROMPT } from "../domain/life-science/prompts/translate.system.js";
 import type { DigestLlmConfig } from "./config.js";
@@ -14,7 +15,7 @@ export function buildDigestTranslateCompletionParams(
   const params: ChatCompletionCreateParamsNonStreaming & {
     chat_template_kwargs?: { enable_thinking?: boolean; clear_thinking?: boolean };
   } = {
-    model: config.model,
+    model: normalizeLlmModelId(config.model, config.baseUrl),
     temperature: 0,
     stream: false,
     max_tokens: maxTokensOverride ?? config.maxTokens,

@@ -93,3 +93,8 @@ export function resolveLlmProviderProfile(options: {
     policy: GENERIC_LLM_RATE_POLICY,
   };
 }
+
+/** Google catalog ids have a resource prefix; OpenAI-compatible chat uses the bare id. */
+export function normalizeLlmModelId(model: string, baseUrl: string): string {
+  return isGeminiOpenAiCompatibleApi(baseUrl) ? model.replace(/^models\//, "") : model;
+}

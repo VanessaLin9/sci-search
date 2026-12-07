@@ -1,5 +1,6 @@
+import { installLlmRateLimitTestHarness } from "../../src/llm/llmTransportRateLimit.js";
 import assert from "node:assert/strict";
-import { after, before, describe, test } from "node:test";
+import { after, before, beforeEach, describe, test } from "node:test";
 import type { ChatCompletion } from "openai/resources/chat/completions";
 import type { DigestLlmConfig } from "../../src/digest/config.js";
 import { resetDigestLlmClientCache } from "../../src/digest/digestLlmClient.js";
@@ -159,6 +160,8 @@ function httpError(status: number, message: string, headers?: Record<string, str
 
 const scopeBySourceId = new Map<string, SourceScope>([["science", "broad-science"]]);
 
+beforeEach(() => installLlmRateLimitTestHarness({ minStartIntervalMs: 0 }));
+
 let originalFetch: typeof fetch;
 let originalConsoleLog: typeof console.log;
 
@@ -182,6 +185,7 @@ describe("summarizeFeaturedPapers dual-model fallback", () => {
     for (const recovers of [true, false]) {
       test(`${fixture.date}: ${fixture.missing}/12 fallback 503s ${recovers ? "recover" : "remain visible"} without redoing successes`, async (t) => {
         const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
         const papers = Array.from({ length: 12 }, (_, i) =>
           featuredPaper(`p${i}`),
         );
@@ -225,7 +229,7 @@ describe("summarizeFeaturedPapers dual-model fallback", () => {
         assert.equal(
           requests.filter((request) => request.model === "primary-model")
             .length,
-          12,
+          1,  // 404/410 opens the primary circuit for the remaining papers.
         );
         for (const paper of papers) {
           assert.equal(
@@ -310,6 +314,7 @@ describe("summarizeFeaturedPapers dual-model fallback", () => {
   test("permanent fallback 410 and malformed output are not retried", async () => {
     for (const malformed of [false, true]) {
       const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
       const { requests } = installSummarizeFetch((request) => {
         if (request.model === "primary-model" || !malformed)
           return httpError(410, "gone");
@@ -335,6 +340,7 @@ describe("summarizeFeaturedPapers dual-model fallback", () => {
 
   test("fallback 503 retry is skipped when wait plus useful request exceeds shared budget", async (t) => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const logs: string[] = [];
     t.mock.method(console, "log", (...args: unknown[]) =>
       logs.push(args.join(" ")),
@@ -366,6 +372,7 @@ describe("summarizeFeaturedPapers dual-model fallback", () => {
 
   test("fallback retry timeout is clipped to the shared time left after request and backoff", async (t) => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const logs: string[] = [];
     t.mock.method(console, "log", (...args: unknown[]) =>
       logs.push(args.join(" ")),
@@ -516,6 +523,7 @@ describe("summarizeFeaturedPapers dual-model fallback", () => {
   test("429 waits once then retries primary before fallback", async () => {
     const paper = featuredPaper("p4");
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     let primaryCalls = 0;
     const { requests } = installSummarizeFetch((request) => {
       if (request.model === "primary-model") {
@@ -553,6 +561,7 @@ describe("summarizeFeaturedPapers dual-model fallback", () => {
   test("429 with successful primary retry never calls fallback", async () => {
     const paper = featuredPaper("p5");
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     let primaryCalls = 0;
     const { requests } = installSummarizeFetch((request) => {
       if (request.model === "primary-model") {
@@ -585,6 +594,7 @@ describe("summarizeFeaturedPapers dual-model fallback", () => {
   test("budget exhaustion skips fallback and counts as failed", async () => {
     const paper = featuredPaper("p6");
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const { requests } = installSummarizeFetch((request) => {
       if (request.model === "primary-model") {
         // Advance wall budget past stage limit before fallback can start.

@@ -22,6 +22,7 @@ function isLlmSchedulerDeadlineError(error: unknown): boolean {
 }
 
 export type RoutingFailureKind =
+  | "model_unavailable"
   | "timeout"
   | "network"
   | "rate_limit"
@@ -69,6 +70,13 @@ export function classifyRoutingFailure(
 ): ClassifiedRoutingFailure {
   const message = messageOf(error);
   const attachedFinish = finishReasonOf(error) ?? finishReason;
+
+  if (typeof error === "object" && error !== null && "status" in error) {
+    const status = Number((error as { status: unknown }).status);
+    if (status === 404 || status === 410) {
+      return { kind: "model_unavailable", message, status, finishReason: attachedFinish };
+    }
+  }
 
   if (
     error instanceof APIConnectionTimeoutError ||
@@ -182,7 +190,7 @@ export function isTransportFailure(kind: RoutingFailureKind): boolean {
 }
 
 export function isFatalProviderFailure(kind: RoutingFailureKind): boolean {
-  return kind === "auth" || kind === "config";
+  return kind === "auth" || kind === "config" || kind === "model_unavailable";
 }
 
 export function isSplitRecoverableFailure(kind: RoutingFailureKind): boolean {

@@ -14,7 +14,7 @@ export function installPipelineTestEnv(): void {
   process.env.DIGEST_LLM_FALLBACK_BASE_URL =
     "https://generativelanguage.googleapis.com/v1beta/openai";
   process.env.DEBUG_NORMALIZED = "0";
-  // Shared rate limiter uses real 2s/5s policies in production; tests must not sleep（PR #35）。
+  // Shared rate limiter uses real 2s/7.5s policies in production; tests must not sleep（PR #35）。
   installLlmRateLimitTestHarness({ minStartIntervalMs: 0 });
 }
 
