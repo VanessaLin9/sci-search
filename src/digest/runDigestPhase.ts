@@ -7,6 +7,7 @@
  * - translate 整批或單篇失敗 → 同一批缺的 id 改打 digest fallback endpoint；再失敗才留英文標題
  * - A/B 不再由第二個 digest tagging LLM 決定（PR #38）
  */
+import { capOverflow } from "./capOverflow.js";
 import { loadDigestFileConfig } from "../config.js";
 import {
   applyKeywordDigestFallback,
@@ -112,7 +113,12 @@ export async function runDigestPhase(options: {
   scopeBySourceId: ReadonlyMap<string, SourceScope>;
 }): Promise<DigestPhaseResult> {
   const { papers, sources, scopeBySourceId } = options;
-  const { maxFeatured, overflowShowTitleZh, spatialConfidenceThreshold } = loadDigestFileConfig();
+  const {
+    maxFeatured,
+    maxOverflowPerSource,
+    overflowShowTitleZh,
+    spatialConfidenceThreshold,
+  } = loadDigestFileConfig();
   const priorityBySourceId = buildSourcePriorityById(sources);
   const llmTagging = isDigestLlmEnabled();
 
@@ -158,7 +164,7 @@ export async function runDigestPhase(options: {
     taggingStats = keywordFallbackStatsForPapers(papers, spatialConfidenceThreshold);
   }
 
-  const { papers: selected, stats: selectionStats, diagnostics } = selectFeatured(tagged, {
+  const { papers: beforeCap, stats: selectionStats, diagnostics } = selectFeatured(tagged, {
     maxFeatured,
     priorityBySourceId,
   });
@@ -179,6 +185,27 @@ export async function runDigestPhase(options: {
         : ""),
   );
 
+  const { papers: selected, capped } = capOverflow(
+    beforeCap,
+    maxOverflowPerSource,
+    priorityBySourceId,
+  );
+  // Persist selection counters for the papers that can actually appear in this email.
+  selectionStats.total -= capped.length;
+  selectionStats.candidates -= capped.length;
+  selectionStats.overflow -= capped.length;
+  for (const paper of capped) {
+    if (paper.digestLine === "line-a") {
+      selectionStats.lineA -= 1;
+      selectionStats.overflowLineA -= 1;
+    } else if (paper.digestLine === "line-b") {
+      selectionStats.lineB -= 1;
+      selectionStats.overflowLineB -= 1;
+    } else {
+      selectionStats.preprint -= 1;
+      selectionStats.overflowPreprint -= 1;
+    }
+  }
   let enriched: ClassifiedPaper[] = selected;
   let summarizeStats = emptySummarizeStats();
   let translateStats = emptyTranslateStats();
@@ -240,6 +267,7 @@ export async function runDigestPhase(options: {
     enabled: true,
     llmTagging,
     papers: enriched,
+    furtherReadingCapped: capped,
     tagging: taggingStats,
     selection: selectionStats,
     summarize: summarizeStats,

@@ -3,6 +3,7 @@ import type { Source } from "../types.js";
 import { sourceCoverageSchema, type SourceCoverage } from "./sourceCoverage.js";
 
 export const sourceStatusSchema = z.object({
+  furtherReadingCapped: z.number().int().nonnegative().optional(),
   sourceId: z.string(),
   status: z.enum(["succeeded", "failed", "not-attempted"]),
   reason: z.string().optional(),
@@ -21,6 +22,7 @@ export function summarizeSourceStatuses(
     reason?: string;
     coverage?: SourceCoverage;
   }[],
+  capped: ReadonlyArray<{ sourceId: string }> = [],
 ): SourceStatus[] {
   return sources.map((source) => {
     const result = results.find((entry) => entry.stats.sourceId === source.id);
@@ -36,6 +38,8 @@ export function summarizeSourceStatuses(
       sourceId: source.id,
       sourceName: source.name,
       status: result.status,
+      furtherReadingCapped: capped.filter((paper) => paper.sourceId === source.id)
+        .length,
       ...(result.coverage ? { coverage: result.coverage } : {}),
       ...(result.status === "failed"
         ? { reason: result.reason ?? "source-processing-failed" }

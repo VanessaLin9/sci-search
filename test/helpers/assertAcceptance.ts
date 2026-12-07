@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { filterPapersByIntakeWindow } from "../../src/filterPapers.js";
 import { loadDigestFileConfig } from "../../src/config.js";
 import { validateProcessedPapersFile, type ProcessedPapersFile } from "../../src/processedData.js";
 import type { ClassifiedPaper } from "../../src/types.js";
@@ -16,8 +17,8 @@ function assertTitlesArePlainText(papers: ClassifiedPaper[]): void {
 function assertReportDateAlignment(papers: ClassifiedPaper[], reportDate: string): void {
   for (const paper of papers) {
     assert.ok(
-      paper.publishedDate.startsWith(reportDate),
-      `paper ${paper.id} publishedDate ${paper.publishedDate} should match ${reportDate}`,
+      filterPapersByIntakeWindow([paper], reportDate, loadDigestFileConfig().firstSeenLookbackDays).length === 1,
+      `paper ${paper.id} publishedDate ${paper.publishedDate} should be within the intake window of ${reportDate}`,
     );
   }
 }
@@ -123,7 +124,7 @@ export function assertSnapshotBusyDayOutput(
 
   const { maxFeatured } = loadDigestFileConfig();
   assert.ok(
-    processed.papers.length >= options.minPapers,
+    processed.papers.length + (processed.furtherReadingCapped?.length ?? 0) >= options.minPapers,
     `expected at least ${options.minPapers} papers, got ${processed.papers.length}`,
   );
   assert.equal(processed.digest?.selection.featured, maxFeatured, "featured should fill maxFeatured");

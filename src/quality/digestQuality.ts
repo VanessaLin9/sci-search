@@ -36,6 +36,7 @@ export type DigestQuality = {
     unread: string[];
     details?: SourceStatus[];
   };
+  furtherReadingCapped: { total: number; bySource: Record<string, number> };
   models: ModelStatus[];
   email: EmailOutcome;
 };
@@ -185,6 +186,17 @@ export function buildDigestQuality(
     selected: { featured: featured.length, overflow: overflow.length },
     chinese,
     sources,
+    furtherReadingCapped: {
+      total: input.sourceStatus?.reduce(
+        (sum, source) => sum + (source.furtherReadingCapped ?? 0), 0,
+      ) ?? 0,
+      bySource: Object.fromEntries(
+        (input.sourceStatus ?? []).map((source) => [
+          source.sourceId,
+          source.furtherReadingCapped ?? 0,
+        ]),
+      ),
+    },
     models,
     email,
   };
@@ -201,7 +213,15 @@ export function sourceQualityLines(
       ? `${source.sourceName}（抓取失敗${source.reason ? `：${source.reason}` : ""}）`
       : id;
   };
+  const capped = (sources.details ?? []).filter((source) => source.furtherReadingCapped);
+  const cappedDescription = capped
+    .map((source) => `${source.sourceName ?? source.sourceId} ${source.furtherReadingCapped} 篇`)
+    .join("、");
+  const cappedTotal = capped.reduce((sum, source) => sum + (source.furtherReadingCapped ?? 0), 0);
   return [
+    ...(capped.length
+      ? [`延伸閱讀超過上限未收：${cappedDescription}（共 ${cappedTotal} 篇）`]
+      : []),
     `來源讀取成功 ${sources.succeeded}；失敗 ${sources.failed.length}；未讀取 ${sources.unread.length}。`,
     ...(sources.failed.length
       ? [`來源失敗：${sources.failed.map(describeFailure).join("、")}`]

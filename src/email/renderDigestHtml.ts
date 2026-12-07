@@ -22,6 +22,7 @@ import { buildDigestSubject } from "../domain/life-science/email/subject.js";
 import type { ClassifiedPaper, DigestLine } from "../types.js";
 import {
   groupOverflowByJournal,
+  latePublicationLabel,
   renderJournalDoiLine,
   renderTopicTags,
   sortPapersForDisplay,
@@ -41,7 +42,7 @@ export type RenderDigestHtmlOptions = {
   modelFooter?: DigestModelFooterSource;
 };
 
-function renderFeaturedArticle(paper: ClassifiedPaper): string {
+function renderFeaturedArticle(paper: ClassifiedPaper, reportDate: string): string {
   const titleZh = paper.titleZh?.trim();
   const summaryZh = paper.summaryZh?.trim();
   const abstract = paper.abstract?.trim();
@@ -66,7 +67,7 @@ function renderFeaturedArticle(paper: ClassifiedPaper): string {
       </h3>
       ${zhTitleBlock}
       ${renderTopicTags(paper.topicTags)}
-      ${renderJournalDoiLine(paper)}
+      ${renderJournalDoiLine(paper, reportDate)}
       ${summaryBlock}
     </article>
   `.trim();
@@ -78,6 +79,7 @@ function renderDigestLineSection(
   badgeLabel: string,
   heading: string,
   papers: ClassifiedPaper[],
+  reportDate: string,
 ): string {
   const sectionHeading = `
     <h2 style="margin:36px 0 14px;font-size:18px;color:#1a1a1a;border-bottom:1px solid #e2e2dc;padding-bottom:6px;">
@@ -97,10 +99,11 @@ function renderDigestLineSection(
     `.trim();
   }
 
-  return `${sectionHeading}\n${papers.map((paper) => renderFeaturedArticle(paper)).join("\n")}`;
+  return `${sectionHeading}\n${papers.map((paper) => renderFeaturedArticle(paper, reportDate)).join("\n")}`;
 }
 
-function renderOverflowItem(paper: ClassifiedPaper): string {
+function renderOverflowItem(paper: ClassifiedPaper, reportDate: string): string {
+  const dateLabel = latePublicationLabel(paper, reportDate);
   const titleZh = paper.titleZh?.trim();
   const zhLine = titleZh
     ? `<span style="display:block;margin-top:2px;font-size:13px;color:#888;line-height:1.4;">${escapeHtml(titleZh)}</span>`
@@ -110,12 +113,14 @@ function renderOverflowItem(paper: ClassifiedPaper): string {
     <li style="margin:0 0 10px;font-size:14px;line-height:1.45;">
       <a href="${escapeHtml(paper.url)}" style="color:#2c5f8d;text-decoration:none;" target="_blank" rel="noopener noreferrer">${escapeHtml(paper.title)}</a>
       ${zhLine}
+      ${dateLabel ? `<span style="font-size:12px;color:#888;">${escapeHtml(dateLabel)}</span>` : ""}
     </li>
   `.trim();
 }
 
 function renderOverflowSection(
   overflow: ClassifiedPaper[],
+  reportDate: string,
   priorityBySourceId?: ReadonlyMap<string, number>,
 ): string {
   if (overflow.length === 0) return "";
@@ -127,7 +132,7 @@ function renderOverflowSection(
       <div style="margin:0 0 18px;">
         <h3 style="margin:0 0 8px;font-size:15px;color:#1a1a1a;border-left:3px solid #2c5f8d;padding-left:10px;">${escapeHtml(group.journal)} <span style="font-size:13px;color:#888;font-weight:normal;">(${group.papers.length})</span></h3>
         <ul style="margin:0;padding:0 0 0 18px;list-style:disc;">
-          ${group.papers.map((paper) => renderOverflowItem(paper)).join("\n")}
+          ${group.papers.map((paper) => renderOverflowItem(paper, reportDate)).join("\n")}
         </ul>
       </div>
     `,
@@ -205,9 +210,9 @@ export function renderDigestHtml(options: RenderDigestHtmlOptions): string {
           : line === "line-b"
             ? featuredByLine["line-b"]
             : featuredByLine.preprint;
-      return renderDigestLineSection(line, badgeStyle, badgeLabel, heading, sectionPapers);
+      return renderDigestLineSection(line, badgeStyle, badgeLabel, heading, sectionPapers, reportDate);
     }).join("\n");
-    body = `${featuredSections}\n${renderOverflowSection(overflow, priorityBySourceId)}`;
+    body = `${featuredSections}\n${renderOverflowSection(overflow, reportDate, priorityBySourceId)}`;
   }
 
   const metaFeatured = featured.length;

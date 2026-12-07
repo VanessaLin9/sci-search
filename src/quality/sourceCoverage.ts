@@ -3,6 +3,7 @@ import { z } from "zod";
 import { TIME_ZONE } from "../date.js";
 
 export const sourceCoverageSchema = z.object({
+  intakeCount: z.number().int().nonnegative().optional(),
   rawItemCount: z.number().int().nonnegative(),
   missingDateCount: z.number().int().nonnegative(),
   reportDateItemCount: z.number().int().nonnegative(),
@@ -26,6 +27,7 @@ export function buildSourceCoverage(
   dates: (string | undefined)[],
   reportDate: string,
   onReportDateCount: number,
+  intakeCount?: number,
 ): SourceCoverage {
   const usableDates: string[] = [];
   for (const date of dates) {
@@ -37,7 +39,7 @@ export function buildSourceCoverage(
   ).length;
   const latestItemDate = usableDates.sort().at(-1);
   let zeroReason: SourceCoverage["zeroReason"];
-  if (onReportDateCount === 0) {
+  if ((intakeCount ?? onReportDateCount) === 0) {
     if (!dates.length) zeroReason = "empty-feed";
     else if (!usableDates.length) zeroReason = "unusable-dates";
     else if (reportDateItemCount) zeroReason = "filtered-out";
@@ -45,6 +47,7 @@ export function buildSourceCoverage(
     else zeroReason = "date-mismatch";
   }
   return {
+    ...(intakeCount !== undefined ? { intakeCount } : {}),
     rawItemCount: dates.length,
     missingDateCount: dates.length - usableDates.length,
     reportDateItemCount,
@@ -75,5 +78,8 @@ export function sourceCoverageLine(
     "date-mismatch": "但沒有符合今天日期的（日期不符）",
     "filtered-out": `其中 ${coverage.reportDateItemCount} 篇符合報告日，但經既有篩選後為零篇`,
   };
-  return `${name}：抓到 ${coverage.rawItemCount} 篇，${coverage.zeroReason ? reasons[coverage.zeroReason] : `篩選後 ${coverage.onReportDateCount} 篇符合報告日`}；最新文章日期 ${coverage.latestItemDate ?? "未知"}（台北時區）${coverage.missingDateCount ? `；${coverage.missingDateCount} 篇沒有可用日期` : ""}。`;
+  const acceptedDescription = coverage.intakeCount === undefined
+    ? `篩選後 ${coverage.onReportDateCount} 篇符合報告日`
+    : `日期篩選後 ${coverage.intakeCount} 篇可收錄（含晚到文章）`;
+  return `${name}：抓到 ${coverage.rawItemCount} 篇，${coverage.zeroReason ? reasons[coverage.zeroReason] : acceptedDescription}；最新文章日期 ${coverage.latestItemDate ?? "未知"}（台北時區）${coverage.missingDateCount ? `；${coverage.missingDateCount} 篇沒有可用日期` : ""}。`;
 }
