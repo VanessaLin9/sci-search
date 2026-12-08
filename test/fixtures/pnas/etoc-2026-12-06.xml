@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns="http://purl.org/rss/1.0/"
+         xmlns:cc="http://web.resource.org/cc/"
+         xmlns:content="http://purl.org/rss/1.0/modules/content/"
+         xmlns:dc="http://purl.org/dc/elements/1.1/"
+         xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/">
+   <channel rdf:about="https://www.pnas.org/loi/pnas?af=R">
+      <title>PNAS table of contents (trimmed 2026-12-06 capture)</title>
+      <link>https://www.pnas.org/loi/pnas?af=R</link>
+      <description>Three items from the saved public feed.</description>
+   </channel>
+   <item rdf:about="https://www.pnas.org/doi/abs/10.1073/iti4826123?af=R">
+      <title>In This Issue</title>
+      <link>https://www.pnas.org/doi/abs/10.1073/iti4826123?af=R</link>
+      <dc:date>2026-12-01T08:00:00Z</dc:date>
+      <prism:coverDate>2026-12-01T08:00:00Z</prism:coverDate>
+   </item>
+   <item rdf:about="https://www.pnas.org/doi/abs/10.1073/pnas.2629175123?af=R">
+      <title>Inactivation of the RB1 and PTPN14 tumor suppressors cooperatively enables the lifespan extension activity of the human papillomavirus E7 oncoprotein</title>
+      <link>https://www.pnas.org/doi/abs/10.1073/pnas.2629175123?af=R</link>
+      <dc:date>2026-11-23T08:00:00Z</dc:date>
+      <prism:coverDate>2026-12-01T08:00:00Z</prism:coverDate>
+   </item>
+   <item rdf:about="https://www.pnas.org/doi/abs/10.1073/pnas.2622549123?af=R">
+      <title>Design of ionic self-assembled monolayers suppressing proton release to mitigate proton-based degradation of perovskite solar cells</title>
+      <link>https://www.pnas.org/doi/abs/10.1073/pnas.2622549123?af=R</link>
+      <dc:date>2026-11-25T08:00:00Z</dc:date>
+      <prism:coverDate>2026-12-01T08:00:00Z</prism:coverDate>
+   </item>
+</rdf:RDF>
