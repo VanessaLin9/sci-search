@@ -66,6 +66,7 @@ export async function runProbeDigestSmoke(options: {
       {
         baseUrl,
         apiKey,
+        model,
         profile: options.profile,
         log: (message) => log(`[smoke] ${message}`),
       },

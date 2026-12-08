@@ -112,6 +112,7 @@ export async function callDigestChatCompletion(
       options.shouldRetryWithoutJsonResponseFormat ?? isJsonResponseFormatCompatibilityFailure,
     rateLimit: {
       modelState: config.modelState,
+      model: config.model,
       baseUrl: config.baseUrl,
       apiKey: config.apiKey,
       profile: config.providerProfile,

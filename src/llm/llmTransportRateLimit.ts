@@ -2,6 +2,7 @@ import { classifyRoutingFailure } from "../routing/classifyRoutingFailure.js";
 import { planRateLimitWait } from "../routing/routingRetryPolicy.js";
 import { MIN_USEFUL_REQUEST_MS } from "../routing/routingBudget.js";
 import {
+  dailyQuotaKey,
   isDailyQuotaLimited,
   noteDailyQuotaLimit,
   type ModelEndpointState,
@@ -37,6 +38,8 @@ import type { LlmProviderProfile } from "./llmProviderProfile.js";
 export type LlmTransportRateLimitOptions = {
   modelState?: ModelEndpointState;
   primaryRateLimitRetry?: { used: boolean };
+  /** Model id of this endpoint; scopes the run-wide daily-quota (PerDay) suppression per model. */
+  model?: string;
   baseUrl: string;
   apiKey: string;
   /**
@@ -132,9 +135,10 @@ export async function scheduleLlmTransportAttempt<T>(
   const deadlineAtMs = options.resolveDeadlineAtMs?.();
 
   const state = options.modelState;
+  const dailyKey = dailyQuotaKey(target.bucket, options.model, options.baseUrl);
   const retryAllowance = options.primaryRateLimitRetry ?? { used: false };
   const schedule = (waitForCooldown = false) => {
-    if (state && isDailyQuotaLimited(target.bucket, state))
+    if (state && isDailyQuotaLimited(dailyKey, state))
       throw new LlmCooldownError(0, true);
     return scheduler.schedule({
       bucket: target.bucket,
@@ -143,7 +147,7 @@ export async function scheduleLlmTransportAttempt<T>(
       signal: options.signal,
       rejectDuringCooldown: Boolean(state) && !waitForCooldown,
       execute: (context) => {
-        if (state && isDailyQuotaLimited(target.bucket, state))
+        if (state && isDailyQuotaLimited(dailyKey, state))
           throw new LlmCooldownError(0, true);
         return execute(context, target);
       },
@@ -162,8 +166,8 @@ export async function scheduleLlmTransportAttempt<T>(
       nowMs: scheduler.nowMs(),
       jitterMs: () => 0,
     });
-    if (plan.perDay) noteDailyQuotaLimit(target.bucket, state);
-    const daily = plan.perDay || isDailyQuotaLimited(target.bucket, state);
+    if (plan.perDay) noteDailyQuotaLimit(dailyKey, state);
+    const daily = plan.perDay || isDailyQuotaLimited(dailyKey, state);
     const waitMs = Math.max(
       plan.hintedWaitMs ?? plan.waitMs,
       scheduler.getCooldownRemainingMs(target.bucket),

@@ -111,6 +111,21 @@ export function noteEndpointFallback(
   state.fallbackReasons ??= {};
   state.fallbackReasons[reason] = (state.fallbackReasons[reason] ?? 0) + 1;
 }
+/**
+ * Run-wide daily-quota (PerDay) suppression is keyed by quota bucket + normalized model,
+ * because provider daily quotas are per project AND per model. Request spacing/cooldown
+ * stays on the shared bucket.
+ */
+export function dailyQuotaKey(
+  bucket: string,
+  model: string | undefined,
+  baseUrl: string,
+): string {
+  return model?.trim()
+    ? `${bucket}|model=${normalizeLlmModelId(model.trim(), baseUrl)}`
+    : bucket;
+}
+
 export function isDailyQuotaLimited(
   bucket: string,
   state?: ModelEndpointState,

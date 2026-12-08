@@ -396,3 +396,70 @@ test("fallback causes survive processed-data validation and appear separately in
   );
   assert.equal(quality.status, "attention");
 });
+
+// Review on PR #51: daily-quota (PerDay) suppression is scoped to the model, while the
+// temporary 429 cooldown/spacing stays shared per provider + URL + key bucket.
+for (const sameModel of [false, true]) {
+  test(`PerDay on one Gemini model ${sameModel ? "also stops" : "does not stop"} another stage using ${sameModel ? "the same" : "a different"} Gemini model`, async () => {
+    const otherModel = sameModel ? gemini : "gemini-3.5-flash";
+    Object.assign(process.env, {
+      ROUTING_LLM_MODEL: otherModel,
+      ROUTING_LLM_API_KEY: "offline-google",
+      ROUTING_LLM_BASE_URL: google,
+      ROUTING_LLM_PROFILE: "gemini",
+      DIGEST_LLM_MODEL: gemini,
+      DIGEST_LLM_API_KEY: "offline-google",
+      DIGEST_LLM_BASE_URL: google,
+      DIGEST_LLM_PROFILE: "gemini",
+    });
+    delete process.env.DIGEST_LLM_FALLBACK_MODEL;
+    delete process.env.DIGEST_LLM_FALLBACK_API_KEY;
+    delete process.env.DIGEST_LLM_FALLBACK_BASE_URL;
+
+    const sent: string[] = [];
+    globalThis.fetch = async (_input, init) => {
+      const body = JSON.parse(String(init?.body)) as { model: string };
+      sent.push(body.model);
+      if (body.model === gemini) return quotaError("2s", true);
+      return new Response(
+        JSON.stringify({
+          id: "offline",
+          object: "chat.completion",
+          created: 0,
+          model: body.model,
+          choices: [
+            {
+              index: 0,
+              finish_reason: "stop",
+              message: {
+                role: "assistant",
+                content: JSON.stringify({
+                  results: [{ id: "p0", verdict: "yes" }],
+                }),
+              },
+            },
+          ],
+        }),
+        { headers: { "content-type": "application/json" } },
+      );
+    };
+
+    let afterSummarize = 0;
+    await withLlmModelRun(async () => {
+      await invoke("summarize");
+      afterSummarize = sent.length;
+      assert.ok(afterSummarize >= 1);
+      // Let the temporary bucket-wide cooldown (short 2s hint) expire.
+      clock.advance(120_000);
+      await invoke("routing");
+    });
+    const routingRequests = sent.slice(afterSummarize).length;
+    if (sameModel)
+      assert.equal(routingRequests, 0, `sent=${JSON.stringify(sent)}`);
+    else
+      assert.ok(
+        routingRequests >= 1,
+        `expected routing to reach the other model, sent=${JSON.stringify(sent)}`,
+      );
+  });
+}
