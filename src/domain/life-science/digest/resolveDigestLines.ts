@@ -80,6 +80,9 @@ export function applyKeywordDigestFallback<P extends DigestTaggedPaper>(
 
 /** Spatial classifier 觀測欄位；仍寫進 `digest.tagging` 以維持舊 papers.json schema 相容（PR #38）。 */
 export type DigestTaggingStats = {
+  primarySucceeded?: number;
+  fallbackSucceeded?: number;
+  keywordFallback?: number;
   threshold: number;
   llmClassified: number;
   llmTagged: number;

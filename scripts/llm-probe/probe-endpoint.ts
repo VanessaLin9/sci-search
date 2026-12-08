@@ -1,10 +1,13 @@
+import { getClassificationFallbackConfig } from "../../src/llm/classificationFallback.js";
+import { getRoutingLlmConfig } from "../../src/routing/config.js";
+import { isGeminiOpenAiCompatibleApi, normalizeLlmModelId, readLlmProviderProfileId, resolveLlmProviderProfile, type LlmProviderProfile } from "../../src/llm/llmProviderProfile.js";
 /**
  * Endpoint poke：查 OpenAI-compatible `/models` 目錄，並可對候選 model 做最小 chat smoke。
  * 金鑰只從 `.env` 讀；log 只印 mask。
  *
  *   npm run probe:endpoint -- --list
  *   npm run probe:endpoint -- --list --grep kimi
- *   npm run probe:endpoint -- meta/muse-glimmer-30b
+ *   npm run probe:endpoint -- gemini-3.5-flash-lite
  *   npm run probe:endpoint -- --use-digest-fallback
  *   npm run probe:endpoint -- --no-smoke openai/gpt-oss-20b
  */
@@ -70,7 +73,7 @@ function stubClientConfig(apiKey: string, baseUrl: string, model: string): Diges
   };
 }
 
-async function listModelIds(apiKey: string, baseUrl: string): Promise<string[]> {
+async function listModelIds(apiKey: string, baseUrl: string, profile: LlmProviderProfile): Promise<string[]> {
   const client = createDigestLlmClient(stubClientConfig(apiKey, baseUrl, "probe-list"), {
     timeoutMs: 60_000,
     maxRetries: 0,
@@ -80,6 +83,7 @@ async function listModelIds(apiKey: string, baseUrl: string): Promise<string[]> 
     {
       baseUrl,
       apiKey,
+      profile,
       log: (message) => console.log(`[list] ${message}`),
     },
     async () => client.models.list(),
@@ -97,38 +101,54 @@ async function main(): Promise<void> {
   const wantList = argv.includes("--list");
   const noSmoke = argv.includes("--no-smoke");
   const useDigestFallback = argv.includes("--use-digest-fallback");
+  const useRoutingFallback = argv.includes("--use-routing-fallback");
+  const useRouting = argv.includes("--use-routing");
+  if ([useDigestFallback, useRoutingFallback, useRouting].filter(Boolean).length > 1) throw new Error("Choose only one endpoint role flag.");
+  const routing = useRouting || useRoutingFallback ? getRoutingLlmConfig() : undefined;
+  const routingFallback = useRoutingFallback ? getClassificationFallbackConfig(routing!) : undefined;
+  if (useRoutingFallback && !routingFallback) throw new Error("Routing fallback is off: configure a distinct DIGEST_LLM_* primary endpoint.");
+  const selectedRouting = routingFallback ?? routing;
   const grep = argValue(argv, "grep")?.toLowerCase();
-  const defaultBase = useDigestFallback
+  const defaultBase = selectedRouting?.baseUrl ?? (useDigestFallback
     ? process.env.DIGEST_LLM_FALLBACK_BASE_URL?.trim() || DEFAULT_DIGEST_FALLBACK_BASE_URL
-    : loadDigestFileConfig().baseUrl;
+    : process.env.DIGEST_LLM_BASE_URL?.trim() || loadDigestFileConfig().baseUrl);
   const baseUrl = (argValue(argv, "base-url") ?? defaultBase).replace(/\/$/, "");
   const models = positionalArgs(argv);
-  if (useDigestFallback && models.length === 0 && !wantList) {
-    const fallbackModel = process.env.DIGEST_LLM_FALLBACK_MODEL?.trim();
-    if (fallbackModel) models.push(fallbackModel);
+  if (models.length === 0 && !wantList) {
+    const selectedModel = selectedRouting?.model ?? (useDigestFallback ? process.env.DIGEST_LLM_FALLBACK_MODEL?.trim() : process.env.DIGEST_LLM_MODEL?.trim() || process.env.ROUTING_LLM_MODEL?.trim());
+    if (selectedModel) models.push(selectedModel);
   }
+  const profile = selectedRouting?.providerProfile ?? resolveLlmProviderProfile({
+    baseUrl, enableThinking: false,
+    profileId: readLlmProviderProfileId(useDigestFallback ? "DIGEST_LLM_FALLBACK_PROFILE" : "DIGEST_LLM_PROFILE"),
+  });
 
   if (!wantList && models.length === 0) {
     console.error(
       "Usage: npm run probe:endpoint -- --list [--grep TEXT]\n" +
-        "       npm run probe:endpoint -- [--no-smoke] [--use-digest-fallback] model [model…]",
+        "       npm run probe:endpoint -- [--no-smoke] [--use-digest-fallback|--use-routing-fallback|--use-routing] [model] [model…]",
     );
     process.exitCode = 1;
     return;
   }
 
-  const apiKey = resolveApiKey({ useDigestFallback });
+  if (!selectedRouting && !useDigestFallback && isGeminiOpenAiCompatibleApi(baseUrl) && !process.env.DIGEST_LLM_API_KEY?.trim()) {
+    throw new Error("DIGEST_LLM_API_KEY is required for the Google digest endpoint; routing/NVIDIA key reuse is disabled.");
+  }
+  const apiKey = selectedRouting?.apiKey ?? resolveApiKey({ useDigestFallback });
   console.log("=== LLM endpoint poke ===");
   console.log(`baseUrl: ${baseUrl}`);
   console.log(`apiKey: ${maskApiKey(apiKey)}`);
   if (useDigestFallback) console.log("cred: DIGEST_LLM_FALLBACK_*");
+  if (useRoutingFallback) console.log("cred: routing fallback = DIGEST_LLM_* primary");
+  if (useRouting) console.log("cred: ROUTING_LLM_*");
 
   let catalog: Set<string> | undefined;
   if (wantList || models.length > 0) {
     const started = Date.now();
     try {
-      const ids = await listModelIds(apiKey, baseUrl);
-      catalog = new Set(ids);
+      const ids = await listModelIds(apiKey, baseUrl, profile);
+      catalog = new Set(ids.map((id) => normalizeLlmModelId(id, baseUrl)));
       console.log(`\nGET /models: ${ids.length} id(s) in ${Date.now() - started}ms`);
       if (wantList) {
         const shown = grep ? ids.filter((id) => matchesGrep(id, grep)) : ids;
@@ -147,7 +167,7 @@ async function main(): Promise<void> {
   console.log("\n=== Catalog check ===");
   let anyMissing = false;
   for (const model of models) {
-    const listed = catalog?.has(model) ?? false;
+    const listed = catalog?.has(normalizeLlmModelId(model, baseUrl)) ?? false;
     if (!listed) anyMissing = true;
     console.log(`  ${listed ? "LISTED" : "MISSING"}  ${model}`);
   }
@@ -164,6 +184,7 @@ async function main(): Promise<void> {
       model,
       apiKey,
       baseUrl,
+      profile,
       log: (message) => console.log(message),
     });
     if (!result.ok) {

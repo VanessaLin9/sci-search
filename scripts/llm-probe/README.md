@@ -23,23 +23,26 @@
 
 ```bash
 # 目錄還在嗎？
-npm run probe:endpoint -- --list --grep muse,gemini,gpt-oss
+npm run probe:endpoint -- --list --grep nemotron,gemini,gpt-oss
 
 # 候選還活著？
-npm run probe:endpoint -- meta/muse-glimmer-30b
+npm run probe:endpoint                           # digest primary: Gemini
+npm run probe:endpoint -- --use-routing         # routing primary: Lightning
+npm run probe:endpoint -- --use-routing-fallback # routing fallback: Gemini
 npm run probe:endpoint -- --use-digest-fallback
 
 # ROUTING（分類；中文不重要，要快 + JSON）
-npm run probe:routing -- --model meta/muse-glimmer-30b
-npm run probe:routing -- --model meta/muse-glimmer-30b --fixture physics
-npm run probe:routing -- --use-digest-fallback
+npm run probe:routing
+npm run probe:routing -- --fixture physics
+npm run probe:routing -- --use-routing-fallback  # DIGEST_LLM_* primary = Gemini
+npm run probe:routing -- --use-digest-fallback   # backward compatibility: Lightning digest fallback
 
 # DIGEST summarize（fixture：短／中／長 abstract）
-npm run probe:summarize -- --model meta/muse-glimmer-30b --limit 2
+npm run probe:summarize -- --model gemini-3.5-flash-lite --limit 2
 npm run probe:summarize -- --use-digest-fallback --limit 2
 
 # DIGEST translate（fixture：overflow 標題）
-npm run probe:translate -- --model meta/muse-glimmer-30b
+npm run probe:translate -- --model gemini-3.5-flash-lite
 npm run probe:translate -- --limit 5
 npm run probe:translate -- --use-digest-fallback
 ```
@@ -63,10 +66,16 @@ npm run probe:translate -- --file path/to/papers.json --limit 3
 | `fixtures/summarize-samples.json` | `probe:summarize` |
 | `fixtures/translate-samples.json` | `probe:translate` |
 
+`probe:routing` 預設使用 `ROUTING_LLM_*`（Lightning/NVIDIA）；`--use-routing-fallback` 使用從 `DIGEST_LLM_*` 主端點推導的 Gemini。若未設定或與 routing 的 URL＋model 相同，會明示備援未開。
+
+`probe:summarize`／`probe:translate` 預設使用 `DIGEST_LLM_*`（Gemini）；`--use-digest-fallback` 使用 `DIGEST_LLM_FALLBACK_*`（Lightning）。這個旗標在 routing 也保留舊意義，並不是 routing 的 Gemini 備援。Endpoint probe 同時支援三個角色旗標（一次只能選一個）。Google `/models` 的 `models/` 前綴會在目錄比對及 chat 呼叫正規化。
+
+設定請見 [`.env.example`](../../.env.example)。`DIGEST_LLM_MODEL` 與 Gemini key 必須明確設定；程式不會把 NVIDIA routing key 送到 Google。正式設定檔與 workflow 預設均不變。
+
 ## 選型提醒
 
 - **ROUTING**：速度 + JSON verdict；中文品質次要
-- **Summarize／Translate**：繁中品質重要。兩邊失敗都會走 `DIGEST_LLM_FALLBACK_*`；`--use-digest-fallback` 是讓 probe 一開始就打 fallback endpoint
+- **Summarize／Translate**：繁中品質重要。主模型失敗會走 `DIGEST_LLM_FALLBACK_*`；`--use-digest-fallback` 是讓 probe 一開始就打 fallback endpoint
 - NVIDIA free 下架很常見：先 `probe:endpoint`，再打對應階段 probe
 - 單篇／短樣 OK ≠ daily 連打 OK（留意 429／503）
 

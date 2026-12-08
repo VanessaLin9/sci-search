@@ -190,7 +190,7 @@ describe("translateOverflowTitles fallback", () => {
         assert.equal(
           requests.filter((request) => request.model === "primary-model")
             .length,
-          Math.ceil(fixture.total / fixture.batchSize),
+          1, // 404/410 opens the primary circuit for the remaining batches.
         );
         for (const paper of papers) {
           assert.equal(

@@ -174,19 +174,21 @@ Fixtures live in [`test/fixtures/regression/`](test/fixtures/regression/) (0522:
 | `DIGEST_SUBJECT_PREFIX` | no | Default `Paper Digest` |
 | `ROUTE_LIFE_SCIENCE` | no | `1` to enable routing (on in CI) |
 | `ROUTING_LLM_API_KEY` | if routing | Or `NVIDIA_API_KEY` / `OPENAI_API_KEY` |
-| `ROUTING_LLM_MODEL` | if routing | Model id (not in repo) |
+| `ROUTING_LLM_MODEL` | if routing | Recommended: `nvidia/nemotron-3.5-lightning-30b-a3b` for routing/spatial |
 | `ROUTING_LLM_PROFILE` | no | `nvidia` / `gemini` / `generic`. Unset infers from the resolved routing base URL. Unknown hosts and `generic` do not send thinking kwargs and do not use the NVIDIA 2s rate |
 | `ROUTING_LLM_BASE_URL` | no | Overrides [`config/routing.json`](config/routing.json) `baseUrl`. Unset keeps the file |
 | `ENABLE_LLM_DIGEST` | no | `1` for LLM tagging + summarize + translate |
-| `DIGEST_LLM_API_KEY` | no | Falls back to routing key |
-| `DIGEST_LLM_MODEL` | if digest on | Primary digest model (e.g. `meta/muse-glimmer-30b` on NVIDIA integrate) |
+| `DIGEST_LLM_API_KEY` | if Google | Gemini API key required for Google; legacy non-Google endpoints may reuse routing key |
+| `DIGEST_LLM_MODEL` | if digest on | Primary digest model (e.g. `gemini-3.5-flash-lite` on Google OpenAI-compatible endpoint) |
 | `DIGEST_LLM_PROFILE` | no | Same ids as `ROUTING_LLM_PROFILE`. Unset infers from the resolved digest base URL |
 | `DIGEST_LLM_BASE_URL` | no | Overrides [`config/digest.json`](config/digest.json) `baseUrl`. Unset keeps the file |
-| `DIGEST_LLM_FALLBACK_MODEL` | no | Fallback for featured summarize and overflow translate (e.g. `gemini-3.5-flash-lite`); unset = fallback off |
-| `DIGEST_LLM_FALLBACK_API_KEY` | if fallback on | Gemini API key — **not** the NVIDIA／routing key chain |
+| `DIGEST_LLM_FALLBACK_MODEL` | no | Fallback for featured summarize and overflow translate (recommended: `nvidia/nemotron-3.5-lightning-30b-a3b`); unset = fallback off |
+| `DIGEST_LLM_FALLBACK_API_KEY` | if fallback on | Fallback provider key (recommended: NVIDIA API key) |
 | `DIGEST_LLM_FALLBACK_BASE_URL` | no | Default `https://generativelanguage.googleapis.com/v1beta/openai/` |
 | `DIGEST_LLM_FALLBACK_PROFILE` | no | Same ids. Unset infers from the fallback base URL |
 | `DEBUG_NORMALIZED` | no | `1` for verbose logs |
+
+Recommended split: routing/spatial use NVIDIA Lightning; their optional LLM fallback is the **digest primary** (`DIGEST_LLM_*`, Gemini). If that endpoint is unconfigured or has the same URL and model as routing, classification keeps keyword fallback only. Summarize/translate use Gemini primary, then NVIDIA Lightning through `DIGEST_LLM_FALLBACK_*`. Set the NVIDIA fallback URL explicitly: the historical Google fallback URL default is unchanged. See [`.env.example`](.env.example) for the full configuration. No new secrets or workflow changes are needed.
 
 Digest logs use `[digest]`; routing uses `[routing]`; bioRxiv ingest uses `[biorxiv]` / `[biorxiv-gate]` (not gated by debug).
 
@@ -215,16 +217,16 @@ On `main`, only the most recent **30 days** of `data/processed/{date}/` and `doc
 | `RESEND_API_KEY` | yes | |
 | `DIGEST_TO_EMAIL` | yes | All intended recipients (JSON array); used fully after domain verify |
 | `RESEND_ACCOUNT_EMAIL` | yes (sandbox) | Your Resend login email — required while `DIGEST_FROM_EMAIL` is `onboarding@resend.dev` |
-| `ROUTING_LLM_API_KEY` | yes | Used for routing; digest can reuse via fallback |
+| `ROUTING_LLM_API_KEY` | yes | NVIDIA key for routing/spatial primary |
 | `ROUTING_LLM_MODEL` | yes | |
 | `ROUTING_LLM_PROFILE` | no | `nvidia` / `gemini` / `generic`. Unset keeps host inference |
 | `ROUTING_LLM_BASE_URL` | no | Overrides `config/routing.json`. Unset keeps the file |
-| `DIGEST_LLM_MODEL` | recommended | CI falls back to `ROUTING_LLM_MODEL` if unset |
+| `DIGEST_LLM_MODEL` | yes for split | Set `gemini-3.5-flash-lite` explicitly; CI otherwise reuses `ROUTING_LLM_MODEL` |
 | `DIGEST_LLM_PROFILE` | no | Same ids as `ROUTING_LLM_PROFILE` |
-| `DIGEST_LLM_API_KEY` | no | Optional separate primary key |
+| `DIGEST_LLM_API_KEY` | if Google | Gemini key; Google endpoint refuses the routing/NVIDIA key chain |
 | `DIGEST_LLM_BASE_URL` | no | Overrides `config/digest.json`. Unset keeps the file |
-| `DIGEST_LLM_FALLBACK_MODEL` | no | e.g. `gemini-3.5-flash-lite`; unset = summarize and translate fallback off |
-| `DIGEST_LLM_FALLBACK_API_KEY` | if fallback on | Gemini key for featured summarize and overflow translate |
+| `DIGEST_LLM_FALLBACK_MODEL` | no | recommended: `nvidia/nemotron-3.5-lightning-30b-a3b`; unset = summarize and translate fallback off |
+| `DIGEST_LLM_FALLBACK_API_KEY` | if fallback on | Fallback provider key (recommended: NVIDIA API key) |
 | `DIGEST_LLM_FALLBACK_BASE_URL` | no | Optional; code defaults to Gemini OpenAI-compat URL |
 | `DIGEST_LLM_FALLBACK_PROFILE` | no | Same ids. Unset infers from the fallback base URL |
 | `DIGEST_SUBJECT_PREFIX` | no | Override `config/email.json` if needed |
@@ -286,7 +288,7 @@ data/processed/{date}/papers.json  # 30-day rolling retention on main
 - **Zero papers** on some weekends/holidays → empty-state email and preview (expected)
 - Email and preview share one renderer; no separate “subscriber-only” content
 - LLM costs and latency scale with paper count (routing + bioRxiv gate + tagging batches + ≤12 summarize + overflow translate)
-- Process-wide LLM request-start rate limiter (`src/llm/llmRequestScheduler.ts`): NVIDIA ~2s and Gemini ~5s start-to-start spacing per quota bucket; every controlled `chat.completions.create` (including probe smoke) queues through the shared transport layer
+- Process-wide LLM request-start rate limiter (`src/llm/llmRequestScheduler.ts`): NVIDIA ~2s and Gemini ~7.5s start-to-start spacing per quota bucket; every controlled `chat.completions.create` (including probe smoke) queues through the shared transport layer
 - `section` from keywords remains in JSON for compatibility; **email uses `digestLine` + `featured`**, not the old three keyword sections
 
 ## License / attribution

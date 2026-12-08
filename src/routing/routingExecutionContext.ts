@@ -7,6 +7,7 @@ import { RATE_LIMIT_JITTER_MAX_MS } from "./routingRetryPolicy.js";
  * 不持久化、不跨 bioRxiv／digest 共用。
  */
 export type RoutingStopReason =
+  | "model_unavailable"
   | "timeout"
   | "network"
   | "persistent_rate_limit"
@@ -16,6 +17,9 @@ export type RoutingStopReason =
   | "budget_exhausted";
 
 export type RoutingStageDiagnostics = {
+  primaryClassifiedCount?: number;
+  fallbackClassifiedCount?: number;
+  fallbackRequestCount?: number;
   requestCount: number;
   timeoutCount: number;
   networkErrorCount: number;
@@ -141,6 +145,8 @@ export function formatRoutingStageSummary(diagnostics: RoutingStageDiagnostics):
   return (
     `stage summary · llm=${diagnostics.llmClassifiedCount} keyword_fallback=${diagnostics.keywordFallbackCount} ` +
     `requests=${diagnostics.requestCount} ` +
+    (diagnostics.primaryClassifiedCount == null ? "" :
+      `primary_llm=${diagnostics.primaryClassifiedCount} fallback_llm=${diagnostics.fallbackClassifiedCount ?? 0} fallback_requests=${diagnostics.fallbackRequestCount ?? 0} `) +
     `timeout=${diagnostics.timeoutCount} network=${diagnostics.networkErrorCount} ` +
     `429=${diagnostics.rateLimitCount} 5xx=${diagnostics.serverErrorCount} parse=${diagnostics.parseFailureCount} ` +
     `stop=${stop} elapsed=${(diagnostics.elapsedMs / 1000).toFixed(1)}s`

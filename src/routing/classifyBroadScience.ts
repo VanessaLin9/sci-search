@@ -1,3 +1,6 @@
+import { noteEndpointFallback } from "../llm/llmModelAvailability.js";
+import { getClassificationFallbackConfig } from "../llm/classificationFallback.js";
+import { llmModelUsage, type LlmModelUsage } from "../llm/llmModelUsage.js";
 import { z } from "zod";
 import { lifeScienceRoutingVerdictSchema } from "../domain/life-science/schemas.js";
 import { shouldRetrySplitLlmBatch } from "../llm/extractLlmJsonContent.js";
@@ -32,7 +35,6 @@ import { logRouting } from "./routingLog.js";
 import {
   canAffordWaitAndRequest,
   MAX_SPLIT_DEPTH,
-  planRateLimitWait,
   SERVER_ERROR_BACKOFF_MS,
 } from "./routingRetryPolicy.js";
 import type { BroadScienceRoutingInput } from "./types.js";
@@ -50,6 +52,7 @@ const llmResponseSchema = z.object({
 
 type ClassifyBatchOptions = {
   allowMissingVerdictRetry?: boolean;
+  preferEndpointFallback?: boolean;
   degradedPaperIds?: Set<string>;
   /** When set, only these paper ids may be added to degradedPaperIds. */
   degradeOnlyIds?: Set<string>;
@@ -219,6 +222,8 @@ function stopReasonForFailure(failure: ClassifiedRoutingFailure): RoutingStopRea
       return "persistent_rate_limit";
     case "server_error":
       return "persistent_5xx";
+    case "model_unavailable":
+      return "model_unavailable";
     case "auth":
       return "auth";
     case "config":
@@ -248,17 +253,18 @@ async function sleepWithBudget(
 
 /**
  * App 擁有的單次 attempt 重試政策（PR #28）：
- * - 429：先等 hint／預設 backoff，最多再試一次；budget 不夠則不 sleep
+ * - 429：共用 transport 只對 ≤15s 明確 hint 重試一次；冷卻中直接交備援
  * - 5xx：短 backoff 後最多一次
  * - timeout／network／auth：不 retry，開 breaker
+ * - 有獨立 endpoint 備援時，5xx 直接交備援
  */
 async function classifyBatchOnceWithRetryPolicy(
   items: BroadScienceRoutingInput[],
   config: RoutingLlmConfig,
   batchLabel: string,
   ctx: RoutingExecutionContext,
+  preferEndpointFallback = false,
 ): Promise<ParsedBatchResult> {
-  let rateLimitRetried = false;
   let serverErrorRetried = false;
 
   for (;;) {
@@ -296,30 +302,11 @@ async function classifyBatchOnceWithRetryPolicy(
 
       const failure = classifyRoutingFailure(error, finishReason);
       recordFailureDiagnostics(ctx, failure);
-
-      if (failure.kind === "rate_limit" && !rateLimitRetried) {
-        rateLimitRetried = true;
-        const plan = planRateLimitWait({
-          headers: failure.headers,
-          nowMs: ctx.clock.now(),
-          jitterMs: ctx.jitterMs,
-        });
-        logRouting(
-          `${batchLabel}: 429 rate limit · hint=${plan.source} plannedWait=${plan.waitMs}ms ` +
-            `remaining=${ctx.budget.remainingMs()}ms`,
-        );
-        const waited = await sleepWithBudget(
-          ctx,
-          plan.waitMs,
-          batchLabel,
-          `429 ${plan.source}`,
-        );
-        if (!waited) {
-          // Spec: budget 不足以等待+retry 時直接 fallback，原因記為 persistent rate limit。
-          ctx.openBreaker("persistent_rate_limit");
-          throw error;
-        }
-        continue;
+      if (config.modelState) config.modelState.lastFailure = failure.kind;
+      if (failure.kind === "rate_limit") throw error;
+      if (preferEndpointFallback && failure.kind === "server_error") {
+        ctx.openBreaker("persistent_5xx");
+        throw error;
       }
 
       if (failure.kind === "server_error" && !serverErrorRetried) {
@@ -340,9 +327,7 @@ async function classifyBatchOnceWithRetryPolicy(
         continue;
       }
 
-      if (failure.kind === "rate_limit") {
-        ctx.openBreaker("persistent_rate_limit");
-      } else if (failure.kind === "server_error") {
+      if (failure.kind === "server_error") {
         ctx.openBreaker("persistent_5xx");
       } else if (isTransportFailure(failure.kind) || isFatalProviderFailure(failure.kind)) {
         const reason = stopReasonForFailure(failure);
@@ -359,7 +344,7 @@ async function classifyBatchOnceWithRetryPolicy(
  * 1) 缺 verdict → focused missing-retry，只合併原本缺的 id（PR #11）
  * 2) missing-retry 請求失敗 → 對缺漏篇 fallback，不中斷（PR #12）
  * 3) length / 壞 JSON → 有限 depth 對半分批再試（不再因 timeout 拆批）
- * 4) timeout / network / persistent 429/5xx / auth → 開 breaker，不再打 provider
+ * 4) timeout / network / persistent 5xx / auth → 開 breaker；429 用可恢復 bucket cooldown
  * 5) 單篇仍失敗 → 標 degraded 交 keyword fallback（PR #18 / #19）
  *
  * Why no transport split（PR #28）：7/31 daily 在 timeout 後走 40→20→…→1 疊 SDK retry，
@@ -399,7 +384,7 @@ async function classifyBatch(
   }
 
   try {
-    const parsed = await classifyBatchOnceWithRetryPolicy(items, config, batchLabel, ctx);
+    const parsed = await classifyBatchOnceWithRetryPolicy(items, config, batchLabel, ctx, options.preferEndpointFallback);
 
     if (parsed.missingIds.length === 0) {
       logRouting(`${batchLabel}: parsed (${parsed.usageLine}) · ${summarizeVerdicts(parsed.verdictById)}`);
@@ -497,6 +482,7 @@ async function classifyBatch(
     }
 
     const canSplit =
+      !options.preferEndpointFallback &&
       items.length > 1 &&
       splitDepth < MAX_SPLIT_DEPTH &&
       isSplitRecoverableFailure(failure.kind) &&
@@ -638,6 +624,7 @@ export type BroadScienceClassificationResult = {
   diagnostics: RoutingStageDiagnostics;
   requestedModel?: string;
   observedModels: string[];
+  model?: LlmModelUsage;
 };
 
 export type ClassifyBroadScienceOptions = {
@@ -678,7 +665,7 @@ export async function classifyBroadSciencePapers(
 
   let config: RoutingLlmConfig;
   try {
-    config = { ...getRoutingLlmConfig(), ...options.configOverrides };
+    config = { ...getRoutingLlmConfig(), ...options.configOverrides, modelState: { stage: "routing", role: "primary" } };
   } catch (error) {
     // 缺 key／model 也走同一套 typed diagnostics，避免外層 catch 吞掉 stop reason（PR #28）
     const message = error instanceof Error ? error.message : String(error);
@@ -698,6 +685,11 @@ export async function classifyBroadSciencePapers(
       observedModels: [],
     };
   }
+
+  const fallbackConfig = getClassificationFallbackConfig(config);
+  const fallbackCtx = createRoutingExecutionContext({ clock, jitterMs: options.jitterMs });
+  fallbackCtx.budget = ctx.budget;
+  let fallbackSucceeded = 0;
 
   const { batches, estimatedInputTokens, estimatedCompletionTokens } = planRoutingBatches(items, {
     maxInputTokens: config.maxInputTokens,
@@ -727,23 +719,24 @@ export async function classifyBroadSciencePapers(
     const batch = batches[index]!;
     const batchLabel = `batch ${index + 1}/${batches.length}`;
 
-    if (!ctx.canCallProvider() || !ctx.budget.canStartRequest()) {
-      if (ctx.canCallProvider() && !ctx.budget.canStartRequest()) {
-        ctx.openBreaker("budget_exhausted");
+    const batchVerdicts = await classifyBatch(batch, config, batchLabel, ctx, { degradedPaperIds, ...(fallbackConfig ? { preferEndpointFallback: true, allowMissingVerdictRetry: false } : {}) });
+    const missing = batch.filter((item) => degradedPaperIds.has(item.id));
+    if (missing.length && fallbackConfig && fallbackCtx.canCallProvider() && ctx.budget.canStartRequest()) {
+      try {
+        // One fallback batch; no recursive splits or focused retries on this endpoint.
+        noteEndpointFallback(config.modelState);
+        const parsed = await classifyBatchOnceWithRetryPolicy(missing, fallbackConfig, `${batchLabel} fallback`, fallbackCtx, true);
+        for (const item of missing) {
+          const verdict = parsed.verdictById.get(item.id);
+          if (verdict == null) continue;
+          batchVerdicts.set(item.id, verdict);
+          degradedPaperIds.delete(item.id);
+          fallbackSucceeded += 1;
+        }
+      } catch (error) {
+        logRouting(`${batchLabel}: fallback failed (${classifyRoutingFailure(error).kind}); keyword fallback`);
       }
-      logRouting(
-        `${batchLabel}: skipped (${ctx.stopReason ?? "budget_exhausted"}); degrading ${batch.length} paper(s)`,
-      );
-      degradeBatchForKeywordFallback(
-        batch,
-        batchLabel,
-        `skipped (${ctx.stopReason ?? "budget_exhausted"})`,
-        degradedPaperIds,
-      );
-      continue;
     }
-
-    const batchVerdicts = await classifyBatch(batch, config, batchLabel, ctx, { degradedPaperIds });
     for (const [id, verdict] of batchVerdicts) {
       verdictById.set(id, verdict);
     }
@@ -756,7 +749,13 @@ export async function classifyBroadSciencePapers(
     }
   }
 
-  const diagnostics = ctx.snapshot(verdictById.size, degradedPaperIds.size);
+  const diagnostics = {
+    ...ctx.snapshot(verdictById.size, degradedPaperIds.size),
+    rateLimitCount: config.modelState?.rateLimitResponses ?? 0,
+    primaryClassifiedCount: verdictById.size - fallbackSucceeded,
+    fallbackClassifiedCount: fallbackSucceeded,
+    fallbackRequestCount: fallbackCtx.diagnostics.requestCount,
+  };
   logRouting(`finished all batches · ${summarizeVerdicts(verdictById)}`);
   logRouting(formatRoutingStageSummary(diagnostics));
 
@@ -766,5 +765,11 @@ export async function classifyBroadSciencePapers(
     diagnostics,
     requestedModel: config.model,
     observedModels: ctx.observedModels(),
+    model: {
+      ...llmModelUsage(config.model, ctx.observedModels(), config.modelState),
+      primarySucceeded: verdictById.size - fallbackSucceeded,
+      keywordFallback: degradedPaperIds.size,
+      ...(fallbackConfig ? { fallback: { ...llmModelUsage(fallbackConfig.model, fallbackCtx.observedModels(), fallbackConfig.modelState), succeeded: fallbackSucceeded } } : {}),
+    },
   };
 }

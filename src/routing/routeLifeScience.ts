@@ -64,7 +64,7 @@ export async function routeLifeSciencePapers(options: {
   try {
     const llmInputs = broadScience.map(toBroadScienceRoutingInput);
     // 缺 key／model 由 classify 以 stop=config 降級並輸出 stage summary，不再在此提前 throw（PR #28）
-    const { verdictById, degradedPaperIds, diagnostics, requestedModel, observedModels } =
+    const { verdictById, degradedPaperIds, diagnostics, requestedModel, observedModels, model } =
       await classifyBroadSciencePapers(
       llmInputs,
       {
@@ -102,6 +102,7 @@ export async function routeLifeSciencePapers(options: {
       }),
       requestedModel ?? requestedModelFromEnv("ROUTING_LLM_MODEL"),
       observedModels,
+      model,
     );
   } catch (error) {
     // 未預期的 gate 級失敗：broad-science 全改 keyword fallback；life-science-only 仍保留。PR #18
@@ -124,7 +125,12 @@ function withRoutingModel(
   result: LifeScienceRoutingResult,
   requested?: string,
   observed: Array<string | undefined> = [],
+  model?: import("../llm/llmModelUsage.js").LlmModelUsage,
 ): LifeScienceRoutingResult {
   if (!requested) return result;
-  return { ...result, model: llmModelUsage(requested, observed) };
+  return {
+    ...result,
+    stats: { ...result.stats, ...(model ? { llmPrimaryClassified: model.primarySucceeded, llmFallbackClassified: model.fallback?.succeeded ?? 0 } : {}) },
+    model: model ?? llmModelUsage(requested, observed),
+  };
 }

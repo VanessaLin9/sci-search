@@ -1,3 +1,5 @@
+import { isJsonResponseFormatCompatibilityFailure } from "../routing/isJsonResponseFormatCompatibilityFailure.js";
+import { assertModelAvailable, withModelAvailability } from "../llm/llmModelAvailability.js";
 import type { ChatCompletion } from "openai/resources/chat/completions";
 import { createChatCompletionWithJsonResponseFormatFallback } from "../llm/createChatCompletionWithJsonResponseFormatFallback.js";
 import { resolveCompletionMaxTokens } from "../routing/batchSizing.js";
@@ -18,6 +20,7 @@ export async function callDigestTaggingCompletion(
   options?: { label?: string; signal?: AbortSignal },
 ): Promise<ChatCompletion> {
   // Client maxRetries 也鎖 0：即使漏傳 per-request options，也不要 SDK 藏第二發（PR #35）。
+  assertModelAvailable(config);
   const client = createDigestLlmClient(config, { maxRetries: 0 });
   const label = options?.label ?? "digest-tag";
   const timingMeta = {
@@ -37,19 +40,22 @@ export async function callDigestTaggingCompletion(
   const { completion } = await createChatCompletionWithJsonResponseFormatFallback({
     preferJsonResponseFormat: config.preferJsonResponseFormat,
     create: (useJsonResponseFormat) =>
-      client.chat.completions.create(
+      withModelAvailability(config, () => client.chat.completions.create(
         buildDigestTaggingCompletionParams(items, config, useJsonResponseFormat, maxTokens),
         {
           timeout: config.timeoutMs,
           maxRetries: 0,
         },
-      ),
+      )),
     log: logDigest,
     label,
     formatElapsed: formatElapsedMs,
     timingMeta,
     jsonModeFailedRetryMessage: `${label}: json_object failed, retrying without response_format…`,
+    shouldRetryWithoutJsonResponseFormat: isJsonResponseFormatCompatibilityFailure,
     rateLimit: {
+      modelState: config.modelState,
+      model: config.model,
       baseUrl: config.baseUrl,
       apiKey: config.apiKey,
       profile: config.providerProfile,

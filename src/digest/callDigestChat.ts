@@ -1,3 +1,4 @@
+import { assertModelAvailable, withModelAvailability } from "../llm/llmModelAvailability.js";
 /**
  * summarize / translate 用的 chat 呼叫。
  * tagging 請走 `callDigestTaggingCompletion`（共用 PR #21 response_format fallback）。
@@ -7,7 +8,7 @@
  * Gemini fallback 會踩中）。
  *
  * json_object bare-retry 僅在 response_format 相容性失敗時觸發（PR #34 Codex P1／對齊 PR #28）；
- * 429／5xx／timeout 交回上層，避免 Gemini fallback 在 outage 時連打兩發。
+ * 429 由共用額度層做短 hint 重試／冷卻；5xx／timeout 交回上層。
  *
  * NVIDIA 路徑通常 `preferJsonResponseFormat=false`：失敗直接 throw 給上層 degrade。
  *
@@ -55,6 +56,7 @@ export async function callDigestChatCompletion(
   },
 ): Promise<ChatCompletion> {
   // Per-request create 強制 maxRetries=0；client 也鎖 0 避免隱藏 attempt（PR #35）。
+  assertModelAvailable(config);
   const client = createDigestLlmClient(config, {
     timeoutMs: options.timeoutMs ?? config.timeoutMs,
     maxRetries: 0,
@@ -95,20 +97,22 @@ export async function callDigestChatCompletion(
         `${options.label}: HTTP create · response_format=${useJsonResponseFormat ? "json_object" : "none"} ` +
           `timeout=${requestTimeoutMs}ms`,
       );
-      return client.chat.completions.create(buildParams(maxTokens, useJsonResponseFormat), {
+      return withModelAvailability(config, () => client.chat.completions.create(buildParams(maxTokens, useJsonResponseFormat), {
         timeout: requestTimeoutMs,
         maxRetries: 0,
-      });
+      }));
     },
     log: logDigest,
     label: options.label,
     formatElapsed: formatElapsedMs,
     timingMeta,
     jsonModeFailedRetryMessage: `${options.label}: json_object failed, retrying without response_format…`,
-    // 429／5xx／timeout 交回 summarize／translate 政策；只有 response_format 相容性失敗才立刻裸重試。
+    // 只有 response_format 相容性失敗才裸重試；429 交共用額度政策，5xx／timeout 交上層。
     shouldRetryWithoutJsonResponseFormat:
       options.shouldRetryWithoutJsonResponseFormat ?? isJsonResponseFormatCompatibilityFailure,
     rateLimit: {
+      modelState: config.modelState,
+      model: config.model,
       baseUrl: config.baseUrl,
       apiKey: config.apiKey,
       profile: config.providerProfile,

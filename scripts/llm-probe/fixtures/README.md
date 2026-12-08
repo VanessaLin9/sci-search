@@ -11,8 +11,8 @@
 預設指令不需加 `--date`／`--file`：
 
 ```bash
-npm run probe:summarize -- --model meta/muse-glimmer-30b --limit 2
-npm run probe:translate -- --model meta/muse-glimmer-30b
+npm run probe:summarize -- --model gemini-3.5-flash-lite --limit 2
+npm run probe:translate -- --model gemini-3.5-flash-lite
 ```
 
 仍可用 `--file` 覆寫；summarize 也可用 `--date YYYY-MM-DD` 讀當日 `data/processed/`（可選）。

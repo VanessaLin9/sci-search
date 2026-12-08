@@ -82,7 +82,7 @@ export type LlmTestCliOptions = {
   fixture: "default" | "physics";
   skipParse: boolean;
   useRoutingEnv: boolean;
-  /** Use DIGEST_LLM_FALLBACK_* (Gemini) endpoint instead of routing NVIDIA defaults. */
+  /** Use the configured DIGEST_LLM_FALLBACK_* endpoint and provider profile. */
   useDigestFallback: boolean;
 };
 

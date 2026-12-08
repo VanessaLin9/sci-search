@@ -5,7 +5,6 @@ import {
   canAffordWaitAndRequest,
   MAX_RATE_LIMIT_WAIT_MS,
   parseRetryAfterMs,
-  planRateLimitWait,
   RATE_LIMIT_JITTER_MAX_MS,
   SERVER_ERROR_BACKOFF_MS,
 } from "../routing/routingRetryPolicy.js";
@@ -22,7 +21,6 @@ export function isTransientDigestFailure(
   failure: ClassifiedRoutingFailure,
 ): boolean {
   return (
-    failure.kind === "rate_limit" ||
     failure.kind === "timeout" ||
     failure.kind === "network" ||
     (failure.kind === "server_error" &&
@@ -41,20 +39,10 @@ export async function waitForDigestFallbackRetry(
 
   const { budget, clock, jitterMs } = context;
   const jitter = Math.max(0, Math.min(RATE_LIMIT_JITTER_MAX_MS, jitterMs()));
-  const waitMs =
-    failure.kind === "rate_limit"
-      ? planRateLimitWait({
-          headers: failure.headers,
-          nowMs: clock.now(),
-          jitterMs: () => jitter,
-        }).waitMs
-      : Math.min(
-          MAX_RATE_LIMIT_WAIT_MS,
-          Math.max(
-            SERVER_ERROR_BACKOFF_MS + jitter,
-            parseRetryAfterMs(failure.headers, clock.now()) ?? 0,
-          ),
-        );
+  const waitMs = Math.min(
+    MAX_RATE_LIMIT_WAIT_MS,
+    Math.max(SERVER_ERROR_BACKOFF_MS + jitter, parseRetryAfterMs(failure.headers, clock.now()) ?? 0),
+  );
   logDigest(
     `${label}: transient failure kind=${failure.kind}` +
       (failure.status != null ? ` status=${failure.status}` : "") +

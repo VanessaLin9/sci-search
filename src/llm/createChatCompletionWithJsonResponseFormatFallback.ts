@@ -68,6 +68,7 @@ export async function createChatCompletionWithJsonResponseFormatFallback(
     shouldRetryWithoutJsonResponseFormat = () => true,
   } = options;
 
+  const requestRateLimit = rateLimit ? { ...rateLimit, primaryRateLimitRetry: { used: false } } : undefined;
   const startedAt = Date.now();
   let usedJsonResponseFormat = preferJsonResponseFormat;
 
@@ -79,7 +80,7 @@ export async function createChatCompletionWithJsonResponseFormatFallback(
       log,
       label,
       timingMeta,
-      rateLimit,
+      requestRateLimit,
     );
   } catch (error) {
     if (!preferJsonResponseFormat || !shouldRetryWithoutJsonResponseFormat(error)) {
@@ -89,7 +90,7 @@ export async function createChatCompletionWithJsonResponseFormatFallback(
 
     log(jsonModeFailedRetryMessage);
     usedJsonResponseFormat = false;
-    completion = await timedCreate(create, false, log, label, timingMeta, rateLimit);
+    completion = await timedCreate(create, false, log, label, timingMeta, requestRateLimit);
   }
 
   log(`${label}: HTTP ok in ${formatElapsed(startedAt)}`);

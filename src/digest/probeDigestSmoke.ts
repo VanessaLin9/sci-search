@@ -1,3 +1,4 @@
+import { normalizeLlmModelId } from "../llm/llmProviderProfile.js";
 /**
  * Probe smoke HTTP path（PR #35）：必須經 shared rate limiter，不得直打 create。
  * CLI：`scripts/llm-probe/probe-endpoint.ts` / `probe-summarize.ts`；offline tests 可直接呼叫本函式。
@@ -65,6 +66,7 @@ export async function runProbeDigestSmoke(options: {
       {
         baseUrl,
         apiKey,
+        model,
         profile: options.profile,
         log: (message) => log(`[smoke] ${message}`),
       },
@@ -75,10 +77,11 @@ export async function runProbeDigestSmoke(options: {
         try {
           const result = await client.chat.completions.create(
             {
-              model,
+              model: normalizeLlmModelId(model, baseUrl),
               temperature: 0,
               max_tokens: 32,
               stream: false,
+              ...(options.profile?.disableThinking ? { chat_template_kwargs: { enable_thinking: false } } : {}),
               messages: [{ role: "user", content: 'Reply with exactly: {"ok":true}' }],
             },
             { timeout: 60_000, maxRetries: 0 },

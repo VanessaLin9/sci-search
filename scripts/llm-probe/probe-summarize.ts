@@ -2,7 +2,7 @@
  * Summarize probe：用正式 summarize prompt 試打 featured 繁中摘要（PR #39）。
  * 預設 fixture；`--date`／`--file` 才讀 processed／自訂路徑（processed 可能已被 prune）。
  *
- *   npm run probe:summarize -- --model meta/muse-glimmer-30b --limit 2
+ *   npm run probe:summarize -- --model gemini-3.5-flash-lite --limit 2
  *   npm run probe:summarize -- --use-digest-fallback --limit 2
  *   npm run probe:summarize -- --smoke-only
  *   npm run probe:summarize -- --date 2026-09-19 --limit 2

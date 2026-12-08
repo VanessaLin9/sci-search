@@ -1,5 +1,6 @@
+import { installLlmRateLimitTestHarness } from "../../src/llm/llmTransportRateLimit.js";
 import assert from "node:assert/strict";
-import { after, before, describe, test } from "node:test";
+import { after, before, beforeEach, describe, test } from "node:test";
 import type { ChatCompletion } from "openai/resources/chat/completions";
 import { ROUTING_SYSTEM_PROMPT } from "../../src/domain/life-science/prompts/routing.system.js";
 import { classifyBroadSciencePapers } from "../../src/routing/classifyBroadScience.js";
@@ -80,6 +81,8 @@ function createRoutingMockFetch(plans: RoutingMockPlan[]): typeof fetch {
     return routingResponse(payload.papers, plan);
   };
 }
+
+beforeEach(() => installLlmRateLimitTestHarness({ minStartIntervalMs: 0 }));
 
 let originalFetch: typeof fetch;
 let routingCallCount = 0;
@@ -377,6 +380,7 @@ describe("classifyBroadSciencePapers missing verdict handling", { concurrency: 1
 
   test("429 waits for Retry-After then retries once successfully", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const items = [paper("a")];
     let call = 0;
     routingCallCount = 0;
@@ -420,8 +424,9 @@ describe("classifyBroadSciencePapers missing verdict handling", { concurrency: 1
     assert.equal(diagnostics.stopReason, null);
   });
 
-  test("429 without hint uses default backoff + jitter and stops after persistent 429", async () => {
+  test("429 without hint skips same-primary retry and degrades during cooldown", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const items = [paper("a")];
     installRoutingFetchWithHttpError(429, "Rate limit exceeded");
 
@@ -430,15 +435,16 @@ describe("classifyBroadSciencePapers missing verdict handling", { concurrency: 1
       jitterMs: () => 100,
     });
 
-    assert.equal(routingCallCount, 2);
-    assert.deepEqual(clock.sleeps, [DEFAULT_RATE_LIMIT_WAIT_MS + 100]);
+    assert.equal(routingCallCount, 1);
+    assert.deepEqual(clock.sleeps, []);
     assert.deepEqual(degradedPaperIds, ["a"]);
-    assert.equal(diagnostics.stopReason, "persistent_rate_limit");
-    assert.equal(diagnostics.rateLimitCount, 2);
+    assert.equal(diagnostics.stopReason, null);
+    assert.equal(diagnostics.rateLimitCount, 1);
   });
 
   test("429 skips sleep when remaining budget cannot cover wait + request", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const items = [paper("a")];
     installRoutingFetchWithHttpError(429, "Rate limit exceeded", { "retry-after": "30" });
 
@@ -451,11 +457,12 @@ describe("classifyBroadSciencePapers missing verdict handling", { concurrency: 1
     assert.equal(routingCallCount, 1);
     assert.deepEqual(clock.sleeps, []);
     assert.deepEqual(degradedPaperIds, ["a"]);
-    assert.equal(diagnostics.stopReason, "persistent_rate_limit");
+    assert.equal(diagnostics.stopReason, null);
   });
 
   test("5xx retries once after short backoff then succeeds", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const items = [paper("a")];
     let call = 0;
     routingCallCount = 0;
@@ -497,6 +504,7 @@ describe("classifyBroadSciencePapers missing verdict handling", { concurrency: 1
 
   test("5xx stops further calls after retry still fails", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const items = [paper("a"), paper("b")];
     // Force two top-level batches of 1 by using maxPapers from config (40) — use two sequential
     // timeouts via always-503: first paper batch may be size 2 in one batch.
@@ -527,6 +535,7 @@ describe("classifyBroadSciencePapers missing verdict handling", { concurrency: 1
 
   test("budget exhausted skips later batches without more provider calls", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const batch1 = Array.from({ length: 40 }, (_, i) => paper(`p${i}`));
     const batch2 = Array.from({ length: 5 }, (_, i) => paper(`q${i}`));
     const items = [...batch1, ...batch2];
@@ -580,6 +589,7 @@ describe("classifyBroadSciencePapers missing verdict handling", { concurrency: 1
 
   test("logs clipped request timeout from remaining budget", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const items = [paper("a")];
     installRoutingFetch([{}]);
     const lines: string[] = [];
@@ -599,6 +609,9 @@ describe("classifyBroadSciencePapers missing verdict handling", { concurrency: 1
 });
 
 describe("classifyBroadSciencePapers JSON response_format policy", { concurrency: 1 }, () => {
+  // This suite tests same-endpoint retries with cross-provider fallback disabled.
+  before(() => { delete process.env.DIGEST_LLM_MODEL; });
+  after(() => { process.env.DIGEST_LLM_MODEL = "test-model"; });
   const jsonModeOverrides = {
     preferJsonResponseFormat: true,
     baseUrl: "https://api.example.test/v1",
@@ -639,6 +652,7 @@ describe("classifyBroadSciencePapers JSON response_format policy", { concurrency
 
   test("429 with preferJson waits per policy before retry (no immediate bare fallback)", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const items = [paper("a")];
     const formats: Array<{ type?: string } | undefined> = [];
     routingCallCount = 0;
@@ -684,6 +698,7 @@ describe("classifyBroadSciencePapers JSON response_format policy", { concurrency
 
   test("json_object failure with almost-exhausted budget does not issue second request", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const items = [paper("a")];
     routingCallCount = 0;
     resetRoutingLlmClientCache();
@@ -708,6 +723,7 @@ describe("classifyBroadSciencePapers JSON response_format policy", { concurrency
 
   test("429 mentioning response_format still uses routing backoff, not bare json fallback", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const items = [paper("a")];
     const formats: Array<{ type?: string } | undefined> = [];
     routingCallCount = 0;
@@ -746,6 +762,7 @@ describe("classifyBroadSciencePapers JSON response_format policy", { concurrency
 
   test("503 mentioning response_format still uses routing 5xx backoff, not bare json fallback", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const items = [paper("a")];
     const formats: Array<{ type?: string } | undefined> = [];
     routingCallCount = 0;
@@ -781,6 +798,7 @@ describe("classifyBroadSciencePapers JSON response_format policy", { concurrency
 
   test("genuine response_format failure retries bare with freshly checked remaining budget", async () => {
     const clock = createFakeClock();
+    installLlmRateLimitTestHarness({ clock, minStartIntervalMs: 0 });
     const items = [paper("a")];
     const formats: Array<{ type?: string } | undefined> = [];
     const createTimeouts: number[] = [];

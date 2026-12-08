@@ -1,3 +1,5 @@
+import { isJsonResponseFormatCompatibilityFailure } from "../routing/isJsonResponseFormatCompatibilityFailure.js";
+import { assertModelAvailable, withModelAvailability } from "../llm/llmModelAvailability.js";
 import type { ChatCompletion } from "openai/resources/chat/completions";
 import { createChatCompletionWithJsonResponseFormatFallback } from "../llm/createChatCompletionWithJsonResponseFormatFallback.js";
 import {
@@ -20,6 +22,7 @@ export async function callSpatialClassifyCompletion(
   config: RoutingLlmConfig = getRoutingLlmConfig(),
   options?: { label?: string; signal?: AbortSignal },
 ): Promise<ChatCompletion> {
+  assertModelAvailable(config);
   const client = createRoutingLlmClient(config);
   const label = options?.label ?? "spatial-classify";
   const timingMeta = {
@@ -38,19 +41,22 @@ export async function callSpatialClassifyCompletion(
   const { completion } = await createChatCompletionWithJsonResponseFormatFallback({
     preferJsonResponseFormat: config.preferJsonResponseFormat,
     create: (useJsonResponseFormat) =>
-      client.chat.completions.create(
+      withModelAvailability(config, () => client.chat.completions.create(
         buildSpatialClassifyCompletionParams(items, config, useJsonResponseFormat, maxTokens),
         {
           timeout: config.timeoutMs,
           maxRetries: 0,
         },
-      ),
+      )),
     log: logRouting,
     label,
     formatElapsed: formatElapsedMs,
     timingMeta,
     jsonModeFailedRetryMessage: `${label}: json_object failed, retrying without response_format…`,
+    shouldRetryWithoutJsonResponseFormat: isJsonResponseFormatCompatibilityFailure,
     rateLimit: {
+      modelState: config.modelState,
+      model: config.model,
       baseUrl: config.baseUrl,
       apiKey: config.apiKey,
       profile: config.providerProfile,

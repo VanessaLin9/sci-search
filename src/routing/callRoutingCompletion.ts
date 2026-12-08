@@ -1,3 +1,4 @@
+import { assertModelAvailable, withModelAvailability } from "../llm/llmModelAvailability.js";
 import type { ChatCompletion } from "openai/resources/chat/completions";
 import { createChatCompletionWithJsonResponseFormatFallback } from "../llm/createChatCompletionWithJsonResponseFormatFallback.js";
 import type { RoutingLlmConfig } from "./config.js";
@@ -48,6 +49,7 @@ export async function callRoutingCompletion(
   config: RoutingLlmConfig,
   options?: CallRoutingCompletionOptions,
 ): Promise<RoutingCompletionCall> {
+  assertModelAvailable(config);
   const client = createRoutingLlmClient(config);
   const label = options?.label ?? "routing-llm";
   const timingMeta = {
@@ -80,19 +82,21 @@ export async function callRoutingCompletion(
         `${label}: HTTP create · response_format=${useJsonResponseFormat ? "json_object" : "none"} ` +
           `timeout=${requestTimeoutMs}ms`,
       );
-      return client.chat.completions.create(
+      return withModelAvailability(config, () => client.chat.completions.create(
         buildRoutingCompletionParams(items, config, useJsonResponseFormat, maxTokens),
         {
           timeout: requestTimeoutMs,
           maxRetries: 0,
         },
-      );
+      ));
     },
     log: logRouting,
     label,
     formatElapsed: formatElapsedMs,
     timingMeta,
     rateLimit: {
+      modelState: config.modelState,
+      model: config.model,
       baseUrl: config.baseUrl,
       apiKey: config.apiKey,
       profile: config.providerProfile,

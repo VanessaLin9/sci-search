@@ -28,7 +28,7 @@ describe("llmQuotaBucket", () => {
     assert.ok(!target.logLabel.includes(key));
   });
 
-  test("Gemini OpenAI-compatible baseUrl resolves 5s policy", () => {
+  test("Gemini OpenAI-compatible baseUrl resolves 7.5s policy", () => {
     const key = "gem-secret-key-bbbbbbbb";
     const target = resolveLlmQuotaTarget(
       "https://generativelanguage.googleapis.com/v1beta/openai",

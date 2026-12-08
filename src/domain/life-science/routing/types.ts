@@ -17,6 +17,8 @@ export type ExcludedPaper<P = Paper> = {
 };
 
 export type LifeScienceRoutingStats = {
+  llmPrimaryClassified?: number;
+  llmFallbackClassified?: number;
   total: number;
   passedByScope: number;
   llmClassified: number;

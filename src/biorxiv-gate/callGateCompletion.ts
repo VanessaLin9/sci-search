@@ -58,6 +58,7 @@ export async function callBiorxivGateCompletion(
     formatElapsed: formatElapsedMs,
     timingMeta,
     rateLimit: {
+      model: config.model,
       baseUrl: config.baseUrl,
       apiKey: config.apiKey,
       profile: config.providerProfile,

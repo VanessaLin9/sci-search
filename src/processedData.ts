@@ -60,6 +60,8 @@ const excludedPaperSchema = z.object({
 });
 
 const routingStatsSchema = z.object({
+  llmPrimaryClassified: z.number().optional(),
+  llmFallbackClassified: z.number().optional(),
   total: z.number(),
   passedByScope: z.number(),
   llmClassified: z.number(),
@@ -79,6 +81,9 @@ const digestStatsSchema = z.object({
   enabled: z.boolean(),
   llmTagging: z.boolean(),
   tagging: z.object({
+    primarySucceeded: z.number().optional(),
+    fallbackSucceeded: z.number().optional(),
+    keywordFallback: z.number().optional(),
     llmClassified: z.number(),
     llmTagged: z.number(),
     fallback: z.number(),
