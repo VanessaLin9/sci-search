@@ -131,8 +131,11 @@ const digestStatsSchema = z.object({
     models: z.unknown().optional(),
   });
 
+const paperIdentitySchema = rawPaperSchema.pick({ id: true, doi: true, url: true });
+
 const processedPapersFileSchema = z.object({
   sourceStatus: z.array(sourceStatusSchema).optional(),
+  furtherReadingCapped: z.array(paperIdentitySchema).optional(),
   reportDate: z.string(),
   generatedAt: z.string().optional(),
   papers: z.array(classifiedPaperSchema),
@@ -148,6 +151,7 @@ const processedPapersFileSchema = z.object({
 });
 
 export type ProcessedPapersFile = {
+  furtherReadingCapped?: z.infer<typeof paperIdentitySchema>[];
   sourceStatus?: SourceStatus[];
   reportDate: string;
   generatedAt?: string;
@@ -173,6 +177,11 @@ export function toProcessedPapersFile(input: {
   digest: DigestPhaseResult;
 }): ProcessedPapersFile {
   return {
+    furtherReadingCapped: input.digest.furtherReadingCapped?.map(({ id, doi, url }) => ({
+      id,
+      doi,
+      url,
+    })),
     reportDate: input.reportDate,
     ...(input.sourceStatus ? { sourceStatus: input.sourceStatus } : {}),
     generatedAt: input.generatedAt,

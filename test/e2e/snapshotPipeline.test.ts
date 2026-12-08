@@ -7,8 +7,8 @@ import { runPipeline } from "../../src/pipeline.js";
 import { buildSourceScopeById } from "../../src/routing/sourceScope.js";
 import {
   assertBusyDayDigestHtml,
-  assertEmptyDigestHtml,
-  assertEmptyPipelineOutput,
+  assertPipelineOutput,
+  assertDigestHtml,
   assertSnapshotBusyDayOutput,
 } from "../helpers/assertAcceptance.js";
 import { buildProcessedFile, installPipelineTestEnv } from "../helpers/pipelineTestEnv.js";
@@ -73,7 +73,7 @@ describe("RSS snapshot pipeline e2e", () => {
     });
   });
 
-  describe("2026-05-24 empty day", () => {
+  describe("2026-05-24 no exact-date articles, but first-seen arrivals", () => {
     before(() => {
       installPipelineTestEnv();
       installMockFetch(EMPTY_DATE);
@@ -83,7 +83,7 @@ describe("RSS snapshot pipeline e2e", () => {
       restoreFetch();
     });
 
-    it("runs full pipeline with zero papers and empty digest HTML", async () => {
+    it("includes late papers in the current report when history is empty", async () => {
       const sources = await loadSources();
       const keywords = await loadKeywords();
       const scopeBySourceId = buildSourceScopeById(sources);
@@ -99,7 +99,9 @@ describe("RSS snapshot pipeline e2e", () => {
       });
 
       const processed = buildProcessedFile(EMPTY_DATE, result);
-      assertEmptyPipelineOutput(processed, EMPTY_DATE);
+      assertPipelineOutput(processed, EMPTY_DATE);
+      assert.ok(processed.papers.length > 0);
+      assert.ok(processed.papers.every((paper) => paper.publishedDate.slice(0, 10) < EMPTY_DATE));
 
       const html = renderDigestHtml({
         reportDate: EMPTY_DATE,
@@ -108,7 +110,8 @@ describe("RSS snapshot pipeline e2e", () => {
         priorityBySourceId: buildSourcePriorityById(sources),
       });
 
-      assertEmptyDigestHtml(html, EMPTY_DATE);
+      assertDigestHtml(html, processed);
+      assert.match(html, /發表/);
     });
   });
 });

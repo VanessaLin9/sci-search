@@ -1,9 +1,13 @@
 import { withLlmModelRun } from "./llm/llmModelAvailability.js";
 import type { Item } from "rss-parser";
-import { loadBiorxivFileConfig } from "./config.js";
+import { loadBiorxivFileConfig, loadDigestFileConfig } from "./config.js";
 import { fetchBiorxivRecords } from "./fetchBiorxiv.js";
 import { fetchRssSource } from "./fetchRss.js";
-import { dedupePapers, filterPapersByDate } from "./filterPapers.js";
+import {
+  dedupePapers,
+  filterPapersByDate,
+  filterPapersByIntakeWindow,
+} from "./filterPapers.js";
 import { enrichPapers, type EnrichPapersResult } from "./enrichers/index.js";
 import { normalizeRssItemToPaper } from "./normalize.js";
 import { applyBiorxivGate } from "./biorxiv-gate/applyBiorxivGate.js";
@@ -29,6 +33,14 @@ import {
   type LifeScienceKeywordsConfig,
 } from "./domain/life-science/index.js";
 import type { ClassifiedPaper, Paper, Source, SourceScope } from "./types.js";
+import {
+  buildSourceCoverage,
+  sourceFailureReason,
+  type SourceCoverage,
+} from "./quality/sourceCoverage.js";
+
+import { readSeenPaperKeys } from "./seenPapers.js";
+import { isPaperSeen } from "./paperIdentity.js";
 
 export { DEFAULT_BIORXIV_SOURCE_IDS, DEFAULT_RSS_SOURCE_IDS };
 
@@ -46,6 +58,7 @@ export type SourcePipelineStats = {
 export type SourceProcessResult = {
   status: "succeeded" | "failed";
   reason?: string;
+  coverage?: SourceCoverage;
   papers: Paper[];
   normalized: Paper[];
   stats: SourcePipelineStats;
@@ -56,6 +69,7 @@ export type RunPipelineOptions = {
   keywords: KeywordsConfig;
   reportDate: string;
   scopeBySourceId: ReadonlyMap<string, SourceScope>;
+  historyRoot?: string;
   rssSourceIds?: readonly string[];
   biorxivSourceIds?: readonly string[];
 };
@@ -79,8 +93,11 @@ export async function runPipeline(options: RunPipelineOptions): Promise<Pipeline
 }
 
 async function runPipelineWithModels(options: RunPipelineOptions): Promise<PipelineRunResult> {
+  const seen = await readSeenPaperKeys(options.reportDate, options.historyRoot);
   const sourceResults = await collectPapersFromSources(options);
-  const deduped = dedupePapers(sourceResults.flatMap((result) => result.papers));
+  const deduped = dedupePapers(sourceResults.flatMap((result) => result.papers)).filter(
+    (paper) => !isPaperSeen(paper, seen),
+  );
   const routing = await routeLifeSciencePapers({
     papers: deduped,
     scopeBySourceId: options.scopeBySourceId,
@@ -111,7 +128,7 @@ export function classifyPapers(papers: Paper[], keywords: KeywordsConfig): Class
   return classifyPapersWithKeywords(papers, keywords);
 }
 
-/** 先跑 RSS，再跑 bioRxiv API；兩條路徑各自 filter 報告日後再於上層 dedupe。PR #10 */
+/** 先跑 RSS（含晚到收文），再跑 bioRxiv API（維持報告日）；上層統一 dedupe / history。PR #10 */
 async function collectPapersFromSources(options: RunPipelineOptions): Promise<SourceProcessResult[]> {
   const rssSourceIds = options.rssSourceIds ?? DEFAULT_RSS_SOURCE_IDS;
   const biorxivSourceIds = options.biorxivSourceIds ?? DEFAULT_BIORXIV_SOURCE_IDS;
@@ -238,11 +255,18 @@ async function processBiorxivSource(
       status: skippedCategories.length ? "failed" : "succeeded",
       ...(skippedCategories.length
         ? {
-            reason: `biorxiv-categories-skipped: ${skippedCategories.map((entry) => entry.category).join(", ")}`,
+            reason: `biorxiv-categories-skipped: ${skippedCategories
+              .map((entry) => `${entry.category} (${sourceFailureReason(entry.error ?? "unknown")})`)
+              .join(", ")}`,
           }
         : {}),
       papers: onReportDate,
       normalized: keywordMatched,
+      coverage: buildSourceCoverage(
+        records.map((record) => record.date),
+        reportDate,
+        onReportDate.length,
+      ),
       stats: {
         sourceId: source.id,
         feedTitle: source.name,
@@ -259,6 +283,7 @@ async function processBiorxivSource(
     );
     return {
       status: "failed",
+      reason: sourceFailureReason(error),
       papers: [],
       normalized: [],
       stats: {
@@ -274,7 +299,7 @@ async function processBiorxivSource(
 }
 
 /**
- * 單源 RSS：fetch → normalize（含 skip registry）→ 源內 dedupe / 報告日。
+ * 單源 RSS：fetch → normalize（含 skip registry）→ 源內 dedupe / 收文日期窗。
  * 單源失敗只 skip，不中斷其他源（與 bioRxiv 相同策略）。
  */
 async function processRssSource(source: Source, reportDate: string): Promise<SourceProcessResult> {
@@ -286,11 +311,22 @@ async function processRssSource(source: Source, reportDate: string): Promise<Sou
     const feed = await fetchAndParseRss(source);
     const normalized = normalizeFeedItems(feed.items, source);
     const { deduped, onReportDate } = applyPerSourceFilters(normalized, reportDate);
+    const intake = filterPapersByIntakeWindow(
+      deduped,
+      reportDate,
+      loadDigestFileConfig().firstSeenLookbackDays,
+    );
 
     return {
       status: "succeeded",
-      papers: onReportDate,
+      papers: intake,
       normalized,
+      coverage: buildSourceCoverage(
+        feed.items.map((item) => item.isoDate ?? item.pubDate),
+        reportDate,
+        onReportDate.length,
+        intake.length,
+      ),
       stats: {
         sourceId: source.id,
         feedTitle: feed.title ?? source.name,
@@ -307,6 +343,7 @@ async function processRssSource(source: Source, reportDate: string): Promise<Sou
     );
     return {
       status: "failed",
+      reason: sourceFailureReason(error),
       papers: [],
       normalized: [],
       stats: {

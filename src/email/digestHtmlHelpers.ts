@@ -1,3 +1,4 @@
+import { publicationDateInTaipei } from "../date.js";
 import { sortPapersByDigestRank } from "../digest/selectFeatured.js";
 import type { ClassifiedPaper } from "../types.js";
 import { escapeHtml } from "./escapeHtml.js";
@@ -23,8 +24,16 @@ export function paperDoi(paper: ClassifiedPaper): string | undefined {
   return undefined;
 }
 
-export function renderJournalDoiLine(paper: ClassifiedPaper): string {
-  const journal = escapeHtml(paper.journal);
+export function latePublicationLabel(paper: ClassifiedPaper, reportDate?: string): string {
+  const date = publicationDateInTaipei(paper.publishedDate);
+  return reportDate && date && date < reportDate
+    ? `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))} 發表`
+    : "";
+}
+
+export function renderJournalDoiLine(paper: ClassifiedPaper, reportDate?: string): string {
+  const label = latePublicationLabel(paper, reportDate);
+  const journal = escapeHtml(`${paper.journal}${label ? ` ${label}` : ""}`);
   const doi = paperDoi(paper);
   if (!doi) {
     return `<p style="margin:0 0 10px;font-size:12px;color:#888;">${journal}</p>`;
