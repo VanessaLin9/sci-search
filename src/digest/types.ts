@@ -62,5 +62,6 @@ export type DigestPhaseResult = {
   selection: DigestSelectionStats;
   summarize: DigestSummarizeStats;
   translate: DigestTranslateStats;
+  furtherReadingCapped?: ClassifiedPaper[];
   models?: DigestLlmModelsSnapshot;
 };

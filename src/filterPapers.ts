@@ -1,7 +1,8 @@
 import { PAPER_SECTIONS, classifySection, matchKeywords } from "./domain/life-science/index.js";
 import type { ClassifiedPaper, Paper, PaperSection } from "./types.js";
 import { formatInTimeZone } from "date-fns-tz";
-import { TIME_ZONE } from "./date.js";
+import { publicationDateInTaipei, reportDateDaysAgo, TIME_ZONE } from "./date.js";
+import { isPaperSeen, paperIdentityKeys } from "./paperIdentity.js";
 
 const SECTIONS: PaperSection[] = [...PAPER_SECTIONS];
 
@@ -12,8 +13,9 @@ export function dedupePapers(papers: Paper[]): Paper[] {
   const result: Paper[] = [];
 
   for (const paper of papers) {
-    if (seen.has(paper.id)) continue;
-    seen.add(paper.id);
+    const duplicate = isPaperSeen(paper, seen);
+    for (const key of paperIdentityKeys(paper)) seen.add(key);
+    if (duplicate) continue;
     result.push(paper);
   }
 
@@ -26,6 +28,19 @@ export function isPaperOnReportDate(paper: Paper, reportDate: string): boolean {
 
 export function filterPapersByDate(papers: Paper[], targetDate: string): Paper[] {
   return papers.filter((paper) => isPaperOnReportDate(paper, targetDate));
+}
+
+/** Include today's papers and previously unseen arrivals up to N calendar days old. */
+export function filterPapersByIntakeWindow(
+  papers: Paper[],
+  reportDate: string,
+  days: number,
+): Paper[] {
+  const oldest = reportDateDaysAgo(reportDate, days);
+  return papers.filter((paper) => {
+    const date = publicationDateInTaipei(paper.publishedDate);
+    return date !== undefined && date >= oldest && date <= reportDate;
+  });
 }
 
 export function countPapersBySection(papers: ClassifiedPaper[]): Record<PaperSection, number> {

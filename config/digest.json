@@ -1,5 +1,7 @@
 {
   "maxFeatured": 12,
+  "firstSeenLookbackDays": 14,
+  "maxOverflowPerSource": 5,
   "spatialConfidenceThreshold": 0.75,
   "overflowShowTitleZh": true,
   "baseUrl": "https://integrate.api.nvidia.com/v1",

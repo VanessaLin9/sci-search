@@ -115,7 +115,7 @@ async function main() {
 
   const outputPath = `data/processed/${reportDate}/papers.json`;
   const processed = toProcessedPapersFile({
-    sourceStatus: summarizeSourceStatuses(sources, result.sourceResults),
+    sourceStatus: summarizeSourceStatuses(sources, result.sourceResults, result.digest.furtherReadingCapped),
     reportDate,
     generatedAt: new Date().toISOString(),
     papers: result.papers,

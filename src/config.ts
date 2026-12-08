@@ -40,6 +40,8 @@ const routingFileSchema = z.object({
 export type RoutingFileConfig = z.infer<typeof routingFileSchema>;
 
 const digestFileSchema = z.object({
+  firstSeenLookbackDays: z.number().int().nonnegative(),
+  maxOverflowPerSource: z.number().int().nonnegative(),
   maxFeatured: z.number().int().positive(),
   spatialConfidenceThreshold: z.number().min(0).max(1),
   overflowShowTitleZh: z.boolean(),

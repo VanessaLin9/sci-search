@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadKeywords, loadSources } from "../../src/config.js";
 import { fetchRssSource } from "../../src/fetchRss.js";
-import { filterPapersByDate } from "../../src/filterPapers.js";
+import { filterPapersByDate, filterPapersByIntakeWindow } from "../../src/filterPapers.js";
 import { normalizeRssItemToPaper } from "../../src/normalize.js";
 import { runPipeline } from "../../src/pipeline.js";
 import {
@@ -44,6 +44,12 @@ test("PNAS RDF dc:date already becomes isoDate: issue notice is skipped, online 
   assert.equal(filterPapersByDate(papers, "2026-11-23").length, 1);
   assert.equal(filterPapersByDate(papers, "2026-12-01").length, 0); // coverDate is not the online date.
   assert.equal(filterPapersByDate(papers, "2026-12-05").length, 0);
+  assert.equal(filterPapersByIntakeWindow(papers, "2026-12-07", 14).length, 2);
+  assert.equal(filterPapersByIntakeWindow(papers, "2026-12-08", 14).length, 1);
+  const intakeCoverage = buildSourceCoverage(feed.items.map(item => item.isoDate), "2026-12-07", 0, 2);
+  assert.equal(intakeCoverage.intakeCount, 2);
+  assert.equal(intakeCoverage.onReportDateCount, 0);
+  assert.equal(intakeCoverage.zeroReason, undefined); // Late arrivals are intake, not a missing source.
   const split = splitPapersByRoutingScope(
     papers,
     buildSourceScopeById(sources),
@@ -94,7 +100,8 @@ test("pipeline persists raw source coverage, reports failed/zero sources in qual
   const keywords = await loadKeywords();
   t.mock.method(globalThis, "fetch", async (input: string | URL | Request) => {
     const url = String(input);
-    if (url.includes("pnas.org")) return new Response(pnasXml);
+    // Older than the intake window: this test still exercises a missing source.
+    if (url.includes("pnas.org")) return new Response(pnasXml.replaceAll("2026-11", "2026-10").replaceAll("2026-12-01", "2026-11-01"));
     if (url.includes("nmeth"))
       return new Response("<html>temporary response</html>");
     if (url.includes("science.org"))
@@ -139,7 +146,7 @@ test("pipeline persists raw source coverage, reports failed/zero sources in qual
   const find = (id: string) => statuses.find((s) => s.sourceId === id)!;
   assert.equal(find("pnas").coverage!.zeroReason, "feed-behind");
   assert.equal(find("pnas").coverage!.rawItemCount, 3);
-  assert.equal(find("pnas").coverage!.latestItemDate, "2026-12-01");
+  assert.equal(find("pnas").coverage!.latestItemDate, "2026-11-01");
   assert.equal(find("nature-methods").status, "failed");
   assert.equal(
     find("nature-methods").reason,
@@ -165,7 +172,7 @@ test("pipeline persists raw source coverage, reports failed/zero sources in qual
   );
   assert.match(
     lines,
-    /PNAS：抓到 3 篇.*最新日期早於報告日.*最新文章日期 2026-12-01/,
+    /PNAS：抓到 3 篇.*最新日期早於報告日.*最新文章日期 2026-11-01/,
   );
   assert.match(lines, /Science：抓到 1 篇.*文章日期無法判讀/);
   assert.match(lines, /Cell：抓到 0 篇.*無法據此確認沒有新文/);
@@ -174,7 +181,7 @@ test("pipeline persists raw source coverage, reports failed/zero sources in qual
     /bioRxiv：抓到 1 篇.*其中 1 篇符合報告日，但經既有篩選後為零篇/,
   );
   assert.match(renderDigestHtml(restored), /PNAS：抓到 3 篇/);
-  assert.match(digestQualityMarkdown(quality), /最新文章日期 2026-12-01/);
+  assert.match(digestQualityMarkdown(quality), /最新文章日期 2026-11-01/);
   // A nonempty digest also exposes missing sources through the existing admin summary.
   assert.match(
     digestQualityLines(
