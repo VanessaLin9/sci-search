@@ -1,0 +1,1646 @@
+{
+  "furtherReadingCapped": [
+    {
+      "id": "10.64898/2026.12.09.772715",
+      "doi": "10.64898/2026.12.09.772715",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772715v1"
+    },
+    {
+      "id": "10.64898/2026.12.09.772780",
+      "doi": "10.64898/2026.12.09.772780",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772780v1"
+    },
+    {
+      "id": "10.64898/2026.12.09.772501",
+      "doi": "10.64898/2026.12.09.772501",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772501v1"
+    },
+    {
+      "id": "10.64898/2026.12.09.772623",
+      "doi": "10.64898/2026.12.09.772623",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772623v1"
+    },
+    {
+      "id": "10.64898/2026.12.05.771581",
+      "doi": "10.64898/2026.12.05.771581",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.05.771581v1"
+    },
+    {
+      "id": "10.64898/2026.12.09.772397",
+      "doi": "10.64898/2026.12.09.772397",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772397v1"
+    }
+  ],
+  "reportDate": "2026-12-11",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 22,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 75,
+        "rawItemCount": 75,
+        "missingDateCount": 0,
+        "reportDateItemCount": 8,
+        "onReportDateCount": 8,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 7,
+        "rawItemCount": 21,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 4,
+        "onReportDateCount": 4,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-genetics did not return XML"
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 1,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-09"
+      }
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-cell-biology did not return XML"
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-immunology did not return XML"
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 0,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-11-25",
+        "zeroReason": "feed-behind"
+      }
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 76,
+        "rawItemCount": 76,
+        "missingDateCount": 0,
+        "reportDateItemCount": 38,
+        "onReportDateCount": 38,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 77,
+        "rawItemCount": 84,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-08"
+      }
+    },
+    {
+      "sourceId": "elife",
+      "sourceName": "eLife",
+      "status": "not-attempted",
+      "reason": "not-collected"
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 30,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 1,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 6,
+        "onReportDateCount": 6,
+        "latestItemDate": "2026-12-12"
+      }
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 6,
+      "coverage": {
+        "rawItemCount": 61,
+        "missingDateCount": 0,
+        "reportDateItemCount": 61,
+        "onReportDateCount": 11,
+        "latestItemDate": "2026-12-11"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-12T03:30:06.130Z",
+  "papers": [
+    {
+      "id": "10.1038/s41592-026-03330-4",
+      "title": "PennPRS: a centralized cloud computing platform for efficient polygenic risk score training",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-11T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03330-4",
+      "doi": "10.1038/s41592-026-03330-4",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "PennPRS：一個用於高效多基因風險評分訓練的集中式雲端運算平台"
+    },
+    {
+      "id": "10.1038/s41592-026-03366-6",
+      "title": "Dissection of context-dependent RNA colocalization landscapes from subcellular spatial transcriptomics data",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-11T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03366-6",
+      "doi": "10.1038/s41592-026-03366-6",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "spatial transcriptomics"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "解析來自亞細胞空間轉錄體學資料的環境依賴性 RNA 共定位地景"
+    },
+    {
+      "id": "10.1038/s41592-026-03392-4",
+      "title": "Prosit-PTM learns the unseen through data augmentation for PTM discovery",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-11T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03392-4",
+      "doi": "10.1038/s41592-026-03392-4",
+      "abstract": "Abstract Post-translational modifications (PTMs) are critical regulators of protein function, yet confidently identifying and localizing PTM sites across proteomes remains a challenging task. Integrating peptide property predictions into spectrum interpretation improves identification performance, but training data enabling zero-shot prediction across diverse PTMs are scarce. Here we present a major expansion of the ProteomeTools dataset, comprising over 977,000 synthetic peptides, covering 22 PTM–residue combinations. Furthermore, we developed Prosit-PTM, a model utilizing chemically informed encoding and amino acid substitution-based augmentation, that achieves accurate zero-shot predictions on PTMs. Applied to modified peptides, Prosit-PTM enhances PTM-site localization in phosphoproteomics, enables data-driven rescoring for unseen modifications such as in HLA peptides, and increases identification of multiply modified peptides in histones. We demonstrate Prosit-PTM’s zero-shot capabilities by resolving annotation ambiguities in open PTM searches that can otherwise not be resolved. Prosit-PTM is integrated into multiple open-source tools enabling PTM-aware rescoring, site localization, spectral library generation and beyond.",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "Prosit-PTM 利用資料擴增技術學習未見過的轉譯後修飾，以利 PTM 發現",
+      "summaryZh": "本研究針對蛋白質轉譯後修飾（PTM）的鑑定與定位難題，擴增了 ProteomeTools 資料集，涵蓋超過 977,000 條合成胜肽及 22 種 PTM 與殘基組合。研究團隊開發了 Prosit-PTM 模型，結合化學資訊編碼與基於胺基酸取代的資料擴增，能對 PTM 進行準確的零樣本（zero-shot）預測。此模型應用於多種修飾胜肽時，能增強磷酸化蛋白質體學中的 PTM 位點定位、實現資料導向的未見過修飾重新評分，並增加組織蛋白中多重修飾胜肽的鑑定。透過解析開放式 PTM 搜尋中無法解決的註釋模糊性，本研究展現了 Prosit-PTM 的零樣本預測能力，並已整合至多項開源工具中。",
+      "topicTags": [
+        "proteomics",
+        "post-translational-modifications",
+        "machine-learning",
+        "data-augmentation"
+      ]
+    },
+    {
+      "id": "10.1038/s41592-026-03388-0",
+      "title": "Deep learning-enabled label-free multimodal volumetric imaging of intracellular dynamics and metabolism in live cells",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-11T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03388-0",
+      "doi": "10.1038/s41592-026-03388-0",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "基於深度學習的無標記多模態體積成像技術，用於活細胞內的動態與代謝分析"
+    },
+    {
+      "id": "10.1038/s41559-026-03241-9",
+      "title": "Planning a cost-efficient state-wide renewable energy transition that avoids harming nature",
+      "journal": "Nature Ecology & Evolution",
+      "publishedDate": "2026-12-11T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41559-026-03241-9",
+      "doi": "10.1038/s41559-026-03241-9",
+      "abstract": "Spatial modelling of renewable-energy expansion in Queensland, Australia identifies that siting infrastructure such that it avoids 90% of the threatened species distributions would add less than 2% to electricity bills in 2050.",
+      "sourceId": "nature-ecology-evolution",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "規劃兼顧自然保育且符合成本效益的全州再生能源轉型",
+      "summaryZh": "本研究透過澳洲昆士蘭州再生能源擴展的空間建模，指出將基礎設施選址於避開百分之九十受脅物種分布的區域，在二〇五〇年僅會使電費增加不到百分之二。這項研究結果顯示，妥善規劃基礎設施選址有助於在避免傷害自然的同時實現具成本效益的能源轉型。",
+      "topicTags": [
+        "renewable-energy",
+        "spatial-modelling",
+        "conservation",
+        "ecology"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pbio.3004122",
+      "title": "How does the brain reshape the neural space to find a target?",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-11T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004122",
+      "doi": "10.1371/journal.pbio.3004122",
+      "abstract": "Finding a target in a complex scene may involve more than increasing the activity of certain neurons. A new study in PLOS Biology reveals how the human brain dynamically reshapes the geometry of neural population representations during visual search. Finding a target in a complex scene may involve more than increasing the activity of certain neurons. This Primer discusses a study in PLOS Biology that reveals how the human brain dynamically reshapes the geometry of neural population representations during visual search.",
+      "sourceId": "plos-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "biology"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "大腦如何重塑神經空間以尋找目標？"
+    },
+    {
+      "id": "10.64898/2026.12.09.772781",
+      "title": "Flex-M enables sample-multiplexed single-cell RNA and ATAC profiling",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772781v1",
+      "doi": "10.64898/2026.12.09.772781",
+      "abstract": "Single-cell multiome assays enable joint profiling of gene expression and chromatin accessibility, but combining these measurements with sample multiplexing and probe-based RNA detection remains challenging. Here, we introduce Flex-M, a sample-multiplexed RNA and chromatin accessibility profiling method that combines sample-barcoded Tn5 tagmentation with the GEM-X Flex v2 workflow. Across four peripheral blood mononuclear cell donors, donor assignments based on RNA and chromatin accessibility showed 99.73% concordance. Droplets containing two or more nuclei from multiple donors, which are typically discarded as multiplets, were resolved into donor-specific RNA and chromatin accessibility profiles, increasing usable data by approximately 5.5%. Flex-M preserved RNA expression profiles comparable to those of native Flex while achieving a median of 2,823 unique molecular identifiers per cell, exceeding 10x Multiome (2,113) and retaining much of the RNA yield of native Flex (4,291). Although Flex-M recovered fewer fragments per cell than 10x Multiome, approximately 92% of its peaks overlapped those detected by 10x Multiome. Flex-M showed consistently higher fractions of fragments overlapping called peaks and candidate cis-regulatory elements from the Encyclopedia of DNA Elements across multiple comparisons. Furthermore, Flex-M exhibited higher fragment density at promoter- and enhancer-associated regulatory elements relative to genomic backgrounds than 10x Multiome. Cell-type accessibility profiles recovered lineage-associated chromatin signatures and prioritized reference-supported regulatory candidates with recovery comparable to that of 10x Multiome for small candidate sets. Flex-M thus combines robust probe-based RNA profiling, efficient sample multiplexing, and chromatin accessibility measurements enriched for regulatory regions while recovering valuable data from otherwise discarded mixed-donor droplets.",
+      "authors": [
+        "Jeon, M. C.",
+        "Park, K.",
+        "Na, K. J.",
+        "Kim, Y. T.",
+        "Kim, J.-I.",
+        "Choi, J."
+      ],
+      "articleType": "genomics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "Flex-M 實現樣本多重化的單細胞 RNA 與 ATAC 定位分析"
+    },
+    {
+      "id": "10.64898/2026.12.09.772087",
+      "title": "LeukoFlux: Zero-Shot Perturbation Modeling for Drug Sensitivity and CAR-T Priming in AML",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772087v1",
+      "doi": "10.64898/2026.12.09.772087",
+      "abstract": "Acute myeloid leukemia (AML) exhibits extensive genetic heterogeneity and frequent relapse driven by variable cell-surface antigen density, limiting the durability of chimeric antigen receptor T-cell (CAR-T) and antibody-drug conjugate (ADC) therapies. Although single-cell perturbation foundation models capture gene-regulatory responses in immortalized cell lines, their zero-shot transferability to primary patient transcriptomes and rational immunotherapy priming remains largely unestablished. We present LeukoFlux, a zero-shot computational framework built on the autoregressive transcriptional foundation model CellGemma-E4B and a log(1 + CP10K)-calibrated continuous expression decoder. We first benchmarked transcriptional residual prediction across a two-tier single-cell Perturb-seq hierarchy, establishing both in-lineage myeloid accuracy in K562 cells and cross-lineage generalization to pluripotent H1 human embryonic stem cells. Projecting this framework zero-shot onto primary patient RNA-seq profiles from the BeatAML 2.0 cohort (n = 707), predicted leukemic signature reversal stratified ex vivo drug sensitivity (AUC) across clinically active agents, including venetoclax (r = -0.49, p = 0.030, sharpening to r = -0.72 in NPM1-mutant blasts) and sorafenib (r = -0.37; pooled standardized r = -0.42, p = 0.0042), while maintaining null calibration on the inactive AML control palbociclib (r = 0.03, p = 0.90). Finally, we screened 233 FDA-approved oncology and epigenetic compounds across five quantile-calibrated myeloid contexts (K562, bulk BeatAML reference, TP53-mutant, FLT3-ITD, and NPM1-mutant; 1,165 simulations) to identify selective inducers of CD33, IL3RA (CD123), CLEC12A, and FLT3 penalized against housekeeping perturbation and acute cytotoxicity. LeukoFlux prioritized low-toxicity immune-priming BTK inhibitors (tirabrutinib, ibrutinib), the pan-HDAC inhibitor belinostat, and genotype-selective antigen inducers including rucaparib (IL3RA log2FC = +0.022) and trifarotene, with preranked gene set enrichment confirming robust activation of chemokine and interferon-gamma signaling pathways across sensitivity cutoffs (FDR < 0.05).",
+      "authors": [
+        "Bayindir, Y."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "Perturb-seq"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "LeukoFlux：針對急性骨髓性白血病藥物敏感性與 CAR-T 啟動的零樣本擾動建模"
+    },
+    {
+      "id": "10.64898/2026.12.10.772842",
+      "title": "Ballistic : Recovering spatial domain trajectories with Optimal Transport",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772842v1",
+      "doi": "10.64898/2026.12.10.772842",
+      "abstract": "Trajectory inference and spatial domain identification are two pillars of spatial transcriptomics analysis, yet they have so far been addressed separately. We present Ballistic, a framework connecting spatially informed cellular trajectories with spatial domains. Ballistic links spatial domains between consecutive time points through unbalanced optimal transport , with a maximum mean discrepancy cost comparing predicted cell-state distributions with target domain expression profiles. Applied to mouse cardiac injury repair (Xenium), Ballistic delineated injury-associated domains with distinct fates, with most transported mass validated by domain composition. Across embryonic stages of mouse organogenesis (Stereo-seq), Ballistic recovered organ continuity and known differentiation events. An interactive dashboard enables exploration of spatial domains, domain transitions and parameter sensitivity.",
+      "authors": [
+        "Chabrier, L.",
+        "Ozier Lafontaine, A.",
+        "Cantini, L."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "spatial transcriptomics",
+        "spatial domains",
+        "Xenium",
+        "Stereo-seq"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "Ballistic：利用最佳化傳輸恢復空間域軌跡"
+    },
+    {
+      "id": "10.64898/2026.12.10.772854",
+      "title": "Benchmarking computational methods for spatial multi-omics integration",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772854v1",
+      "doi": "10.64898/2026.12.10.772854",
+      "abstract": "Spatial multi-omics enables the study of complex biological processes in the tissue spatial context. Although numerous computational methods for spatial multi-omics integration have been developed, a comprehensive benchmark study remains lacking. Here, we benchmark 15 spatial multi-omics integration methods across 39 spatial multi-omics slices from 23 datasets, systematically evaluating their performance from five perspectives: integration quality, integration gain, robustness, scalability, and usability. Our study reveals that integrating multiple omics does not consistently outperform the best single-omics counterparts, with improvements observed in only 14% of evaluable comparisons. Given the complementary strengths of these methods, we provide practical recommendations to guide method selection. Moreover, to address the scalability limitations of existing methods, we develop Spatial-OEC, a lightweight strategy successfully applied to a slice containing over 650,000 cells. Together, our study provides a multidimensional assessment of existing spatial multi-omics integration methods, offering valuable insights for future algorithm development and practical application.",
+      "authors": [
+        "Xiao, G.",
+        "Wang, C.",
+        "Liu, Y.",
+        "Wang, W.",
+        "Liang, S.",
+        "Qi, J.",
+        "Huang, Y.",
+        "Zhang, K.",
+        "Li, J.",
+        "Li, Y.",
+        "Guo, J.",
+        "Zheng, Y.",
+        "Li, Z.",
+        "Wang, Z.",
+        "Yuan, Z.",
+        "Guan, R."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "multi-omics",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "空間多體學整合計算方法的基準評測"
+    },
+    {
+      "id": "10.64898/2026.12.09.771791",
+      "title": "CHEK2 haploinsufficiency drives immune responsiveness in meningiomas",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-11",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.771791v1",
+      "doi": "10.64898/2026.12.09.771791",
+      "abstract": "Meningiomas are the most common primary central nervous system tumor in adults, and clinically aggressive tumors have limited therapeutic options once surgery and radiotherapy are exhausted. Despite increasing interest in immune checkpoint blockade (ICB), only a subset of meningioma patients derives durable benefit, highlighting the need to identify robust biomarkers and mechanistically defined therapeutic opportunities. Most high-grade meningiomas harbor loss of the NF2 gene on chromosome 22q, frequently accompanied by co-deletion of nearby CHEK2. Here, we investigated whether CHEK2 haploinsufficiency defines an immune-responsive meningioma state and whether CHEK2 pathway inhibition can sensitize CHEK2-intact tumors to immunotherapy. CHEK2 copy-number loss was enriched in high-grade meningiomas and was associated with reduced CHEK2 expression, immune-enriched methylation subtypes, and immune-infiltrated transcriptional states. Bulk, single-cell, and spatial transcriptomic analyses linked CHEK2-low malignant-cell states with immune-activated transcriptional programs. Human meningioma tissue microarrays (TMA) were used to identify an inverse association between CHEK2 protein expression and CD8 T cell infiltration. Genetic or pharmacologic CHEK2 perturbation in human and mouse meningioma cell lines and mouse meningioma slice cultures increased cytosolic DNA, activated the stimulator of interferon genes (STING) pathway, and increased MHC and PD-L1 expression. In an immunocompetent model, combined radiation, CHEK2 inhibition, and PD-1 blockade enhanced antitumor responses and markedly increased survival. These findings identify CHEK2 status as a candidate biomarker and therapeutic vulnerability for precision immunotherapy in aggressive meningiomas.",
+      "authors": [
+        "Ali, H.",
+        "van Hijfte, L.",
+        "Zhou, N.",
+        "Congivaram, H. T. S.",
+        "Tripathi, S.",
+        "Mahesh, A.",
+        "Zhang, J.",
+        "Gao, Y.",
+        "Cook, M.",
+        "Chen, L.",
+        "Karri, V.",
+        "Gomez, M.",
+        "McCortney, K.",
+        "Steffens, A.",
+        "Sears, T. K.",
+        "Jain, R.",
+        "Patel, A. J.",
+        "Raleigh, D. R.",
+        "Khan, O.",
+        "Dixit, K. S.",
+        "Sonabend, A. M.",
+        "Jamshidi, P.",
+        "Heimberger, A. B.",
+        "Magill, S. T.",
+        "Horbinski, C.",
+        "Heiland, D. H.",
+        "Youngblood, M. W.",
+        "Dmello, C."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "CHEK2 單套體不足驅動腦膜瘤的免疫反應性"
+    },
+    {
+      "id": "10.1126/sciadv.adw8641",
+      "title": "Selenoprotein W promotes Rac1-mTOR–dependent cyclooxygenase-1 expression in macrophages during resolution of inflammation",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.adw8641?af=R",
+      "doi": "10.1126/sciadv.adw8641",
+      "abstract": "Efferocytosis of apoptotic cells promotes the anti-inflammatory phenotype of macrophages, initiating resolution of inflammation. We found that selenoprotein W (Selenow), a dietary selenium-responsive selenoprotein, enhances macrophage efferocytosis by stabilizing the small GTPase Rac1 activity. Loss of Selenow reduced Rac1 and mTOR activity, lowering cyclooxygenase-1 (COX1; PTGS1) expression and downstream prostaglandin D 2 (PGD 2 )–derived cyclopentenone PGJ 2 production, thereby impairing anti-inflammatory signaling. Myeloid-specific deletion of Selenow prevented recovery in dextran sodium sulfate (DSS)–induced colitis, whereas treatment with ∆ 12 -prostaglandin J 2 rescued the mice by reducing neutrophils, increasing anti-inflammatory macrophages, and clearing apoptotic cells in the colon. Analysis of ulcerative colitis patient samples revealed reduced COX1 expression, consistent with our findings. Collectively, our study uncovers a diet-regulated mechanism where Selenow promotes Rac1 activity and COX1 expression, thereby enhancing macrophage efferocytosis and contributing to the restoration of tissue homeostasis in a murine model of gastrointestinal inflammation.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "硒蛋白 W 透過 Rac1-mTOR 依賴機制促進巨噬細胞中的環氧化酶-1 表達以助發炎消退",
+      "summaryZh": "本研究發現飲食反應性硒蛋白 W（Selenow）能透過穩定小 GTPase Rac1 活性來增強巨噬細胞的凋亡細胞吞噬作用，進而啟動發炎消退。研究顯示，缺失 Selenow 會降低 Rac1 與 mTOR 活性並減少環氧化酶-1（COX1）表達與前列腺素產物，進而損害抗發炎信號並阻礙大腸炎小鼠模型的恢復。髓系專一性 Selenow 缺失會惡化大腸炎，而給予前列腺素治療則可透過減少嗜中性白血球、增加抗發炎巨噬細胞及清除結腸中的凋亡細胞來救援小鼠。潰瘍性結腸炎患者檢體分析也顯示 COX1 表達降低，與此機制一致。這些結果揭示了一項飲食調控的機制，其中 Selenow 能促進 Rac1 活性與 COX1 表達，藉此增強巨噬細胞的凋亡細胞吞噬並有助於恢復腸胃道發炎的組織恆定。",
+      "topicTags": [
+        "immunology",
+        "macrophages",
+        "inflammation",
+        "molecular-biology"
+      ]
+    },
+    {
+      "id": "10.1126/sciadv.adx9258",
+      "title": "Regulation of plasma membrane tension through hydrostatic pressure and actin protrusion forces",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.adx9258?af=R",
+      "doi": "10.1126/sciadv.adx9258",
+      "abstract": "The plasma membrane and its associated proteins form a critical signaling hub, mediating communication between the extracellular environment and the intracellular space. Previous research suggests that both membrane trafficking and signaling activity are influenced by mechanical tension in the plasma membrane. Despite its importance, the mechanisms by which cells regulate membrane tension remain poorly understood. Using the optical lipid packing probe FliptR together with AFM-assisted tether force measurements as complementary readouts related to membrane tension, we investigated plasma membrane tension regulation in mitotic cells. Specifically, we quantified changes in FliptR fluorescence lifetime and membrane tether forces following perturbations of the cytoskeleton and cell shape. We find that both readouts are strongly influenced by the cytoskeleton while exhibiting partially distinct trends, consistent with conceptual differences between in-plane and apparent membrane tension. By integrating experimental data with theoretical modeling, our results suggest that the actin cytoskeleton regulates in-plane membrane tension through two distinct mechanisms: (i) modulation of intracellular hydrostatic pressure and (ii) adjustment of polymerization forces in actin-rich finger-like protrusions such as filopodia.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "透過流体靜壓與肌動蛋白突起力量調控細胞膜張力",
+      "summaryZh": "本研究探討細胞在有絲分裂期間如何調控質膜張力，並結合光學脂質堆積探針 FliptR 與原子力顯微鏡（AFM）輔助的拉繩力量測量作為互補讀數。透過對細胞骨架與細胞形狀進行擾動並整合實驗數據與理論模型，研究結果顯示肌動蛋白細胞骨架透過調控細胞內流體靜壓以及調整如絲狀偽足等富含肌動蛋白之指狀突起的聚合力量這兩種機制，來調節平面內膜張力。這項研究釐清了細胞膜張力的調節機制，有助於深入理解細胞訊息傳導與膜運輸的力學調控。",
+      "topicTags": [
+        "membrane-tension",
+        "cytoskeleton",
+        "biophysics",
+        "cell-biology"
+      ]
+    },
+    {
+      "id": "10.1126/sciadv.aeb7781",
+      "title": "Spatial proteomics reveals mechanisms of cell-intrinsic tryptophan metabolism controlling ovarian cancer survival",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeb7781?af=R",
+      "doi": "10.1126/sciadv.aeb7781",
+      "abstract": "Indoleamine-2,3-dioxygenase (IDO1) depletes tryptophan to suppress antitumor T cells, yet IDO1 inhibitors (IDO1i) have failed clinically. Using deep visual proteomics, we isolated IDO1 high and low ovarian cancer cells in situ from 13 patients and found that IDO1 expression is heterogeneous and tightly linked to interferon-γ (IFN-γ) signaling. Across multiple orthogonal models with tunable IDO1, we found that IFN-γ kills ovarian cancer cells via a pathway requiring IFN-γ signaling, IDO1-dependent tryptophan depletion, and a biphasic integrated stress response (ISR) that initially protects from starvation and later drives cell death. Notably, IDO1i or tryptophan supplementation reversed these effects, promoting tumor survival. These findings reveal a context-dependent, tumor-suppressive facet of IDO1 and propose a model of how IDO1i can paradoxically favor cancer viability. Our findings call for reevaluation of IDO1 as a therapeutic target and suggest exploiting the tryptophan starvation–driven GCN2-ISR axis as a potential vulnerability to enhance killing of IDO1-positive tumors.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "spatial proteomics",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "空間蛋白質體學揭示控制卵巢癌存活之細胞內源性色胺酸代謝機制",
+      "summaryZh": "本研究利用深度視覺蛋白質體學（deep visual proteomics），發現卵巢癌細胞中的吲哚胺-2,3-雙加氧酶（IDO1）表現具異質性且與干擾素-γ（IFN-γ）信號傳遞緊密相關。研究顯示 IFN-γ 會透過需要 IFN-γ 信號、IDO1 相依之色胺酸耗竭，以及雙相整合壓力反應（ISR）的途徑來殺死卵巢癌細胞。值得注意的是，IDO1 抑制劑或補充色胺酸會逆轉這些效應並促進腫瘤存活，這揭示了 IDO1 具上下文相依且抑制腫瘤的一面。這些發現挑戰了 IDO1 作為治療標靶的傳統觀點，並建議可利用色胺酸飢餓驅動的 GCN2-ISR 軸作為潛在脆弱性來增強對 IDO1 陽性腫瘤的殺滅。",
+      "topicTags": [
+        "spatial-proteomics",
+        "cancer",
+        "metabolism",
+        "immunology"
+      ]
+    },
+    {
+      "id": "10.1126/sciadv.aed7152",
+      "title": "Neo-interaction of mutant KRAS with Janus kinase 1",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aed7152?af=R",
+      "doi": "10.1126/sciadv.aed7152",
+      "abstract": "Acquisition of somatic mutations enables cancer cells to gain growth advantages for clonal expansion and spread. Although their roles in determining the growth regulatory circuitry have been well established, how driver mutations of cancer-causing genes, especially the resulting mutated residues, directly engage the immune regulatory pathways for immune evasion remains elusive. Here, we report the neo-interaction of mutant KRAS(G12V) with Janus kinase 1 (JAK1) that couples a prominent oncogenic genomic alteration with the immune response machinery. This tumor G12V-specific neomorph protein-protein interaction (neoPPI) was mapped to a structural element in the pseudokinase domain of JAK1, RasKi8. In support of its function in immune response suppression, disruption of the KRAS(G12V)-JAK1 neoPPI reversed KRAS(G12V)-mediated inhibition of the interferon-γ (IFN-γ)–induced signaling and restored sensitivity of cancer cells harboring KRAS [Gly12 → Val (G12V)] to immune attacks mediated by (i) IFN-γ, (ii) natural killer cells, or (iii) antigen-matched CD8 + T cells. This study defines a molecular mechanism by which KRAS(G12V) hijacks JAK1-mediated immune response to maintain the state of immune suppression of cancer cells. The KRAS(G12V)-JAK1 neoPPI may serve as a potential target for the development of G12V-directed anticancer therapeutics, which represents a tumor variant-specific anticancer immunotherapy strategy.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "cancer",
+        "development"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "突變型 KRAS 與 Janus kinase 1 的新穎交互作用",
+      "summaryZh": "本研究報導了突變型 KRAS(G12V) 與 Janus kinase 1 (JAK1) 之間的新穎蛋白質-蛋白質交互作用（neoPPI），將致癌基因變異與免疫反應機制連結起來。此腫瘤 G12V 特異性 neomorph 蛋白質-蛋白質交互作用定位於 JAK1 偽激酶域中的結構元件 RasKi8。干擾此 neoPPI 可逆轉 KRAS(G12V) 對干擾素-γ (IFN-γ) 誘導訊息傳遞的抑制，並恢復帶有 KRAS G12V 突變的癌細胞對免疫攻擊的敏感性。這項研究揭示了 KRAS(G12V) 藉由劫持 JAK1 介導的免疫反應來維持癌細胞免疫抑制狀態的分子機制，並指出此交互作用可能作為開發抗癌療法的潛在標的。",
+      "topicTags": [
+        "cancer",
+        "immunology",
+        "molecular-biology"
+      ]
+    },
+    {
+      "id": "10.1126/sciadv.aeg4680",
+      "title": "Physical context shapes morphogen patterning in human neuroepithelial organoids",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeg4680?af=R",
+      "doi": "10.1126/sciadv.aeg4680",
+      "abstract": "During neuroepithelial development, morphogen gradients pattern tissues within defined spatial domains, yet how tissue-scale physical properties influence developmental patterning beyond molecular fate specification remains unclear. Using human induced pluripotent stem cell–derived neuroepithelial organoids, we examine how mechanical stiffness and geometric confinement intersect with morphogen-driven patterning. We find that stiffness-associated differences in floor plate (FOXA2 + ) patterning arise largely through modulation of organoid size by stiffness-dependent fusion. Stiffer substrates increase the fraction of organoids that fuse, generating larger organoids with mixed FOXA2 +/− domains, whereas smaller organoids predominantly adopt uniform FOXA2 + phenotypes, a relationship reproduced when organoid size is independently controlled in engineered microwells. Pharmacological perturbation of focal adhesion kinase and cytoskeletal tension shifts these outcomes by changing organoid size. Leveraging a discrete-continuum model, we show that diffusion-mediated signaling with local inhibitory feedback is sufficient to generate size-dependent patterning. Together, these findings show how physical context can bridge molecular morphogen signaling and developmental patterning.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "spatial domains",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "物理環境形塑人類神經上皮類器官中的形態素圖案化",
+      "summaryZh": "本研究利用人類誘導多能幹細胞衍生的神經上皮類器官，探討機械硬度與幾何侷限如何與形態素驅動的圖案化相互交織。研究發現，與硬度相關的底板圖案化差異，主要是透過硬度相依的融合來調節類器官大小所產生。結合離散連續模型，研究顯示擴散介導的信號傳遞與局部抑制回饋，足以產生大小相依的圖案化。這些發現共同展示了物理環境如何能夠連結分子形態素信號與發育圖案化。",
+      "topicTags": [
+        "organoids",
+        "neuroepithelial",
+        "morphogen",
+        "biophysics",
+        "developmental-biology"
+      ]
+    },
+    {
+      "id": "10.1126/sciadv.aeh6231",
+      "title": "The gluconeogenic enzyme PCK1 promotes tumor growth by suppressing oxidative stress through Nrf2 up-regulation",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeh6231?af=R",
+      "doi": "10.1126/sciadv.aeh6231",
+      "abstract": "Metabolic enzymes fuel tumor growth, which inevitably leads to tumor hypoxia. However, whether they promote tumor progression through direct regulation of the antioxidant response remains unclear. Here, we demonstrate that the gluconeogenic enzyme phosphoenolpyruvate carboxykinase 1 (PCK1) suppresses oxidative stress in glioblastoma via Nrf2 stabilization. EGF signaling triggers an ERK/CK2 cascade that phosphorylates PCK1 at S49. Phospho-PCK1 then binds and phosphorylates phosphoglycerate dehydrogenase (PHGDH) at Y495, promoting PHGDH-Keap1 association. This disrupts the Keap1-Nrf2 complex, thereby stabilizing Nrf2 and driving the expression of antioxidant response genes. In mice, PCK1 S49A or PHGDH Y495F expression inhibited tumor growth. Clinically, elevated PCK1 S49 and PHGDH Y495 phosphorylation correlates with Nrf2 expression in glioblastoma and poor patient survival. These findings reveal an oncogenic signaling–driven moonlighting function of PCK1 that promotes tumor progression by activating the Nrf2-mediated antioxidant program.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "糖質新生酶 PCK1 透過上調 Nrf2 抑制氧化壓力以促進腫瘤生長"
+    },
+    {
+      "id": "10.1126/sciadv.aeh9008",
+      "title": "Early multisource ancestry formation in the Himalayas revealed by ancient genomes from Ladakh",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeh9008?af=R",
+      "doi": "10.1126/sciadv.aeh9008",
+      "abstract": "The Himalayas have long been a crossroads of human movements, yet the demographic processes underlying these interactions remain poorly understood. We present genome-wide data from seven ancient individuals from Ladakh in the trans-Himalayas, spanning ∼532 CE to the 19th century CE. Individuals dating to the mid-first millennium CE exhibit heterogeneous ancestry profiles derived from sources related to South Asian, Tibetan, and Inner Asian populations. Admixture date estimates of ∼2000 to 2700 years before present are compatible with the formation of one such admixed ancestry profile during the Iron Age. Among these, the South Asian component provides early evidence of ancestry associated with northern South Asian populations in high-altitude Ladakh, establishing its presence in the region by the mid-first millennium CE and extending its known past geographic range. In contrast, a later individual aligns with a previously described northern Himalayan genetic cline, consistent with long-standing population structure or subsequent restructuring. Together, our findings establish the Himalayas as an early and enduring interface of population interaction.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "透過拉達克的古代基因組揭示喜馬拉雅山脈早期的多源祖先形成",
+      "summaryZh": "本研究利用來自跨喜馬拉雅地區拉達克（Ladakh）七個古代個體的基因組資料，探討喜馬拉雅山脈的人口動態過程。西元紀年約中西元第一千紀的個體展現出源自南亞、西藏及內亞族群的異質祖先血統。這些發現顯示喜馬拉雅山脈很早就成為人口互動的交會介面，並拓展了北方南亞族群祖先在高海拔拉達克地區的已知地理範圍。",
+      "topicTags": [
+        "ancient-dna",
+        "genomics",
+        "population-history",
+        "anthropology"
+      ]
+    },
+    {
+      "id": "10.1126/sciadv.aei0720",
+      "title": "Transcription termination safeguards quiescent chromatin for faithful cell-cycle reentry",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aei0720?af=R",
+      "doi": "10.1126/sciadv.aei0720",
+      "abstract": "Quiescence is a conserved program of endurance and readiness in noncycling cells that is fundamental to the longevity of eukaryotic lineages, from clonal microbial populations to human regenerative tissues. While this G 0 state is universally associated with a compact chromatin organization, the active safeguards that preserve this structural template—and their necessity for future division competence and fidelity—remain unknown. Here we show, using fission yeast as a model, that chromatin structural maintenance in quiescence requires the enforcement of transcription termination by the conserved factor Ppn1 PNUTS/Ref2 . We identify a minimal disordered region in Ppn1 that resolves a physical conflict in the quiescent genome by preventing the transcriptional “eviction” of cohesin. Loss of this safeguard drives a progressive structural erosion that deregulates cyclin- dependent kinase dynamics and causes lethal aneuploidy upon cell-cycle reentry. Notably, this deterioration is not an inevitable terminal state; reestablishing termination via a brief Ppn1 pulse resets division fidelity by stabilizing a core de novo cohesin landscape. These findings redefine quiescent chromatin as an actively maintainable blueprint rather than a passive standby state established at G 0 entry. We propose that “quiescence exhaustion” is driven by transcriptional stress eroding genomic organization, defining a structural limit to cellular longevity.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "轉錄終止保護靜止染色質以確保細胞週期正常重新進入"
+    },
+    {
+      "id": "10.1126/sciadv.aei2799",
+      "title": "Single-cell atlas of basal and learning-induced transcriptional dynamics underlying hippocampal aging and memory decline",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aei2799?af=R",
+      "doi": "10.1126/sciadv.aei2799",
+      "abstract": "Age-related memory loss is a major public health concern, yet the molecular mechanisms linking learning-dependent transcription, cellular vulnerability, and cognitive impairment remain incompletely understood. We present a single-nucleus transcriptomic atlas of ∼0.63 million cells from the hippocampal formation, enriched for learning-induced memory traces and capturing early (1 hour) and late (5 hours) learning-induced programs in young mice and in aged mice with moderate to severe memory deficits. Learning elicits discrete neuronal cell-state transitions and temporally distinct molecular programs. Aging disrupts these programs in proportion to memory-impairment severity, primarily affecting excitatory neurons, oligodendroglia, and microglia. Memory-associated genes were dysregulated at the basal state or upon learning, while a substantial, previously unrecognized subset exhibited basal-state alterations that compromised their learning-induced responsiveness. By ranking genes according to correlation with memory performance and inferring cell-cell interaction networks, we identify candidate molecular and intercellular pathways linking hippocampal aging to cognitive decline.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "single-nucleus"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "海馬體老化與記憶衰退之基礎及學習誘發轉錄動態的單細胞圖譜",
+      "summaryZh": "本研究呈現了海馬體約 0.63 百萬個細胞的單核轉錄組圖譜，富含學習誘發的記憶痕跡，並捕捉年輕小鼠及具有中度至重度記憶障礙的老年小鼠在學習後早期與晚期的程式。結果顯示，學習會引發獨散的神經元細胞狀態轉變與時間上相異的分子程式，而老化則會與記憶受損嚴重程度成比例地破壞這些程式，主要影響興奮性神經元、寡突膠質細胞與小膠質細胞。研究進一步識別出多個候選分子與細胞間路徑，將海馬體老化與認知衰退連結起來，有助於深入理解年齡相關記憶喪失的分子機制。",
+      "topicTags": [
+        "single-cell",
+        "aging",
+        "memory",
+        "neuroscience",
+        "transcriptomics"
+      ]
+    },
+    {
+      "id": "10.1126/sciadv.aej2373",
+      "title": "CD1a-mediated presentation of canonical microbial peptides to T cells",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aej2373?af=R",
+      "doi": "10.1126/sciadv.aej2373",
+      "abstract": "CD1a is a nonpolymorphic antigen-presenting molecule expressed by Langerhans cells that has been understood primarily to present lipids, lipopeptides, and hydrophobic small molecules. Here, we studied CD4 + T cell lines derived from leprosy lesions that recognized Mycobacterium leprae in a CD1a-restricted manner. Antigen activity was protease sensitive, and biochemical purification identified two microbial protein antigens: LppX, a 25-kilodalton lipoglycoprotein, and antigen 85A (Ag85A), a 30-kilodalton secreted protein with no known lipid modification. Recombinant proteins and synthetic peptide mapping defined 12-mer epitopes that reconstituted antigenicity and were conserved between M. leprae and Mycobacterium tuberculosis . These ribosomally encoded, nonlipidated peptides bound CD1a, as shown by isoelectric focusing and surface plasmon resonance (apparent dissociation constant of ∼75 micromolars for Ag85A). CD1a-peptide tetramers labeled cognate T cells, soluble CD1a presented peptide antigen without antigen-presenting cells, and transfer of the LppX-specific T cell receptor conferred antigen responsiveness. Moving to patient cohorts, CD1a-peptide tetramers identified antigen-specific T cells at higher frequencies in patients with reversal reaction leprosy, who exhibit stronger cell–mediated immunity, than in patients with lepromatous leprosy or healthy donors. The cognate CD1a-restricted T cell lines produced interferon-γ (IFN-γ) and interleukin-26. Furthermore, stimulation with soluble CD1a, LppX, and Ag85A triggered higher IFN-γ release in enriched T cells from patients with leprosy exhibiting effective, infection-limiting host defense. These findings establish canonical microbial peptides as CD1a-presented antigens recognized by disease-associated human T cells, revealing a nonpolymorphic pathway for protein-derived antigen recognition in mycobacterial infection.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "CD1a 呈現典型微生物胜肽給 T 細胞",
+      "summaryZh": "本研究探討了由蘭格罕細胞（Langerhans cells）表現的非多型性抗原呈現分子 CD1a，並發現其能呈現微生物蛋白質抗原。研究人員從痲瘋病灶中分離出以 CD1a 限制性識別 Mycobacterium leprae 的 CD4 + T 細胞株，並透過生化純化鑑別出 LppX 與 antigen 85A（Ag85A）這兩種微生物蛋白質抗原。這些核糖體編碼的非脂化胜肽可與 CD1a 結合，且 CD1a-胜肽四聚體能在反轉反應（reversal reaction）痲瘋病患者體中識別出頻率更高的抗原特異性 T 細胞。這些發現證實了典型微生物胜肽可作為由 CD1a 呈現的抗原，並被疾病相關的人類 T 細胞所識別，揭示了分枝桿菌感染中蛋白質衍生抗原識別的非多型性途徑。",
+      "topicTags": [
+        "immunology",
+        "t-cells",
+        "microbiology",
+        "antigen-presentation"
+      ]
+    },
+    {
+      "id": "10.1126/sciadv.aej3565",
+      "title": "Extracellular salicylic acid activates immune signaling through cell-surface receptors",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aej3565?af=R",
+      "doi": "10.1126/sciadv.aej3565",
+      "abstract": "Salicylic acid (SA) is a central immune hormone that accumulates in both intracellular and extracellular compartments during pathogen infection. While intracellular SA signaling is well established, whether extracellular SA (eSA) directly activates immune responses remains unknown. Here, we show that eSA functions as an extracellular signal potentially sensed by the plasma membrane–localized lectin receptor kinases LecRK-I.8 and LecRK-VI.2 in Arabidopsis . The extracellular domains of both receptors bind SA with micromolar affinity, SA rapidly induces LecRK-I.8 phosphorylation, and the kinase activities of LecRK-I.8 and LecRK-VI.2 are required for downstream signaling. Moreover, mutagenesis of a computationally predicted binding pocket in LecRK-VI.2 abolishes SA binding and immune function, providing evidence for receptor-mediated perception. Genetic analyses further demonstrate that LecRK receptors are required for SA-induced resistance, transcriptional reprogramming, and phosphoproteomic responses. Together, these findings expand current models of SA signaling by suggesting a potential receptor-mediated cell-surface sensing mechanism for a classical immune hormone.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "細胞外水楊酸透過細胞表面受體活化免疫訊號傳遞",
+      "summaryZh": "本研究探討細胞外水楊酸（SA）是否能直接活化免疫反應，填補了過往已知細胞內水楊酸訊號傳遞機制的空白。研究顯示，擬南芥（Arabidopsis）中的質膜定位凝集素受體激酶 LecRK-I.8 與 LecRK-VI.2 能夠透過其細胞外域以微莫耳親和力結合水楊酸，且水楊酸會迅速誘導 LecRK-I.8 磷酸化。進一步的遺傳與突變分析證實，這些受體的激酶活性與結合口袋對於水楊酸誘導的抗性、轉錄重編程及磷酸化蛋白質體反應是必需的。這些發現拓展了現有的水楊酸訊號模型，指出經典免疫荷爾蒙存在受體介導的細胞表面感知機制。",
+      "topicTags": [
+        "plant-immunity",
+        "salicylic-acid",
+        "receptor-kinase",
+        "signal-transduction"
+      ]
+    },
+    {
+      "id": "10.1126/sciadv.ael0100",
+      "title": "Physical limits of dry-air lid regulation on extreme humid heat at marine-desert interfaces",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.ael0100?af=R",
+      "doi": "10.1126/sciadv.ael0100",
+      "abstract": "Coastal deserts are global epicenters for life-threatening heat waves. In these environments, free-tropospheric dry-air entrainment acts as a convective barrier, suppressing deep convection and trapping near-surface humid heat. Yet, how this “lid effect” on humid heat waves evolves under climate change remains an open question. Using the Middle East as a natural laboratory for marine-desert interfaces, we trace an evolutionary continuum of this barrier. Representing a developing phase, anomalous desert winds over the Red Sea region are rapidly intensifying the lid and amplifying recent humid heat waves. Further along this progression, the Arabian Gulf region already exhibits a heavily suppressed convective environment and is projected to approach a “dry-inhibition saturation” regime under future warming. At this physical limit, the system’s regulatory sensitivity to further drying aloft largely diminishes. As this capping effect plateaus, the amplification of extreme humid heat decouples from local suppression, scaling instead with large-scale background warming. Such unmitigated heat accumulation could increasingly exceed human physiological limits, marking a critical regime shift that threatens the habitability of coastal deserts worldwide.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "evolution"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "乾空氣對海洋與沙漠交界處極端濕熱調節的物理極限",
+      "summaryZh": "本研究探討沿海沙漠地區中，自由對流層乾空氣捲入作為對流屏障並抑制近地表濕熱的「蓋子效應」在氣候變遷下的演變。以中東作為海洋與沙漠交界處的天然實驗室，研究發現紅海地區的異常沙漠風正迅速強化此屏障並放大近期濕熱浪潮，而阿拉伯灣地區則已展現出高度受抑的對流環境，並預計在未來暖化下趨近「乾抑制飽和」狀態。在此物理極限下，系統對高空進一步乾燥的調節敏感度大幅降低，極端濕熱的放大作用轉而與大規模背景暖化成比例。這種未受抑制的熱量累積將日益超越人類的生理極限，對全球沿海沙漠的適居性構成關鍵的政權轉移威脅。",
+      "topicTags": [
+        "climate-change",
+        "heat-waves",
+        "meteorology"
+      ]
+    },
+    {
+      "id": "10.1126/sciadv.aee7254",
+      "title": "Divergent immune-vascular dynamics govern response to immunotherapy in in-transit melanoma",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aee7254?af=R",
+      "doi": "10.1126/sciadv.aee7254",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "分歧的免疫血管動態調控過渡性黑色素瘤對免疫療法的反應"
+    },
+    {
+      "id": "10.1126/sciadv.aef3170",
+      "title": "ER-targeted Bcl2 reactivates developmental programs to promote survival and axon regeneration of adult retinal ganglion cells",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aef3170?af=R",
+      "doi": "10.1126/sciadv.aef3170",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "development"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "標靶內質網的 Bcl2 重新啟動發育程式以促進成年視網膜神經節細胞的存活與軸突再生"
+    },
+    {
+      "id": "10.1126/sciadv.aek4849",
+      "title": "Structural principles of transcriptional collisions",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aek4849?af=R",
+      "doi": "10.1126/sciadv.aek4849",
+      "abstract": "RNA polymerase (RNAP) must navigate crowded genomic tracks to robustly produce transcripts. DNA-bound proteins act as transcription-impeding roadblocks, which can be overcome by RNAPs through unclear mechanisms. Here, we use cryo–electron microscopy to visualize actively transcribing Escherichia coli RNAP upon collision with an inactivated restriction enzyme (EcoRI*) or with another converging RNAP. Both collisions induce RNAP backtracking into an inactive swiveled state. Swiveling is coupled to DNA deformation through a characteristic structural landscape, mediating RNAP pause stabilization across distinct collision geometries. EcoRI* roadblock bypass efficiency is affected by factors that modulate RNAP swiveling, backtracking rescue, and roadblock stability. In comparison, head-on RNAP-RNAP collisions feature substantial heterogeneity suggestive of sustained dynamics, with variable inter-RNAP distances that are modulated by nascent transcript hairpins that position bidirectional termination sites. By resolving structures of actively transcribing RNAP undergoing collisions, we provide a mechanistic framework for interpreting mechanical conflicts during transcription.",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "轉錄碰撞的結構原理"
+    },
+    {
+      "id": "10.1126/sciadv.aeo3733",
+      "title": "Erratum for the Research Article “Wnt signaling activates MFSD2A to suppress vascular endothelial transcytosis and maintain blood-retinal barrier”",
+      "journal": "Science Advances",
+      "publishedDate": "2026-12-11T08:00:00.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeo3733?af=R",
+      "doi": "10.1126/sciadv.aeo3733",
+      "sourceId": "science-advances",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "skip",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false
+    },
+    {
+      "id": "10.1038/s41467-026-80092-9",
+      "title": "Effects of iron combined with prebiotics or lactoferrin on anaemia and the gut microbiome in Kenyan infants: a randomized controlled trial",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-11T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80092-9",
+      "doi": "10.1038/s41467-026-80092-9",
+      "abstract": "Here, in a trial in Kenyan infants, the authors show that adding galacto-oligosaccharides and lactoferrin to low-dose iron micronutrient powders improves selected gut bacteria measures and reduces anaemia compared with iron alone.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "microbiome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "鐵劑合併益生元或乳鐵蛋白對肯亞嬰兒貧血與腸道微生物群的影響：一項隨機對照試驗"
+    },
+    {
+      "id": "10.1038/s41467-026-80500-0",
+      "title": "Rptor/mTORC1 controls cortical size and promotes postnatal cell-type-specific neuronal survival",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-11T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80500-0",
+      "doi": "10.1038/s41467-026-80500-0",
+      "abstract": "In this study, the authors use mosaic and global genetic ablation of Rptor to investigate the role of mTORC1 signaling during corticogenesis. They find that cortical microcephaly is driven by tissue-wide effects, whereas projection neuron survival depends on cell-autonomous Rptor function in a cell-type-specific manner.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "Rptor/mTORC1 控制皮質大小並促進出生後細胞類型特異性神經元存活"
+    },
+    {
+      "id": "10.1038/s41467-026-80651-0",
+      "title": "Human iPSC models reveal APOE4-induced microglial remodeling and extracellular vesicle dysregulation in AD pathogenesis",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-11T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80651-0",
+      "doi": "10.1038/s41467-026-80651-0",
+      "abstract": "The study shows that APOE4 reshapes protein profiles in human microglia and the extracellular vesicles they release, disrupting neuronal function and increasing tau pathology, while NF-κB inhibition attenuates these effects.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "人類 iPSC 模型揭示阿茲海默症發病機制中 APOE4 誘導的小膠質細胞重塑與細胞外囊泡失調"
+    },
+    {
+      "id": "10.1038/s41467-026-80142-2",
+      "title": "ER fusogens maintain membrane reservoir to ensure brain function",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-11T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80142-2",
+      "doi": "10.1038/s41467-026-80142-2",
+      "abstract": "Why would the endoplasmic reticulum (ER) need to become a web of membranes? Hu and colleagues report that the ER fusogen ATL, by generating the network, allows lipid synthesis sufficient to support cerebellar development and synaptic transmission.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "development"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "內質網融合蛋白維持膜儲存庫以確保大腦功能"
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 86,
+      "passedByScope": 17,
+      "llmClassified": 0,
+      "llmYes": 0,
+      "llmNotSure": 0,
+      "llmNo": 0,
+      "keywordFallbackClassified": 69,
+      "keywordFallbackYes": 37,
+      "keywordFallbackNo": 32,
+      "included": 54,
+      "excluded": 32,
+      "llmPrimaryClassified": 0,
+      "llmFallbackClassified": 0
+    },
+    "model": {
+      "requested": "meta/muse-glimmer-30b",
+      "unavailable": {
+        "kind": "model_unavailable",
+        "status": 410,
+        "host": "integrate.api.nvidia.com"
+      },
+      "primarySucceeded": 0,
+      "keywordFallback": 69
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "keywordFallback": 25,
+      "threshold": 0.75,
+      "llmClassified": 25,
+      "llmTagged": 0,
+      "llmLineA": 0,
+      "llmLineB": 0,
+      "fallback": 25,
+      "fallbackLineA": 4,
+      "fallbackLineB": 21,
+      "failures": 25
+    },
+    "selection": {
+      "total": 31,
+      "candidates": 30,
+      "featured": 12,
+      "overflow": 18,
+      "lineA": 4,
+      "lineB": 21,
+      "preprint": 5,
+      "skip": 1,
+      "featuredLineA": 3,
+      "featuredLineB": 9,
+      "featuredPreprint": 0,
+      "overflowLineA": 1,
+      "overflowLineB": 12,
+      "overflowPreprint": 5
+    },
+    "summarize": {
+      "requested": 12,
+      "llmSummarized": 12,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 12,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 18,
+      "llmTranslated": 18,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 18,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "meta/muse-glimmer-30b",
+        "unavailable": {
+          "kind": "model_unavailable",
+          "status": 410,
+          "host": "integrate.api.nvidia.com"
+        },
+        "primarySucceeded": 0,
+        "keywordFallback": 25,
+        "llmTagged": 0
+      },
+      "summarize": {
+        "requested": 12,
+        "failed": 0,
+        "primary": {
+          "requested": "meta/muse-glimmer-30b",
+          "unavailable": {
+            "kind": "model_unavailable",
+            "status": 410,
+            "host": "integrate.api.nvidia.com"
+          },
+          "fallbackReasons": {
+            "model_unavailable": 12
+          },
+          "succeeded": 0
+        },
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 12
+        }
+      },
+      "translate": {
+        "requested": 18,
+        "succeeded": 18,
+        "failed": 0,
+        "model": {
+          "requested": "meta/muse-glimmer-30b",
+          "unavailable": {
+            "kind": "model_unavailable",
+            "status": 410,
+            "host": "integrate.api.nvidia.com"
+          },
+          "fallbackReasons": {
+            "model_unavailable": 3
+          }
+        },
+        "primarySucceeded": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 18
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11528-x",
+        "title": "Author Correction: Ultrahigh-mobility semiconducting epitaxial graphene on silicon carbide",
+        "journal": "Nature",
+        "publishedDate": "2026-12-11T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11528-x",
+        "doi": "10.1038/s41586-026-11528-x",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03995-z",
+        "title": "How humpback whales beat the heat in tropical waters",
+        "journal": "Nature",
+        "publishedDate": "2026-12-11T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03995-z",
+        "doi": "10.1038/d41586-026-03995-z",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04071-2",
+        "title": "Briefing Chat: Live from the world’s biggest AI conference",
+        "journal": "Nature",
+        "publishedDate": "2026-12-11T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04071-2",
+        "doi": "10.1038/d41586-026-04071-2",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04062-3",
+        "title": "Surge in delayed grant renewals at NIH linked to political screening",
+        "journal": "Nature",
+        "publishedDate": "2026-12-11T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04062-3",
+        "doi": "10.1038/d41586-026-04062-3",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03914-2",
+        "title": "Three maths problems AI is yet to crack: ‘twin primes’, polynomials and well-behaved shapes",
+        "journal": "Nature",
+        "publishedDate": "2026-12-11T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03914-2",
+        "doi": "10.1038/d41586-026-03914-2",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03530-0",
+        "title": "The last famous astronaut",
+        "journal": "Nature",
+        "publishedDate": "2026-12-11T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03530-0",
+        "doi": "10.1038/d41586-026-03530-0",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04061-4",
+        "title": "‘Almost all important scientific discoveries will involve AI’: Anthropic co-founder on what’s coming",
+        "journal": "Nature",
+        "publishedDate": "2026-12-11T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04061-4",
+        "doi": "10.1038/d41586-026-04061-4",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03691-y",
+        "title": "Tracking microplastics in wild ecosystems",
+        "journal": "Nature",
+        "publishedDate": "2026-12-11T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03691-y",
+        "doi": "10.1038/d41586-026-03691-y",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aed1031",
+        "title": "A stable coin-sized helicopter design with sufficient lift for autonomy",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aed1031?af=R",
+        "doi": "10.1126/sciadv.aed1031",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aee9858",
+        "title": "Turbulence weakens aerosol-size effects on cloud droplet size distribution and optical properties",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aee9858?af=R",
+        "doi": "10.1126/sciadv.aee9858",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aef9880",
+        "title": "Converting coherence into work with a cyclic quantum engine",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aef9880?af=R",
+        "doi": "10.1126/sciadv.aef9880",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aeg7656",
+        "title": "Evidence for natural selection shaping the evolution of collective behavior among global Caenorhabditis elegans populations",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeg7656?af=R",
+        "doi": "10.1126/sciadv.aeg7656",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aeg7799",
+        "title": "Intensified intramonthly-scale thermal volatility in lakes",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeg7799?af=R",
+        "doi": "10.1126/sciadv.aeg7799",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aeg8389",
+        "title": "A data-driven framework for rethinking global biodiversity hotspots",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeg8389?af=R",
+        "doi": "10.1126/sciadv.aeg8389",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aeh3739",
+        "title": "Wearable-informed generative digital avatars predict task-conditioned post-stroke locomotion",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeh3739?af=R",
+        "doi": "10.1126/sciadv.aeh3739",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aeh7110",
+        "title": "Wireless pericellular electrostimulation promotes spinal cord regeneration via a cell-adaptable magnetoelectric hydrogel biointerface",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeh7110?af=R",
+        "doi": "10.1126/sciadv.aeh7110",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aei7986",
+        "title": "Reconfigurable single-ring photonic molecule on lithium niobate",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aei7986?af=R",
+        "doi": "10.1126/sciadv.aei7986",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aei9798",
+        "title": "A new class of high-power high-brightness vacuum-ultraviolet lasers between 100 and 150 nm",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aei9798?af=R",
+        "doi": "10.1126/sciadv.aei9798",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aek1102",
+        "title": "Parallel basal ganglia and frontal cortical outputs dissociate scene-defined ordinal rank and categorical commitment during choice",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aek1102?af=R",
+        "doi": "10.1126/sciadv.aek1102",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aek4194",
+        "title": "Modern lake warming at rates unprecedented over the past 20,000 years",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aek4194?af=R",
+        "doi": "10.1126/sciadv.aek4194",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aef4511",
+        "title": "TRPM8 afferents are essential for steady-state, not transient, innocuous thermal sensing",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aef4511?af=R",
+        "doi": "10.1126/sciadv.aef4511",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aee0404",
+        "title": "Delta-Marches: Generative AI–based image synthesis to decode disease-driving morphologic transformations",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aee0404?af=R",
+        "doi": "10.1126/sciadv.aee0404",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aei5761",
+        "title": "Translationally deformed topological charge nanolaser with an ultrasmall mode volume",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aei5761?af=R",
+        "doi": "10.1126/sciadv.aei5761",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aej4208",
+        "title": "Multivariate local probability, Bronze Age axeheads, and archaeological provenance",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aej4208?af=R",
+        "doi": "10.1126/sciadv.aej4208",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aej4830",
+        "title": "Learning nonlinear heterogeneity in physical Kolmogorov-Arnold networks",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aej4830?af=R",
+        "doi": "10.1126/sciadv.aej4830",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aee3090",
+        "title": "HADHA lactylation switches function from histone deacetylase to FAO activator to arrest cardiac regeneration",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aee3090?af=R",
+        "doi": "10.1126/sciadv.aee3090",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aeh5542",
+        "title": "Tracking and distinguishing slime mold solutions to traveling salesperson problem instances through synchronized amplification in the nonequilibrium steady state",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeh5542?af=R",
+        "doi": "10.1126/sciadv.aeh5542",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aeo1283",
+        "title": "Erratum for the Research Article “DEAD-box ATPase–marked condensates coordinate compartmentalized translation and antibiotic persistence”",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeo1283?af=R",
+        "doi": "10.1126/sciadv.aeo1283",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aeo1288",
+        "title": "Erratum for the Research Article “The structure of a complex, asymmetric coronal mass ejection revealed by 17 spacecraft across the inner heliosphere”",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeo1288?af=R",
+        "doi": "10.1126/sciadv.aeo1288",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aeo2614",
+        "title": "Erratum for the Research Article “Global warming makes nitrogen oxide abatement key to ozone pollution mitigation”",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-11T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aeo2614?af=R",
+        "doi": "10.1126/sciadv.aeo2614",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80446-3",
+        "title": "Reciprocal dependence between heterochromatic silencing factors promotes pollen germination under heat stress",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-11T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80446-3",
+        "doi": "10.1038/s41467-026-80446-3",
+        "abstract": "Pollen silences most transposable elements despite its loosely packed chromatin, but how this is achieved is unclear. Here, the authors show that ARID1 and HDA6 depend on each other to maintain basal heterochromatin in pollen and support pollen germination under heat stress.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80149-9",
+        "title": "Capacitive hysteresis in (Bi0.5Na0.5)TiO3-based relaxor ferroelectric ceramics",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-11T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80149-9",
+        "doi": "10.1038/s41467-026-80149-9",
+        "abstract": "Hysteresis is common in ferroelectric materials, where it usually limits device applications. Herein, the authors show that defect-engineered Bi0.5Na0.5TiO3 relaxor ferroelectric ceramics exhibit a capacitive hysteresis, widening the permittivity stability window.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    }
+  ]
+}
