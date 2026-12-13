@@ -1,0 +1,637 @@
+{
+  "furtherReadingCapped": [],
+  "reportDate": "2026-12-12",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 22,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 75,
+        "rawItemCount": 75,
+        "missingDateCount": 0,
+        "reportDateItemCount": 1,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-12"
+      }
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 7,
+        "rawItemCount": 21,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-genetics did not return XML"
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-09"
+      }
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 1,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 0,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-11-25",
+        "zeroReason": "feed-behind"
+      }
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 76,
+        "rawItemCount": 76,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 77,
+        "rawItemCount": 84,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-08"
+      }
+    },
+    {
+      "sourceId": "elife",
+      "sourceName": "eLife",
+      "status": "not-attempted",
+      "reason": "not-collected"
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 30,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 7,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 8,
+        "onReportDateCount": 7,
+        "latestItemDate": "2026-12-12"
+      }
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 3,
+        "missingDateCount": 0,
+        "reportDateItemCount": 3,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-12"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-13T02:05:29.070Z",
+  "papers": [
+    {
+      "id": "10.1038/s41556-026-02149-7",
+      "title": "Alveolar epithelium propagates mechanical signals that control homeostasis of the gas-exchange niche",
+      "journal": "Nature Cell Biology",
+      "publishedDate": "2026-12-11T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41556-026-02149-7",
+      "doi": "10.1038/s41556-026-02149-7",
+      "sourceId": "nature-cell-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "肺泡上皮傳遞控制氣體交換生態位恆定性的機械信號"
+    },
+    {
+      "id": "10.1038/s41590-026-02712-2",
+      "title": "Bridging post-sepsis complications with accelerated biological aging for targeted therapies",
+      "journal": "Nature Immunology",
+      "publishedDate": "2026-12-11T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41590-026-02712-2",
+      "doi": "10.1038/s41590-026-02712-2",
+      "abstract": "Netea and colleagues review persistent inflammation, immunosuppression and catabolism syndrome (PICS), focusing on potential strategies to counteract the acceleration of immune aging induced by sepsis or severe infections, either through vaccination or pharmacological modulation of the immune dysfunction observed in patients with PICS.",
+      "sourceId": "nature-immunology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "以加速生物老化連結敗血症後併發症以進行標靶治療",
+      "summaryZh": "本篇由 Netea 等人發表的評論文章探討了持續性發炎、免疫抑制與分解代謝症候群（PICS）。文中聚焦於潛在的應對策略，旨在透過疫苗接種或對 PICS 患者觀察到的免疫功能障礙進行藥理學調節，來對抗由敗血症或嚴重感染所誘發的免疫老化加速現象。這項研究對於理解並尋找針對敗血症後併發症的治療方向具有重要意義。",
+      "topicTags": [
+        "immunology",
+        "sepsis",
+        "aging",
+        "inflammation"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.10.772980",
+      "title": "Epithelial stem cells spatiotemporally orchestrate fibroblast remodeling and glial-axonal homing in tissue repair",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-12",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772980v1",
+      "doi": "10.64898/2026.12.10.772980",
+      "abstract": "At the skin surface, the epidermis produces and maintains the physical barrier of the body. Following injury, epidermal repair must be coordinated with the underlying dermis rich in fibroblasts and sensory nerve endings. To understand how, we use uLIPSTIC, a powerful technology to spatiotemporally monitor direct interactions with epithelial stem cells during mobilization and repair. Adding single cell transcriptomics and functional genetics, we show that stem cells at the migrating wound front activate a multicellular signaling axis between stem cells, neighboring fibroblasts and axon-guiding Schwann cells. We demonstrate that GFRA1+ fibroblasts are recruited early to a GDNF+ re-epithelializing front, where they remodel the local extracellular matrix. As neo-epidermis forms, GFRA1+ Schwann cells come into contact, coupling repair with glial-neuronal re-innervation. Notably, these same markers and cell types appear in human wounds, opening new avenues for healing burn patients. Altogether, our findings provide a conceptual framework for how tissues couple disparate programs to ensure that fidelity and function are re-established in tandem.",
+      "authors": [
+        "Bonny, A. R.",
+        "Castellanos, J. G.",
+        "Babakhodjaeva, R.",
+        "Thompson, E. A.",
+        "Parigi, S. M.",
+        "Gola, A.",
+        "Kim, H.",
+        "Kenworthy, M.",
+        "Novak, J. S.",
+        "Fleming, R.",
+        "Abdelmassih, M.",
+        "Cheuk, C. H. S.",
+        "Steinkamp, M. L.",
+        "Nahmiyas, G.",
+        "Schaufele, K.",
+        "Lodin, D.",
+        "Swanson, C.",
+        "Bennett, L.",
+        "Harris, K. E.",
+        "Chang, P. H.",
+        "Fuchs, E."
+      ],
+      "articleType": "cell biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "上皮幹細胞在組織修復中時空調控纖維母細胞重塑與神經膠細胞-軸突歸巢",
+      "summaryZh": "本研究利用 uLIPSTIC 技術結合單細胞轉錄體學與功能遺傳學，探討皮膚受傷後表皮修復如何與真皮層協調。研究顯示，遷移中傷口前沿的幹細胞會活化多細胞訊號軸，促使 GFRA1+ 纖維母細胞早期被招募至 GDNF+ 重上皮化前沿以重塑細胞外基質。隨著新生表皮形成，GFRA1+ 許旺細胞（Schwann cells）會與之接觸，將修復與神經膠細胞-神經再支配耦合。這些相同的標記與細胞類型亦見於人類傷口，為燒傷患者的治療開啟了新途徑。這項發現提供了一個概念框架，說明組織如何偶合不同的程序以確保保真度與功能同步重建。",
+      "topicTags": [
+        "epithelial-stem-cells",
+        "tissue-repair",
+        "fibroblasts",
+        "single-cell-transcriptomics",
+        "neuroscience"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-79757-2",
+      "title": "Tip-sample junction states govern atomic-resolution contrast formation in conductive AFM of graphite",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-12T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-79757-2",
+      "doi": "10.1038/s41467-026-79757-2",
+      "abstract": "Contrast in atomic force microscopy images arises from the contact between the tip and the sample surface. Here, the authors show that the atomic current contrast of graphite reflects a junction-dependent redistribution of atomic conductance, rather than simple image blurring.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "尖端與樣品接面狀態主導石墨導電原子力顯微鏡中的原子解析度對比形成",
+      "summaryZh": "原子力顯微鏡影像的對比源於尖端與樣品表面之間的接觸。本研究指出，石墨的原子電流對比反映了接面相依的原子電導重新分佈，而非單純的影像模糊。這項發現有助於理解原子解析度對比的形成機制。",
+      "topicTags": [
+        "atomic-force-microscopy",
+        "graphite",
+        "conductive-afm",
+        "physics"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80279-0",
+      "title": "Transient and persistent ensemble encoding of eating behaviors by central amygdala PKC-δ neurons in female mice",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-12T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80279-0",
+      "doi": "10.1038/s41467-026-80279-0",
+      "abstract": "Central Amygdala PKC-δ neurons were previously thought to act functionally monolithic, mediating feeding inhibition. Here, authors subset this genetically defined population; one novel subset one transiently responding to food approach and another persistently responding to satiation.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "雌性小鼠中央杏仁核 PKC-δ 神經元對進食行為的暫時性與持續性群體編碼",
+      "summaryZh": "本研究指出，過去被認為具單一功能且負責抑制攝食的中央杏仁核 PKC-δ 神經元基因定義群體，其實可再細分為不同子集。其中一個新發現的神經元子集對食物接近反應呈現暫時性，另一個子集則對飽足感呈現持續性反應。這項發現釐清了神經元群體在進食行為中的編碼機制。",
+      "topicTags": [
+        "neuroscience",
+        "neural-circuits",
+        "feeding-behavior"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80267-4",
+      "title": "A spatially organized dual-metal catalyst enables efficient and long-lived H2-driven enzymatic hydrogenation",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-12T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80267-4",
+      "doi": "10.1038/s41467-026-80267-4",
+      "abstract": "Efficient NAD(P)H recycling is essential for diverse enzymatic reductive transformations, but conventional approaches often rely on costly sacrificial substrates, generate undesired byproducts, or are difficult to scale-up. Here, the authors report a rationally designed covalent organic framework catalyst spatially incorporating platinum nanoparticles and a rhodium complex that efficiently regenerate NAD(P)H under mild conditions using H2",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "空間組織化的雙金屬催化劑實現高效且持久的氫氣驅動酶促氫化反應",
+      "summaryZh": "本研究報導了一種經理性設計的共價有機框架（covalent organic framework）催化劑，其在空間上結合了鉑奈米粒子與銠錯合物，能在溫和條件下利用氫氣高效再生 NAD(P)H。高效率的 NAD(P)H 再生對多種酶促還原轉化至關重要，但傳統方法常依賴昂貴的犧牲性受質、產生非預期的副產物或難以放大規模。此雙金屬催化劑為相關反應提供了解決傳統限制的有效途徑。",
+      "topicTags": [
+        "catalyst",
+        "enzymatic-hydrogenation",
+        "covalent-organic-framework",
+        "nanotechnology"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-79960-1",
+      "title": "Leveraging lignocellulosic biomass as photocatalysts to promote plant photosynthesis",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-12T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-79960-1",
+      "doi": "10.1038/s41467-026-79960-1",
+      "abstract": "Existing carbon- and metal-based nanomaterials can improve plant light utilization but often cause ROS accumulation, disrupt nutrient uptake, and pose environmental risks. Here, the authors address these limitations by using lignin nanoparticles derived from crop straw and wood as photocatalysts to enhance photosynthesis.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "利用木質纖維素生質物作為光觸媒以促進植物光合作用",
+      "summaryZh": "現有的碳基與金屬基奈米材料雖然能改善植物的光線利用，但常造成活性氧（ROS）累積、干擾養分吸收並帶來環境風險。本研究使用源自農作物秸稈與木材的木質素奈米粒子作為光觸媒，以此來克服這些限制並增強植物光合作用。這項研究為提升植物光合作用提供了一種更具潛力且環境風險較低的方法。",
+      "topicTags": [
+        "plant-photosynthesis",
+        "photocatalysts",
+        "lignin-nanoparticles",
+        "biomass",
+        "agricultural-technology"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 28,
+      "passedByScope": 3,
+      "llmClassified": 0,
+      "llmYes": 0,
+      "llmNotSure": 0,
+      "llmNo": 0,
+      "keywordFallbackClassified": 25,
+      "keywordFallbackYes": 21,
+      "keywordFallbackNo": 4,
+      "included": 24,
+      "excluded": 4,
+      "llmPrimaryClassified": 0,
+      "llmFallbackClassified": 0
+    },
+    "model": {
+      "requested": "meta/muse-glimmer-30b",
+      "unavailable": {
+        "kind": "model_unavailable",
+        "status": 410,
+        "host": "integrate.api.nvidia.com"
+      },
+      "primarySucceeded": 0,
+      "keywordFallback": 25
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "keywordFallback": 6,
+      "threshold": 0.75,
+      "llmClassified": 6,
+      "llmTagged": 0,
+      "llmLineA": 0,
+      "llmLineB": 0,
+      "fallback": 6,
+      "fallbackLineA": 0,
+      "fallbackLineB": 6,
+      "failures": 6
+    },
+    "selection": {
+      "total": 7,
+      "candidates": 7,
+      "featured": 6,
+      "overflow": 1,
+      "lineA": 0,
+      "lineB": 6,
+      "preprint": 1,
+      "skip": 0,
+      "featuredLineA": 0,
+      "featuredLineB": 5,
+      "featuredPreprint": 1,
+      "overflowLineA": 0,
+      "overflowLineB": 1,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 6,
+      "llmSummarized": 6,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 6,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 1,
+      "llmTranslated": 1,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 1,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "meta/muse-glimmer-30b",
+        "unavailable": {
+          "kind": "model_unavailable",
+          "status": 410,
+          "host": "integrate.api.nvidia.com"
+        },
+        "primarySucceeded": 0,
+        "keywordFallback": 6,
+        "llmTagged": 0
+      },
+      "summarize": {
+        "requested": 6,
+        "failed": 0,
+        "primary": {
+          "requested": "meta/muse-glimmer-30b",
+          "unavailable": {
+            "kind": "model_unavailable",
+            "status": 410,
+            "host": "integrate.api.nvidia.com"
+          },
+          "fallbackReasons": {
+            "model_unavailable": 6
+          },
+          "succeeded": 0
+        },
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 6
+        }
+      },
+      "translate": {
+        "requested": 1,
+        "succeeded": 1,
+        "failed": 0,
+        "model": {
+          "requested": "meta/muse-glimmer-30b",
+          "unavailable": {
+            "kind": "model_unavailable",
+            "status": 410,
+            "host": "integrate.api.nvidia.com"
+          },
+          "fallbackReasons": {
+            "model_unavailable": 1
+          }
+        },
+        "primarySucceeded": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 1
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04068-x",
+        "title": "US lawmakers block controversial White House science overhaul",
+        "journal": "Nature",
+        "publishedDate": "2026-12-12T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04068-x",
+        "doi": "10.1038/d41586-026-04068-x",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-79755-4",
+        "title": "Seeing through randomness with topological light",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-12T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-79755-4",
+        "doi": "10.1038/s41467-026-79755-4",
+        "abstract": "Researchers show that optical topologies can transmit information through complex, random media that distort spatially varying amplitude, phase and polarization, without active correction, enabling robust information transfer for imaging, sensing and communication.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80776-2",
+        "title": "Confined homogenization strategy unlocks exceptional energy storage in lead-free multilayer capacitors",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-12T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80776-2",
+        "doi": "10.1038/s41467-026-80776-2",
+        "abstract": "Future electronics need lead-free multilayer ceramic capacitors for high-density energy storage. Here, the authors show that a strategy called confined homogenization improves breakdown electric field and reduces energy loss, achieving an energy density of 20.38 J cm−3 and 84.74% efficiency.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-79583-6",
+        "title": "GigaHeart: a cardiac-specific CT foundation model for heart sizing",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-12T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-79583-6",
+        "doi": "10.1038/s41467-026-79583-6",
+        "abstract": "Researchers developed a chest CT foundation model called Gigaheart, which achieves the best performance on multiple classification tasks and finetuned it for heart transplant size matching.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    }
+  ]
+}
