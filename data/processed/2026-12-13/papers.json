@@ -1,0 +1,617 @@
+{
+  "furtherReadingCapped": [],
+  "reportDate": "2026-12-13",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 22,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 75,
+        "rawItemCount": 75,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-12"
+      }
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 7,
+        "rawItemCount": 21,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-genetics did not return XML"
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-09"
+      }
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-cell-biology did not return XML"
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 1,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 0,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-11-25",
+        "zeroReason": "feed-behind"
+      }
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 76,
+        "rawItemCount": 76,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 77,
+        "rawItemCount": 84,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-08"
+      }
+    },
+    {
+      "sourceId": "elife",
+      "sourceName": "eLife",
+      "status": "not-attempted",
+      "reason": "not-collected"
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 30,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 8,
+        "onReportDateCount": 8,
+        "latestItemDate": "2026-12-13"
+      }
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 7,
+        "missingDateCount": 0,
+        "reportDateItemCount": 7,
+        "onReportDateCount": 2,
+        "latestItemDate": "2026-12-13"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-14T02:01:59.197Z",
+  "papers": [
+    {
+      "id": "10.64898/2026.12.08.772187",
+      "title": "GABRP loss and OXTR/INHBA gain mark a functional-resistance-associated state in progestin-insensitive endometrial lesions",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-13",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772187v1",
+      "doi": "10.64898/2026.12.08.772187",
+      "abstract": "Background: PGR immunohistochemistry guides fertility-sparing progestin therapy in endometrial cancer (EC), but many PGR-positive tumors fail. We tested whether a cell-resolved resistance state, rather than PGR loss alone, is associated with this. Methods: We re-analyzed transcriptomes: GSE201926 (6 progestin-insensitive [PIS] vs 6 sensitive [PS] endometrial lesions) for discovery; TCGA-UCEC, GSE17025 (91 tumors vs 11 normal) and GSE121367 (Ishikawa vs MPA-resistant cells) as supportive sets; and GSE173682 (11 tumors; 77,888 cells) plus GSE251923 for localization. Results: PIS lesions showed GABRP loss (log2FC -3.47; adjusted P = 5.4 x 10^-5), OXTR gain (+2.95; 2.4 x 10^-7) and INHBA gain (+3.13; 4.4 x 10^-7), whereas PGR was not lower (+0.66; adjusted P = 0.58). In TCGA-UCEC, GABRP correlated with PGR/ESR1 and grade, but the tumor-normal difference was not significant (P = 0.16); GSE17025 showed lower GABRP in tumors (-3.24; P < 0.001). OXTR was gained in MPA-resistant cells (+2.08; P < 0.001), while OXTR/INHBA did not reach significance in tumor-normal comparisons. Single-cell analysis localized GABRP to epithelium; INHBA/OXTR compartments were resolved in GSE173682 only. In-sample index separated PIS from PS but lacks external validation. Conclusions: The state is associated with epithelial GABRP loss and OXTR-INHBA gain; PGR mRNA did not differ between PIS and PS lesions. Clinical validation is required.",
+      "authors": [
+        "Mao, B.",
+        "Li, M.",
+        "Yin, M.",
+        "Zhao, Z.",
+        "Wang, Q.",
+        "Sun, W.",
+        "Xie, C.",
+        "Li, L."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "GABRP 基因缺失與 OXTR/INHBA 基因增加標示出黃體素不敏感子宮內膜病變中的功能性抗藥性相關狀態",
+      "summaryZh": "本研究探討黃體素不敏感子宮內膜病變與細胞解析度抗藥性狀態的關聯，並指出 PGR 表現量在敏感與不敏感病變間無顯著差異。透過轉錄體再分析，研究發現不敏感病變具有 GABRP 表現量降低以及 OXTR 與 INHBA 表現量增加的特徵。單細胞分析將 GABRP 定位於上皮細胞。雖然此狀態與特定基因變化相關，但臨床驗證仍有待進行。",
+      "topicTags": [
+        "endometrial-cancer",
+        "transcriptomics",
+        "single-cell",
+        "drug-resistance"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.07.772109",
+      "title": "Ambient plasma cell transcripts as the source of immunoglobulin in cancer cells from droplet sequencing",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-13",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.772109v1",
+      "doi": "10.64898/2026.12.07.772109",
+      "abstract": "Immunoglobulin (Ig) transcripts detected in malignant epithelial cells by droplet single-cell RNA sequencing have been reported as cancer-derived Ig and linked to metastasis, expression of programmed death-ligand 1 and therapeutic targets. Droplets also capture cell-free RNA of their suspension, and plasma cells contain Ig mRNA at levels far above those of other cells. This study tested whether Ig in non-B cells carries the signature of the plasma cells of the same sample. In 74 droplet atlases with 21.9 million cells, Ig in all five non-B cell classes arrived with plasma-cell marker transcripts at the plasma-cell ratio and rose with the plasma-cell Ig load of the sample. In a lung cancer atlas, Ig-high malignant cells occurred at the rate of Ig-high T and natural killer (NK) cells of the same sample, and blood T and NK cells pooled into one droplet run with tumour cells carried the Ig level of tumour T and NK cells. Plate-based libraries, which lyse each cell in its own well, contained 200-fold less epithelial Ig relative to plasma cells than droplet libraries of the same donors and tissues. Without plasma cells, carcinoma cell lines expressed Ig RNA four orders of magnitude below myeloma lines, human carcinoma cells grown in mice carried almost no human Ig, and colorectal cancer cells kept the heavy-chain Ig locus closed. Ig transcripts assigned to cancer cells in droplet data match ambient plasma-cell RNA, and claims of cancer-cell Ig require controls for this source.",
+      "authors": [
+        "Tran, T. H. L.",
+        "Le, V. T.",
+        "Nguyen, C. K.",
+        "Nguyen, T. V."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "環境漿細胞轉錄本為來自液滴定序之癌細胞免疫球蛋白來源",
+      "summaryZh": "本研究探討惡性上皮細胞中檢測到的免疫球蛋白（Ig）轉錄本是否源自環境游離 RNA。分析顯示，非 B 細胞中的 Ig 伴隨漿細胞標記轉錄本，且其含量隨樣本中漿細胞的 Ig 負載量而上升。進一步比對發現，液滴定序（droplet sequencing）中的 Ig 訊號與環境漿細胞 RNA 相符，且缺乏漿細胞的癌細胞株僅表現極低或幾無 Ig RNA。這項結果顯示，液滴數據中歸因於癌細胞的 Ig 轉錄本與環境漿細胞 RNA 相符，因此相關宣稱需要對此來源進行控制實驗。",
+      "topicTags": [
+        "single-cell",
+        "cancer",
+        "transcriptomics"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-79870-2",
+      "title": "Intermittent parathyroid hormone employs autonomous and non-autonomous mechanisms to drive osteogenesis from Ebf3-expressing skeletal progenitors",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-13T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-79870-2",
+      "doi": "10.1038/s41467-026-79870-2",
+      "abstract": "Intermittent parathyroid hormone administration promotes bone formation from Ebf3-expressing osteoblast progenitors by coordinating changes in cell fate with osteoclast activity.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "間歇性副甲狀腺素運用自主與非自主機制驅動表現 Ebf3 之骨骼前驅細胞的骨生成",
+      "summaryZh": "本研究指出，間歇性投予副甲狀腺素（parathyroid hormone）能透過協調細胞命運的改變與破骨細胞活性，促進表現 Ebf3 的造骨細胞前驅細胞進行骨骼形成。這項發現闡明瞭副甲狀腺素促進骨骼生成的機制，有助於理解相關骨骼細胞的調控。",
+      "topicTags": [
+        "bone-formation",
+        "parathyroid-hormone",
+        "skeletal-progenitors",
+        "osteogenesis"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80323-z",
+      "title": "Tuning the interaction of a ParA-type ATPase with its partner protein separates bacterial organelle positioning from partitioning",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-13T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80323-z",
+      "doi": "10.1038/s41467-026-80323-z",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "調整 ParA 型 ATP 酶與其伴侶蛋白質的交互作用可將細菌胞器定位與基因分配分離"
+    },
+    {
+      "id": "10.1038/s41467-026-80222-3",
+      "title": "A Synthetic Platform for Systematic Acyl-Group Remodeling to Optimize Terpenoid Bioactivity",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-13T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80222-3",
+      "doi": "10.1038/s41467-026-80222-3",
+      "abstract": "The authors developed a synthetic platform that enables rapid generation of tigilanol tiglate analogues through selective modification of its two acyl groups, producing a library of 100 compounds. Structure-activity relationship studies identified analogues with up to 9-fold higher anticancer activity and 6-fold greater HIV latency-reversing activity, highlighting the potential of this approach for terpenoid drug development.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "cancer",
+        "development"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "用以最佳化類萜生物活性的系統性醯基改造合成平台",
+      "summaryZh": "本研究開發了一個合成平台，能透過選擇性修飾 tigilanol tiglate 的兩個醯基來快速生成類似物，並建立包含 100 種化合物的資料庫。結構與活性關係研究識別出了抗癌活性提升達 9 倍以及逆轉 HIV 潛伏期活性提升達 6 倍的類似物，突顯此方法在類萜藥物開發中的潛力。",
+      "topicTags": [
+        "synthetic-biology",
+        "drug-discovery",
+        "terpenoid",
+        "anticancer"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80130-6",
+      "title": "Stereoselective methyl-swapping demonstrates target specificity of the cognitive enhancer ISRIB",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-13T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80130-6",
+      "doi": "10.1038/s41467-026-80130-6",
+      "abstract": "The small molecule ISRIB reverses cognitive deficits by inhibiting the integrated stress response. Here, authors use an allele-specific ISRIB analog (mISRIB) in mice, confirming on-target memory benefits in mice and establishing a chemical-genetic system for pan-ISR manipulation.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "立體選擇性甲基置換展示認知增強劑 ISRIB 的標的特異性",
+      "summaryZh": "本研究利用小分子 ISRIB 的等位基因特異性類似物 mISRIB 於小鼠實驗，證實了認知改善效果具備標的特異性。此研究同時建立了一個用於泛 ISR 操作的化學遺傳學系統。這些成果有助於深入理解 ISRIB 逆轉認知缺陷的機制。",
+      "topicTags": [
+        "isrib",
+        "cognitive-enhancer",
+        "integrated-stress-response",
+        "chemical-genetics"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80771-7",
+      "title": "Gapless telomere-to-telomere genome of allopolyploid Abelmoschus esculentus provides insights into its origin, evolution, and divergence",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-13T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80771-7",
+      "doi": "10.1038/s41467-026-80771-7",
+      "abstract": "Okra (Abelmoschus esculentus) is an important vegetable crop in the Malvaceae family. Here, the authors assemble T2T genome of the cultivar Rekui 52 and resequence 267 accessions to reveal origin, evolution and divergence of allopolyploid okra.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "routing-keyword-fallback"
+      },
+      "matchedKeywords": [
+        "evolution",
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "全多倍體秋葵的無缺口端粒到端粒基因組",
+      "summaryZh": "本研究組裝了栽培品種 Rekui 52 的無缺口端粒到端粒（T2T）基因組，並對 267 個品系進行重新定序。這些成果提供了關於異源多倍體秋葵（Abelmoschus esculentus）起源、演化與分化的深入見解。此基因組資源有助於增進對該重要錦葵科（Malvaceae）蔬菜作物的了解。",
+      "topicTags": [
+        "genomics",
+        "evolution",
+        "plant-science"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 27,
+      "passedByScope": 2,
+      "llmClassified": 0,
+      "llmYes": 0,
+      "llmNotSure": 0,
+      "llmNo": 0,
+      "keywordFallbackClassified": 25,
+      "keywordFallbackYes": 22,
+      "keywordFallbackNo": 3,
+      "included": 24,
+      "excluded": 3,
+      "llmPrimaryClassified": 0,
+      "llmFallbackClassified": 0
+    },
+    "model": {
+      "requested": "meta/muse-glimmer-30b",
+      "unavailable": {
+        "kind": "model_unavailable",
+        "status": 410,
+        "host": "integrate.api.nvidia.com"
+      },
+      "primarySucceeded": 0,
+      "keywordFallback": 25
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "keywordFallback": 5,
+      "threshold": 0.75,
+      "llmClassified": 5,
+      "llmTagged": 0,
+      "llmLineA": 0,
+      "llmLineB": 0,
+      "fallback": 5,
+      "fallbackLineA": 0,
+      "fallbackLineB": 5,
+      "failures": 5
+    },
+    "selection": {
+      "total": 7,
+      "candidates": 7,
+      "featured": 6,
+      "overflow": 1,
+      "lineA": 0,
+      "lineB": 5,
+      "preprint": 2,
+      "skip": 0,
+      "featuredLineA": 0,
+      "featuredLineB": 4,
+      "featuredPreprint": 2,
+      "overflowLineA": 0,
+      "overflowLineB": 1,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 6,
+      "llmSummarized": 6,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 6,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 1,
+      "llmTranslated": 1,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 1,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "meta/muse-glimmer-30b",
+        "unavailable": {
+          "kind": "model_unavailable",
+          "status": 410,
+          "host": "integrate.api.nvidia.com"
+        },
+        "primarySucceeded": 0,
+        "keywordFallback": 5,
+        "llmTagged": 0
+      },
+      "summarize": {
+        "requested": 6,
+        "failed": 0,
+        "primary": {
+          "requested": "meta/muse-glimmer-30b",
+          "unavailable": {
+            "kind": "model_unavailable",
+            "status": 410,
+            "host": "integrate.api.nvidia.com"
+          },
+          "fallbackReasons": {
+            "model_unavailable": 6
+          },
+          "succeeded": 0
+        },
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 6
+        }
+      },
+      "translate": {
+        "requested": 1,
+        "succeeded": 1,
+        "failed": 0,
+        "model": {
+          "requested": "meta/muse-glimmer-30b",
+          "unavailable": {
+            "kind": "model_unavailable",
+            "status": 410,
+            "host": "integrate.api.nvidia.com"
+          },
+          "fallbackReasons": {
+            "model_unavailable": 1
+          }
+        },
+        "primarySucceeded": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 1
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-79931-6",
+        "title": "Scalable quantum sensing with robust multiparticle plasmonic systems",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-13T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-79931-6",
+        "doi": "10.1038/s41467-026-79931-6",
+        "abstract": "The authors show that quantum signals in plasmonic surface waves reveal hydrogen undetectable by classical sensing, enabling detection over 100 times faster despite noise and loss, establishing a scalable platform for multiparticle plasmonic sensing.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80236-x",
+        "title": "Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-13T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80236-x",
+        "doi": "10.1038/s41467-026-80236-x",
+        "abstract": "Diversified cropping systems can boost yields, but their global benefits remain unclear. A meta-analysis of 5,822 comparisons suggests that locally tailored intercropping and crop rotation increase yields by 18–38% across more than 96% of global cropland.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80187-3",
+        "title": "Identification of the upper hair follicle as the EGFR-dependent antimicrobial gatekeeper of the skin",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-13T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80187-3",
+        "doi": "10.1038/s41467-026-80187-3",
+        "abstract": "“EGFR safeguards the upper hair follicle’s antimicrobial barrier by controlling beta-defensins and Sprr proteins. Loss of EGFR disrupts microbial homeostasis, drives staphylococcal dysbiosis and folliculitis, mirroring EGFR inhibitor toxicity.”",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "routing-keyword-fallback"
+    }
+  ]
+}
