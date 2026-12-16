@@ -1,0 +1,1033 @@
+{
+  "furtherReadingCapped": [
+    {
+      "id": "10.1038/s41592-026-03355-9",
+      "doi": "10.1038/s41592-026-03355-9",
+      "url": "https://www.nature.com/articles/s41592-026-03355-9"
+    }
+  ],
+  "reportDate": "2026-12-16",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 22,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 75,
+        "rawItemCount": 75,
+        "missingDateCount": 0,
+        "reportDateItemCount": 9,
+        "onReportDateCount": 9,
+        "latestItemDate": "2026-12-16"
+      }
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 7,
+        "rawItemCount": 21,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "succeeded",
+      "furtherReadingCapped": 1,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 6,
+        "onReportDateCount": 6,
+        "latestItemDate": "2026-12-16"
+      }
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-genetics did not return XML"
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 3,
+        "onReportDateCount": 3,
+        "latestItemDate": "2026-12-16"
+      }
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 7,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-15"
+      }
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-cell-biology did not return XML"
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 1,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-16"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-immunology did not return XML"
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 3,
+        "onReportDateCount": 3,
+        "latestItemDate": "2026-12-16"
+      }
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 76,
+        "rawItemCount": 76,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-11"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 88,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-15"
+      }
+    },
+    {
+      "sourceId": "elife",
+      "sourceName": "eLife",
+      "status": "not-attempted",
+      "reason": "not-collected"
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 30,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-15"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 8,
+        "onReportDateCount": 6,
+        "latestItemDate": "2026-12-16"
+      }
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 40,
+        "missingDateCount": 0,
+        "reportDateItemCount": 40,
+        "onReportDateCount": 3,
+        "latestItemDate": "2026-12-16"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-16T16:12:30.231Z",
+  "papers": [
+    {
+      "id": "10.1038/s41592-026-03375-5",
+      "title": "Codon degeneracy expands the design space for prime editing",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03375-5",
+      "doi": "10.1038/s41592-026-03375-5",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false
+    },
+    {
+      "id": "10.1038/s41592-026-03361-x",
+      "title": "Long-read sequencing resolves thousands of microbial genomes in parallel",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03361-x",
+      "doi": "10.1038/s41592-026-03361-x",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false
+    },
+    {
+      "id": "10.1038/s41592-026-03394-2",
+      "title": "Optopharmacological tools for spatiotemporal control of oxytocin signaling in the central nervous system and periphery",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03394-2",
+      "doi": "10.1038/s41592-026-03394-2",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false
+    },
+    {
+      "id": "10.1038/s41592-026-03300-w",
+      "title": "EVOKE: a guiding tool for the selection of methods to prepare extracellular vesicles from human biofluids",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03300-w",
+      "doi": "10.1038/s41592-026-03300-w",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false
+    },
+    {
+      "id": "10.1038/s41592-026-03360-y",
+      "title": "Large-scale single-cell long-read genomics enables high-resolution microbiome profiling",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03360-y",
+      "doi": "10.1038/s41592-026-03360-y",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "microbiome"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": false
+    },
+    {
+      "id": "10.1038/s41559-026-03242-8",
+      "title": "Early evolution of dinosaur traits elucidated by a near-complete dinosauromorph",
+      "journal": "Nature Ecology & Evolution",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41559-026-03242-8",
+      "doi": "10.1038/s41559-026-03242-8",
+      "abstract": "The authors present specimens of Lewisuchus admixtus, preserving anatomy that clarify its phylogenetic position as the sister taxon to Dinosauria, and show traits previously thought to be restricted to dinosaurs. These fossils also allow reconstruction of nocturnal and cursorial adaptations in this species.",
+      "sourceId": "nature-ecology-evolution",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "evolution"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true
+    },
+    {
+      "id": "10.1038/s41559-026-03250-8",
+      "title": "Adaptation to complex environments reveals pervasive trade-offs and genetic targets with pleiotropic effects",
+      "journal": "Nature Ecology & Evolution",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41559-026-03250-8",
+      "doi": "10.1038/s41559-026-03250-8",
+      "abstract": "Experimental evolution of Saccharomyces cerevisiae under single and multiple stressors reveals how co-occurring stressors reshape the adaptive landscape of populations, highlighting potential avenues for predicting evolution in complex environments.",
+      "sourceId": "nature-ecology-evolution",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "evolution"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true
+    },
+    {
+      "id": "10.1038/s41559-026-03256-2",
+      "title": "Microorganisms as architects of deceptive floral signalling and pollinator attraction",
+      "journal": "Nature Ecology & Evolution",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41559-026-03256-2",
+      "doi": "10.1038/s41559-026-03256-2",
+      "abstract": "Floral microorganisms of the North American pawpaw plant produce volatile byproducts of fermentation that mimic decaying fruit to attract pollinators, with key microbial species being vectored between flowers by insects.",
+      "sourceId": "nature-ecology-evolution",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true
+    },
+    {
+      "id": "10.1038/s41593-026-02526-3",
+      "title": "Generative causal testing bridges data-driven models and scientific theories in language neuroscience",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02526-3",
+      "doi": "10.1038/s41593-026-02526-3",
+      "abstract": "Using methods from artificial intelligence interpretability research, the authors generate machine-written stories that drive activity in targeted brain regions, providing a way to causally test hypotheses about how the cortex represents meaning in language.",
+      "sourceId": "nature-neuroscience",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "neuroscience"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true
+    },
+    {
+      "id": "10.1038/s41564-026-02515-z",
+      "title": "MUC19 is a genetic factor for severe COVID-19 in individuals of East Asian ancestry",
+      "journal": "Nature Microbiology",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41564-026-02515-z",
+      "doi": "10.1038/s41564-026-02515-z",
+      "abstract": "GWAS in Japanese individuals identified East Asian-specific protective loci, including MUC19 and CAMK1G, against severe COVID-19, highlighting population-specific genetic factors and altered mucin expression in salivary glands during infection.",
+      "sourceId": "nature-microbiology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true
+    },
+    {
+      "id": "10.1038/s41564-026-02558-2",
+      "title": "Light history drives accumulation of heritable energy stores that enhance diatom growth",
+      "journal": "Nature Microbiology",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41564-026-02558-2",
+      "doi": "10.1038/s41564-026-02558-2",
+      "abstract": "Microfluidics-based time-resolved single-cell tracking of Thalassiosira pseudonana shows how cells growing in the dark can achieve growth rates similar to those grown in the light.",
+      "sourceId": "nature-microbiology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true
+    },
+    {
+      "id": "10.1038/s41564-026-02553-7",
+      "title": "An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning",
+      "journal": "Nature Microbiology",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41564-026-02553-7",
+      "doi": "10.1038/s41564-026-02553-7",
+      "abstract": "Investigation of an extracellular algicidal bacterium suggests it could be an evolutionary intermediate between free-living bacteria and obligate parasites within the Rickettsiales.",
+      "sourceId": "nature-microbiology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "evolution"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true
+    },
+    {
+      "id": "10.64898/2026.12.15.774143",
+      "title": "Charting single-nucleus chromatin accessibility in human pancreatic islets",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-16",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.774143v1",
+      "doi": "10.64898/2026.12.15.774143",
+      "abstract": "Aims/hypothesis The cis-regulatory landscape of human islets remains incompletely characterised. We aimed to construct an integrated chromatin accessibility atlas of human islets and to identify cell type-specific regulatory programmes associated with type 2 diabetes and other donor-level phenotypes. Methods We reprocessed and integrated public single-nucleus ATAC-seq data from eight studies identifying cell types and cycling cells. Cycling cell proportions were modelled with bino-mial generalised linear mixed models. A semi-supervised variational autoencoder learned both cell and donor embeddings, and donor embeddings were tested for association with chromatin accessibility and donor-level phenotypes. Associated peaks were linked to tar-get genes using the activity-by-contact model and tested for enrichment of GWAS variants. Candidate transcription factors were prioritised by motif enrichment, motif ablation using ChromBPNet models and gene expression, and were assessed in an independent islet proteomic dataset. Results The atlas comprises 526,082 nuclei from 98 donors and resolves 15 cell populations, in-cluding rare epsilon cells (n=317 nuclei) and Schwann cells (n=282 nuclei). Cycling cells (22,529 nuclei, 4.3%) followed trajectories towards all four major endocrine cell types, and their proportions were associated with age, BMI, sex and type 2 diabetes. The five donor components associated with type 2 diabetes were linked to 58,976 peaks in alpha cells and 50,464 in beta cells; these peaks were largely cell type-specific and enriched for GWAS variants for diabetes- and glucose-related traits. PBX1 emerged as a candidate regulator of beta cells in type 2 diabetes, supported by motif enrichment, model-based motif importance, elevated expression and GWAS enrichment of its predicted target peaks. In an independent proteomic dataset, PBX1 protein abundance was higher in type 2 diabetic than in non-diabetic donors (adjusted p=0.014), was positively associated with HbA1c ({beta}=1.55, adjusted p=0.003) and was negatively associated with glucose-stimulated insulin secretion ({beta}=-0.16, adjusted p=0.032). Conclusions/interpretation This atlas provides a reusable reference for regulatory variation across common and rare human islet cell types and a framework for linking chromatin accessibility to donor pheno-types. It nominated PBX1 as a candidate regulator of beta cell dysfunction in type 2 diabe-tes. The atlas can be browsed at https://www.isletcartography.com/.",
+      "authors": [
+        "Lemvig, J.",
+        "Ernst, I. V.",
+        "Madsen, J. G."
+      ],
+      "articleType": "cell biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-nucleus"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true
+    },
+    {
+      "id": "10.64898/2026.12.15.774075",
+      "title": "Morphology-enhanced whole-slide reconstruction of cell-resolved spatial transcriptomes",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-16",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.15.774075v1",
+      "doi": "10.64898/2026.12.15.774075",
+      "abstract": "Spatial transcriptomics enables in situ profiling of gene expression within tissue architecture; however, current platforms remain constrained by inherent trade-offs among spatial resolution, gene coverage, and experimental cost. Sequencing-based technologies, such as Visium, provide broad transcriptomic coverage, yet capture only multicellular spot-level signals and leave inter-spot regions unmeasured, limiting cell-resolved interpretation across whole tissue sections. Here, we present MorEST, a morphology-enhanced computational framework designed for whole-slide reconstruction of cell-resolved spatial transcriptomes from low-resolution spatial transcriptomics data. MorEST integrates spot-level expression profiles, H&E histology images, and single-cell reference data to infer cell identities and cell-level gene-expression in both measured and unmeasured regions, thereby generating continuous cell-resolved atlases. Across benchmarking and real datasets, MorEST consistently outperforms existing methods in cell-type localization, gene expression reconstruction, heterogeneity preservation, and spatial structure recovery. Furthermore, downstream analyses demonstrate the broad utility of MorEST in enabling biologically interpretable characterization of spatial niches, marker-gene programs, and cell-cell communication.",
+      "authors": [
+        "Sun, J.",
+        "Chen, Z.",
+        "Shen, M.",
+        "Fang, X.",
+        "Jin, X.",
+        "Xiao, J.",
+        "Ming, J."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "spatial transcriptomics",
+        "spatial resolution",
+        "Visium"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false
+    },
+    {
+      "id": "10.64898/2026.12.14.772600",
+      "title": "TGFB Signalling Controls Murine Renal Patterning and Nephrogenesis Via Cell Adhesion Molecule 1",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-16",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.772600v1",
+      "doi": "10.64898/2026.12.14.772600",
+      "abstract": "Nephron formation requires coordinated signaling between stromal cells and nephron progenitors to regulate the mesenchymal to epithelial transition by which nephrogenic precursor cells epithelialize and differentiate. Previously, we demonstrated that stromal Hedgehog signaling promotes nephrogenesis through TGFB Receptor 2-dependent mechanisms that regulated nephrogenic MET. However, the downstream effectors linking TGFB signaling to epithelial differentiation remained unknown. Here, we identify Cell Adhesion Molecule 1, a member of the immunoglobulin CAM family as a novel downstream target of TGFBR2 during kidney development. Bulk and single cell RNA sequencing of embryonic kidneys with Tgfbr2 deficiency engineered in both Foxd1+ and Six2+ cells (Tgfbr2-deficient) revealed a significant downregulation of Cadm1. TGFBR2-mediated regulation of CADM1 was further supported by the presence of conserved SMAD2/3-binding sites within the Cadm1 locus, and a dose-dependent increase in CADM1 protein expression in response to TGFb1, and co-immunoprecipitation of CADM1 with TGFBR2 in HEK-293T cells in vitro. While lineage-specific deletion of Cadm1 alone did not disrupt nephrogenesis, deletion of both Cadm1 and Tgfbr2 in either Foxd1+ stromal cells, Six2+ nephron progenitors, or in both these cell lineages abrogated nephron formation in a manner more severe than that observed with deficiency of Tgfbr2 alone. RNA sequencing of Tgfbr2 deficient mouse kidney tissue also identified decreased expression of Neural Cell Adhesion Molecule, a member of the CAM family and a marker of nephrogenic MET. In HEK-293T cells, NCAM expression is decreased by siRNA-mediated CADM1 deficiency and NCAM co-immunoprecipitates with CADM1, but not with TGFBR2, Together, these findings identify a TGFBR2, CADM1, NCAM molecular network that links stromal signaling to MET and nephron formation and establish cell adhesion regulation as a key downstream mechanism by which TGFB signaling controls nephrogenesis.",
+      "authors": [
+        "Qubisi, S.",
+        "Dumbrava, M. G.",
+        "Stronks, K.",
+        "Rowan, C. J.",
+        "Bhatti, J.",
+        "D'Cruz, R.",
+        "Sultana, R.",
+        "Rosenblum, N."
+      ],
+      "articleType": "developmental biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single cell",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false
+    },
+    {
+      "id": "10.1038/s41467-026-79892-w",
+      "title": "Time-resolved spectroscopic observation of energy transfer from chlorophyll Soret to carotenoid S2 state in photosystem-I",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-79892-w",
+      "doi": "10.1038/s41467-026-79892-w",
+      "abstract": "Carotenoids are an integral part of photosystems, assisting chlorophyll in light harvesting. This work shows an energy transfer route from chlorophyll to carotenoid for redirecting excess energy absorbed by chlorophyll under blue light excitation.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true
+    },
+    {
+      "id": "10.1038/s41467-026-80387-x",
+      "title": "Stroma-targeted nanomedicine rewires cancer-associated fibroblasts subtypes through CHIP activation in pancreatic ductal adenocarcinoma",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80387-x",
+      "doi": "10.1038/s41467-026-80387-x",
+      "abstract": "Heterogeneity of cancer-associated fibroblasts (CAFs) has emerged as a critical clinical challenge that undermines the efficacy of cancer therapy. Here this group develops a peptide-directed nanosystem targeting a mechanoresponsive integrin overexpressed in both myofibroblastic- and inflammatory-CAFs, thereby achieving CAFs reprogramming further synergizing with aPD-L1 for pancreatic ductal adenocarcinoma treatment.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [
+        "cancer"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true
+    },
+    {
+      "id": "10.1038/s41467-026-80408-9",
+      "title": "The GTPase-activating protein Gyp6 binds Retromer and inactivates Rab7/Ypt7 to coordinate the formation of endosomal carriers",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80408-9",
+      "doi": "10.1038/s41467-026-80408-9",
+      "abstract": "The Retromer coat sorts cargo at endosomes under control of the Rab GTPase Rab7/Ypt7. Here, the authors show that the yeast GAP Gyp6 binds Retromer via two sites and inactivates Ypt7 to promote departure of endosomal cargo carriers.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true
+    },
+    {
+      "id": "10.1038/s41467-026-81189-x",
+      "title": "I wonder: apical or basolateral? Differential pre-invasion tropism of generalist and human-adapted Salmonella serovars",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-81189-x",
+      "doi": "10.1038/s41467-026-81189-x",
+      "abstract": "Here, Li et al. propose viewing hadal trenches as tectonic bioreactors, and ultimately as plate-boundary observatories where geological forcing, microbial responses and Earth-system material cycling can be studied together.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 42,
+      "passedByScope": 16,
+      "llmClassified": 26,
+      "llmYes": 8,
+      "llmNotSure": 0,
+      "llmNo": 18,
+      "keywordFallbackClassified": 0,
+      "keywordFallbackYes": 0,
+      "keywordFallbackNo": 0,
+      "included": 24,
+      "excluded": 18,
+      "llmPrimaryClassified": 26,
+      "llmFallbackClassified": 0
+    },
+    "model": {
+      "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "observed": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "primarySucceeded": 26,
+      "keywordFallback": 0,
+      "fallback": {
+        "requested": "gemini-3.5-flash-lite",
+        "succeeded": 0
+      }
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 17,
+      "fallbackSucceeded": 0,
+      "keywordFallback": 0,
+      "threshold": 0.75,
+      "llmClassified": 17,
+      "llmTagged": 17,
+      "llmLineA": 1,
+      "llmLineB": 16,
+      "fallback": 0,
+      "fallbackLineA": 0,
+      "fallbackLineB": 0,
+      "failures": 0
+    },
+    "selection": {
+      "total": 19,
+      "candidates": 19,
+      "featured": 12,
+      "overflow": 7,
+      "lineA": 1,
+      "lineB": 15,
+      "preprint": 3,
+      "skip": 0,
+      "featuredLineA": 0,
+      "featuredLineB": 11,
+      "featuredPreprint": 1,
+      "overflowLineA": 1,
+      "overflowLineB": 4,
+      "overflowPreprint": 2
+    },
+    "summarize": {
+      "requested": 12,
+      "llmSummarized": 0,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "failed": 12
+    },
+    "translate": {
+      "requested": 7,
+      "llmTranslated": 0,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "failed": 7
+    },
+    "models": {
+      "spatial": {
+        "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "observed": [
+          "nvidia/nemotron-3.5-lightning-30b-a3b"
+        ],
+        "primarySucceeded": 17,
+        "keywordFallback": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "succeeded": 0
+        },
+        "llmTagged": 17
+      },
+      "summarize": {
+        "requested": 12,
+        "failed": 12,
+        "primary": {
+          "requested": "gemini-3.5-flash-lite",
+          "unavailable": {
+            "kind": "model_unavailable",
+            "status": 404,
+            "host": "integrate.api.nvidia.com"
+          },
+          "fallbackReasons": {
+            "model_unavailable": 12
+          },
+          "succeeded": 0
+        },
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "unavailable": {
+            "kind": "model_unavailable",
+            "status": 404,
+            "host": "generativelanguage.googleapis.com"
+          },
+          "succeeded": 0
+        }
+      },
+      "translate": {
+        "requested": 7,
+        "succeeded": 0,
+        "failed": 7,
+        "model": {
+          "requested": "gemini-3.5-flash-lite",
+          "unavailable": {
+            "kind": "model_unavailable",
+            "status": 404,
+            "host": "integrate.api.nvidia.com"
+          },
+          "fallbackReasons": {
+            "model_unavailable": 1
+          }
+        },
+        "primarySucceeded": 0,
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "unavailable": {
+            "kind": "model_unavailable",
+            "status": 404,
+            "host": "generativelanguage.googleapis.com"
+          },
+          "succeeded": 0
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11526-z",
+        "title": "Author Correction: Phonon Hall viscosity and the intrinsic thermal Hall effect of α-RuCl3",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11526-z",
+        "doi": "10.1038/s41586-026-11526-z",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04137-1",
+        "title": "Europe embarks on human spaceflight programme in ‘historic’ move",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04137-1",
+        "doi": "10.1038/d41586-026-04137-1",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04076-x",
+        "title": "Tyres on the road going round and round darken distant ice and snow",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04076-x",
+        "doi": "10.1038/d41586-026-04076-x",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04043-6",
+        "title": "Why we need a science of selection",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04043-6",
+        "doi": "10.1038/d41586-026-04043-6",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03982-4",
+        "title": "The UN loses a science-focused leader at a time of peril",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03982-4",
+        "doi": "10.1038/d41586-026-03982-4",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04044-5",
+        "title": "Beware of creating digital hells: why decent treatment of AI matters for human safety",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04044-5",
+        "doi": "10.1038/d41586-026-04044-5",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04032-9",
+        "title": "How the oil crisis is reshaping the electric-vehicle transition",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04032-9",
+        "doi": "10.1038/d41586-026-04032-9",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04035-6",
+        "title": "The UN is in turmoil — here’s how that could harm science",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04035-6",
+        "doi": "10.1038/d41586-026-04035-6",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04052-5",
+        "title": "The moon’s errant thief",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04052-5",
+        "doi": "10.1038/d41586-026-04052-5",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04086-9",
+        "title": "Who gets trusted access to frontier AI during a disease outbreak?",
+        "journal": "Nature",
+        "publishedDate": "2026-12-15T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04086-9",
+        "doi": "10.1038/d41586-026-04086-9",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11525-0",
+        "title": "Retraction Note: In vivo base editing of Chd3 rescues behavioural abnormalities in mice",
+        "journal": "Nature",
+        "publishedDate": "2026-12-15T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11525-0",
+        "doi": "10.1038/s41586-026-11525-0",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04036-5",
+        "title": "CRISPR was meant to transform medicine. What’s holding it back?",
+        "journal": "Nature",
+        "publishedDate": "2026-12-15T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04036-5",
+        "doi": "10.1038/d41586-026-04036-5",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11527-y",
+        "title": "Author Correction: Mitochondrial origins of the pressure to sleep",
+        "journal": "Nature",
+        "publishedDate": "2026-12-14T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11527-y",
+        "doi": "10.1038/s41586-026-11527-y",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11471-x",
+        "title": "Author Correction: Discovery of WRN inhibitor HRO761 with synthetic lethality in MSI cancers",
+        "journal": "Nature",
+        "publishedDate": "2026-12-10T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11471-x",
+        "doi": "10.1038/s41586-026-11471-x",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03918-y",
+        "title": "China is the global leader in clinical trials — and it’s changing what drugs get made",
+        "journal": "Nature",
+        "publishedDate": "2026-12-09T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03918-y",
+        "doi": "10.1038/d41586-026-03918-y",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11492-6",
+        "title": "Author Correction: Domain-alteration chimeras rewire oncogenic complexes in prostate cancer",
+        "journal": "Nature",
+        "publishedDate": "2026-12-09T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11492-6",
+        "doi": "10.1038/s41586-026-11492-6",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80625-2",
+        "title": "Synthesis of molecular 3-ravel and Solomon cage",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80625-2",
+        "doi": "10.1038/s41467-026-80625-2",
+        "abstract": "The Solomon link and molecular ravel remain highly relevant in supramolecular chemistry but most Solomon links are composed of two identical macrocycles, with none example reported that are constructed from dimeric cages. Here, the authors design specific ligand and building blocks and demonstrate the construction of a 3-ravel, triply-interlocked cages, a Solomon cage, and an organometallic cage.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80696-1",
+        "title": "Infrastructure reach and capacity pressure in sub-Saharan Africa’s future urban expansion",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80696-1",
+        "doi": "10.1038/s41467-026-80696-1",
+        "abstract": "Urban growth projections reveal two challenges for sub-Saharan Africa: new development beyond infrastructure’s reach and heavy demand on a small part of the existing infrastructure.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    }
+  ]
+}
