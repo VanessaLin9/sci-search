@@ -31,8 +31,8 @@
         "intakeCount": 75,
         "rawItemCount": 75,
         "missingDateCount": 0,
-        "reportDateItemCount": 9,
-        "onReportDateCount": 9,
+        "reportDateItemCount": 53,
+        "onReportDateCount": 53,
         "latestItemDate": "2026-12-16"
       }
     },
@@ -67,9 +67,16 @@
     {
       "sourceId": "nature-genetics",
       "sourceName": "Nature Genetics",
-      "status": "failed",
+      "status": "succeeded",
       "furtherReadingCapped": 0,
-      "reason": "Feed nature-genetics did not return XML"
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 4,
+        "onReportDateCount": 4,
+        "latestItemDate": "2026-12-16"
+      }
     },
     {
       "sourceId": "nature-ecology-evolution",
@@ -80,9 +87,9 @@
         "intakeCount": 8,
         "rawItemCount": 8,
         "missingDateCount": 0,
-        "reportDateItemCount": 3,
-        "onReportDateCount": 3,
-        "latestItemDate": "2026-12-16"
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-15"
       }
     },
     {
@@ -102,9 +109,16 @@
     {
       "sourceId": "nature-cell-biology",
       "sourceName": "Nature Cell Biology",
-      "status": "failed",
+      "status": "succeeded",
       "furtherReadingCapped": 0,
-      "reason": "Feed nature-cell-biology did not return XML"
+      "coverage": {
+        "intakeCount": 3,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 1,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-16"
+      }
     },
     {
       "sourceId": "nature-neuroscience",
@@ -123,9 +137,16 @@
     {
       "sourceId": "nature-immunology",
       "sourceName": "Nature Immunology",
-      "status": "failed",
+      "status": "succeeded",
       "furtherReadingCapped": 0,
-      "reason": "Feed nature-immunology did not return XML"
+      "coverage": {
+        "intakeCount": 1,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-14"
+      }
     },
     {
       "sourceId": "nature-microbiology",
@@ -133,12 +154,12 @@
       "status": "succeeded",
       "furtherReadingCapped": 0,
       "coverage": {
-        "intakeCount": 5,
+        "intakeCount": 2,
         "rawItemCount": 8,
         "missingDateCount": 0,
-        "reportDateItemCount": 3,
-        "onReportDateCount": 3,
-        "latestItemDate": "2026-12-16"
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-15"
       }
     },
     {
@@ -184,9 +205,9 @@
         "intakeCount": 30,
         "rawItemCount": 30,
         "missingDateCount": 0,
-        "reportDateItemCount": 0,
-        "onReportDateCount": 0,
-        "latestItemDate": "2026-12-15"
+        "reportDateItemCount": 5,
+        "onReportDateCount": 5,
+        "latestItemDate": "2026-12-16"
       }
     },
     {
@@ -209,15 +230,15 @@
       "status": "succeeded",
       "furtherReadingCapped": 0,
       "coverage": {
-        "rawItemCount": 40,
+        "rawItemCount": 62,
         "missingDateCount": 0,
-        "reportDateItemCount": 40,
-        "onReportDateCount": 3,
+        "reportDateItemCount": 62,
+        "onReportDateCount": 4,
         "latestItemDate": "2026-12-16"
       }
     }
   ],
-  "generatedAt": "2026-12-16T16:12:30.231Z",
+  "generatedAt": "2026-12-16T20:00:21.117Z",
   "papers": [
     {
       "id": "10.1038/s41592-026-03375-5",
@@ -235,7 +256,8 @@
       "section": "other",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": false
+      "featured": false,
+      "titleZh": "密碼子退化擴展了編輯質粒的設計空間"
     },
     {
       "id": "10.1038/s41592-026-03361-x",
@@ -255,7 +277,8 @@
       "section": "biology",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": false
+      "featured": false,
+      "titleZh": "長讀取序列同時解析數千個微生物基因組"
     },
     {
       "id": "10.1038/s41592-026-03394-2",
@@ -273,7 +296,8 @@
       "section": "other",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": false
+      "featured": false,
+      "titleZh": "光藥理學工具在中樞神經系統與外周實現氧信號的時空控制"
     },
     {
       "id": "10.1038/s41592-026-03300-w",
@@ -291,7 +315,8 @@
       "section": "other",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": false
+      "featured": false,
+      "titleZh": "EVOKE：人類生物液體分離人體外泌體方法選擇的導引工具"
     },
     {
       "id": "10.1038/s41592-026-03360-y",
@@ -312,59 +337,35 @@
       "section": "single-cell-spatial",
       "digestLine": "line-a",
       "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "大規模單細胞長讀取基因組實現微生物群高解析度分析"
+    },
+    {
+      "id": "10.1038/s41588-026-02897-0",
+      "title": "Author Correction: Root microbiota enhance rice salt tolerance via a specific bacterial metabolite",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02897-0",
+      "doi": "10.1038/s41588-026-02897-0",
+      "sourceId": "nature-genetics",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "skip",
+      "digestTaggingMethod": "keyword-fallback",
       "featured": false
     },
     {
-      "id": "10.1038/s41559-026-03242-8",
-      "title": "Early evolution of dinosaur traits elucidated by a near-complete dinosauromorph",
-      "journal": "Nature Ecology & Evolution",
+      "id": "10.1038/s41588-026-02875-6",
+      "title": "Natural variation in a conserved MATE26 signaling module coordinates sodium homeostasis and salt tolerance in rice",
+      "journal": "Nature Genetics",
       "publishedDate": "2026-12-16T00:00:00.000Z",
-      "url": "https://www.nature.com/articles/s41559-026-03242-8",
-      "doi": "10.1038/s41559-026-03242-8",
-      "abstract": "The authors present specimens of Lewisuchus admixtus, preserving anatomy that clarify its phylogenetic position as the sister taxon to Dinosauria, and show traits previously thought to be restricted to dinosaurs. These fossils also allow reconstruction of nocturnal and cursorial adaptations in this species.",
-      "sourceId": "nature-ecology-evolution",
-      "lifeScienceRouting": {
-        "verdict": "yes",
-        "method": "scope-default"
-      },
-      "matchedKeywords": [
-        "evolution"
-      ],
-      "section": "biology",
-      "digestLine": "line-b",
-      "digestTaggingMethod": "llm",
-      "featured": true
-    },
-    {
-      "id": "10.1038/s41559-026-03250-8",
-      "title": "Adaptation to complex environments reveals pervasive trade-offs and genetic targets with pleiotropic effects",
-      "journal": "Nature Ecology & Evolution",
-      "publishedDate": "2026-12-16T00:00:00.000Z",
-      "url": "https://www.nature.com/articles/s41559-026-03250-8",
-      "doi": "10.1038/s41559-026-03250-8",
-      "abstract": "Experimental evolution of Saccharomyces cerevisiae under single and multiple stressors reveals how co-occurring stressors reshape the adaptive landscape of populations, highlighting potential avenues for predicting evolution in complex environments.",
-      "sourceId": "nature-ecology-evolution",
-      "lifeScienceRouting": {
-        "verdict": "yes",
-        "method": "scope-default"
-      },
-      "matchedKeywords": [
-        "evolution"
-      ],
-      "section": "biology",
-      "digestLine": "line-b",
-      "digestTaggingMethod": "llm",
-      "featured": true
-    },
-    {
-      "id": "10.1038/s41559-026-03256-2",
-      "title": "Microorganisms as architects of deceptive floral signalling and pollinator attraction",
-      "journal": "Nature Ecology & Evolution",
-      "publishedDate": "2026-12-16T00:00:00.000Z",
-      "url": "https://www.nature.com/articles/s41559-026-03256-2",
-      "doi": "10.1038/s41559-026-03256-2",
-      "abstract": "Floral microorganisms of the North American pawpaw plant produce volatile byproducts of fermentation that mimic decaying fruit to attract pollinators, with key microbial species being vectored between flowers by insects.",
-      "sourceId": "nature-ecology-evolution",
+      "url": "https://www.nature.com/articles/s41588-026-02875-6",
+      "doi": "10.1038/s41588-026-02875-6",
+      "sourceId": "nature-genetics",
       "lifeScienceRouting": {
         "verdict": "yes",
         "method": "scope-default"
@@ -373,7 +374,87 @@
       "section": "other",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": true
+      "featured": false,
+      "titleZh": "稟賦於穀物的保守MATE26信號模組協調鈉離子穩態與鹽耐受"
+    },
+    {
+      "id": "10.1038/s41588-026-02880-9",
+      "title": "Large-scale genetics integrated with fine-mapping and single-cell analyses prioritizes effector genes and cellular contexts underlying glaucoma risk",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02880-9",
+      "doi": "10.1038/s41588-026-02880-9",
+      "sourceId": "nature-genetics",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "大規模遺傳學結合細節圖與單細胞分析優先鑑定青光眼風險相關效應基因與細胞背景"
+    },
+    {
+      "id": "10.1038/s41588-026-02862-x",
+      "title": "Leveraging shared and opposing genetic mechanisms underlying dilated and hypertrophic cardiomyopathies",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02862-x",
+      "doi": "10.1038/s41588-026-02862-x",
+      "abstract": "Abstract Dilated cardiomyopathy (DCM) and hypertrophic cardiomyopathy (HCM) are heart muscle diseases with largely opposing structural and functional phenotypes. Yet, both may lead to the same devastating outcomes of advanced heart failure and life-threatening arrhythmias. Using genome-wide association study (GWAS) data from 9,365 DCM cases, 5,900 HCM cases and over 1.2 million controls, we show that DCM and HCM are largely inversely associated across multiple genomic levels. Modeling both disorders as opposing genetic entities, in case–case GWAS, we identify 100 loci (17 new) underlying the cardiomyopathy spectrum. Several loci map to potential therapeutic targets (for example, ADM , CACNA2D2 ), and polygenic risk scores derived from these data show strong discrimination between DCM and HCM patients in external datasets (area under the receiver operating characteristic curve 0.78–0.85; area under the precision–recall curve 0.84–0.85). The pervasive opposing associations suggest that cardiomyocyte-directed therapies may often have opposite effects in DCM compared with HCM. Nevertheless, a shared-effect analysis reveals a single locus—near the calcium-buffer-encoding gene CASQ2 —and identifies a concordant genomic component associated with cardiometabolic health and extracardiac risk factors. By leveraging the shared and opposing genetic mechanisms of DCM and HCM, our work suggests new directions for therapeutics and precision medicine in heart failure.",
+      "sourceId": "nature-genetics",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "利用擴張型與肥厚型心肌病共同與對立的遺傳機制",
+      "summaryZh": "利用超過120萬名對照和近1.5萬例心肌病病例的全基因組關聯研究，研究者發現擴張型（DCM）與肥厚型（HCM）心肌病在多個基因層面上大多為相反關聯。透過將兩種疾病視為對立的遺傳實體進行病例對病例GWAS，共識100個基因位點（其中17個為新發現），其中幾個位點對應潛在治療靶點，如ADM與CACNA2D2。聚合風險分數能有效區分DCM與HCM患者（ROC曲線下面積0.78–0.85，PR曲線下面積0.84–0.85）。研究同時發現一個共同效應位點，位於編碼鈣離子緩衝蛋白的CASQ2基因附近，該位點與心代謝健康及體外心臟因素相關。發現對立與共同的遺傳機制，有助於心臟衰竭的治療與精準醫療發展。",
+      "topicTags": [
+        "cardiomyopathy",
+        "genetics",
+        "heart-failure",
+        "polygenic-risk",
+        "therapeutic-target"
+      ]
+    },
+    {
+      "id": "10.1038/s41556-026-02150-0",
+      "title": "ALS- and FTD-associated TIA1 derepresses cGAS translation and potentiates innate immune signalling",
+      "journal": "Nature Cell Biology",
+      "publishedDate": "2026-12-16T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41556-026-02150-0",
+      "doi": "10.1038/s41556-026-02150-0",
+      "abstract": "Abstract T-cell-restricted intracellular antigen 1 (TIA1) is a stress granule-associated RNA-binding protein genetically linked to the neurodegenerative diseases amyotrophic lateral sclerosis and frontotemporal dementia but how TIA1 dysfunction promotes disease remains unclear. Here we identify cyclic GMP-AMP synthase (cGAS) as a translational target of TIA1 and uncover a stress granule-independent mechanism linking RNA dysregulation to innate immune activation. TIA1 binds the 3′ untranslated region of cGAS mRNA and represses its translation. The amyotrophic lateral sclerosis- and frontotemporal dementia-associated TIA1 P362L mutation disrupts this interaction, resulting in elevated cGAS translation and enhanced cGAS–STING signalling in macrophages and microglia. In the setting of TDP-43 proteinopathy, TIA1 P362L potentiates cGAS–STING activation, promotes microglial responses, increases TDP-43 pathology and accelerates neurodegeneration in vivo. These findings establish TIA1 as a post-transcriptional regulator of cGAS and identify defective translational control of innate immune signalling as a mechanism linking RNA-binding protein dysfunction to neurodegeneration.",
+      "sourceId": "nature-cell-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "ALS 與 FTD 相關的 TIA1 解除 cGAS 抑制，增強先天性免疫信號",
+      "summaryZh": "研究發現 TIA1 是一種與 ALS 及 FTD 相關的 RNA 結合蛋白，它透過結合 cGAS mRNA 的 3' UTR 來抑制 cGAS 的翻譯。TIA1 中導致 ALS/FTD 的 P362L 變異體會破壞此互作，導致 cGAS 翻譯增加，進而增強 cGAS–STING 信號通路。在 TDP-43 蛋白病模型中，該變異體可促進微胶质體反應、加劇 TDP-43 病理變化並加速神經退化。此研究揭示了 TIA1 作為 cGAS 的翻後調控因子，以及 RNA 結合蛋白功能缺陷導致先天性免疫信號異常與神經退化之間的聯繫。",
+      "topicTags": [
+        "neurodegeneration",
+        "innate-immunity",
+        "RNA-binding-protein",
+        "cGAS-STING",
+        "ALS"
+      ]
     },
     {
       "id": "10.1038/s41593-026-02526-3",
@@ -394,17 +475,113 @@
       "section": "biology",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": true
+      "featured": true,
+      "titleZh": "生成式因果檢驗連結數據模型與語言腦科學理論",
+      "summaryZh": "本文利用人工智慧可解釋性研究方法，生成機器撰寫的故事以啟動特定腦區活動，提供了一種因果檢驗皮質如何在語言處理中編碼意義的方法。研究展示了如何透過機器生成的刺激來驗證腦部對語言意義的代表性。",
+      "topicTags": [
+        "language-neuroscience",
+        "causal-inference",
+        "ai-interpretability"
+      ]
     },
     {
-      "id": "10.1038/s41564-026-02515-z",
-      "title": "MUC19 is a genetic factor for severe COVID-19 in individuals of East Asian ancestry",
-      "journal": "Nature Microbiology",
-      "publishedDate": "2026-12-16T00:00:00.000Z",
-      "url": "https://www.nature.com/articles/s41564-026-02515-z",
-      "doi": "10.1038/s41564-026-02515-z",
-      "abstract": "GWAS in Japanese individuals identified East Asian-specific protective loci, including MUC19 and CAMK1G, against severe COVID-19, highlighting population-specific genetic factors and altered mucin expression in salivary glands during infection.",
-      "sourceId": "nature-microbiology",
+      "id": "10.1371/journal.pbio.3004163",
+      "title": "The life sciences in 2026: From AI to Zygnematophyceae",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-16T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004163",
+      "doi": "10.1371/journal.pbio.3004163",
+      "abstract": "2026 has marked a watershed moment in the use of artificial intelligence (AI) in research. We reflect on key advances from the past year and what it means to be a life sciences researcher in the present age of AI. 2026 has marked a watershed moment in the use of artificial intelligence (AI) in research. In this Editorial, we reflect on key advances from the past year in PLOS Biology and beyond, as well as what it means to be a life sciences researcher in the present age of AI.",
+      "sourceId": "plos-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "biology"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "2026 年的生命科學：從人工智慧到接合藻綱",
+      "summaryZh": "本篇社論探討了 2026 年作為人工智慧（AI）在研究中應用的重要轉折點。文中回顧了過去一年在 PLOS Biology 及其他領域的關鍵進展。同時，也探討了在當前 AI 時代作為一名生命科學研究人員的意義。",
+      "topicTags": [
+        "artificial-intelligence",
+        "life-sciences",
+        "research-trends"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pbio.3004162",
+      "title": "Directed evolution of the Drosophila microbiome improves intestinal health and extends life span",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-16T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004162",
+      "doi": "10.1371/journal.pbio.3004162",
+      "abstract": "The gut microbiome and its bacterially derived metabolites are known to affect many aspects of the host organism’s health, including metabolism, immune response, intestinal inflammation, oxidative stress, and even life span. Because pathological changes in the gut microbiome and these functions are associated with aging, many have hypothesized that we could protect against aging by generating beneficial changes to the gut microbiome. Here, we directed evolution outside of the host ( ex vivo ) and generated a Drosophila gut microbiome resistant to paraquat, a toxin that causes oxidative stress. Compared to a control microbiome, this paraquat-resistant (PQR) microbiome transplanted back into the Drosophila gut endowed the host with multiple health benefits: increased resistance to paraquat ingestion, reduced reactive oxygen species (ROS) levels in the gut, and extended life span. We identified the beneficial species of the PQR microbiome as Lactiplantibacillus plantarum and further identified mutations specific to life span-extending isolates linked to greater production of acetate. Directly feeding this short-chain fatty acid, acetate, to Drosophila decreased reactive oxygen levels in the gut, decreased intestinal leakage typically associated with old age, and extended life span, similar to the effects of PQR bacteria in the gut. These results serve as proof of principle that increasing the resistance of the microbiome to paraquat via directed ex vivo evolution could serve as a therapeutic strategy to protect against aging.",
+      "sourceId": "plos-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "evolution",
+        "microbiome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "透過果蠅腸道微生物組的定向演化改善腸道健康並延長壽命",
+      "summaryZh": "本研究探討透過宿主體外定向演化產生對抗氧化壓力毒素百草枯（paraquat）具抗性的果蠅腸道微生物組。當此種百草枯抗性微生物組被移植回果蠅腸道時，能賦予宿主多項健康益處，包括增加抗性、降低腸道內活性氧物種（ROS）水平以及延長壽命。研究人員進一步辨識出有益物種為植物乳桿菌（Lactiplantibacillus plantarum），並發現與延長壽命相關的突變和更高效的醋酸產量有關。直接餵食醋酸也能減少腸道活性氧水平、減少與高齡相關的腸道滲漏並延長壽命，其效果與移植該微生物組相似。這些結果證明了透過定向體外演化增加微生物組抗性，可作為保護免受老化影響的治療策略。",
+      "topicTags": [
+        "microbiome",
+        "aging",
+        "directed-evolution",
+        "drosophila"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pbio.3004160",
+      "title": "Gap genes contribute to hybrid inviability between Drosophila melanogaster and D. santomea",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-16T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004160",
+      "doi": "10.1371/journal.pbio.3004160",
+      "abstract": "Evolved changes within species can lead to the loss of viability in hybrids. Hybrid inviability is also a convenient phenotype for identifying functionally divergent genes and pathways that differentiate closely related species. Here, I identify the Drosophila melanogaster allele of the highly conserved essential gap gene giant ( gt ) as a key genetic determinant of embryonic inviability and a characteristic posterior abdominal-ablation phenotype in hybrids with D. santomea . Introducing a small D. melanogaster X -chromosome segment containing gt into hybrid males is sufficient to reproduce the abdominal ablation, whereas loss of functional gt mel sharply reduces its frequency. However, because gt -null hybrids remain inviable and gt is itself essential, these experiments demonstrate suppression of the characteristic abdominal defect rather than rescue of hybrid viability. Further genetic analysis indicates that tailless ( tll ), another gap gene, modifies hybrid viability and abdominal ablation in the absence of functional gt mel . giant and tll are both members of the gap gene network of transcription factors that establishes anterior-posterior specification of the dipteran embryo, a highly conserved developmental process. I found no evidence for positive selection in the coding sequence of either gene. These results suggest that genes whose developmental outputs are functionally conserved can nevertheless diverge over relatively short evolutionary timescales and contribute to inviability when combined in a hybrid genome.",
+      "sourceId": "plos-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "development",
+        "evolution",
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "間隙基因有助於黑腹果蠅與桑托梅果蠅之間的雜交不活性",
+      "summaryZh": "本研究探討了物種間演化改變如何導致雜交不活性，並以 Drosophila melanogaster 與 D. santomea 的雜交為例進行分析。作者發現，高度保守的必需間隙基因 giant (gt) 的黑腹果蠅對偶基因是雜交胚胎不活性與特定腹部缺損表現型的關鍵基因決定因子。進一步的遺傳分析顯示，另一個間隙基因 tailless (tll) 則會在缺乏具功能的 gt mel 時，修飾雜交不活性與腹部缺損。這些結果顯示，發育輸出具功能保守性的基因仍可能在相對短的演化時間尺度上發生分化，並在組合成雜交基因體時導致不活性。",
+      "topicTags": [
+        "evolutionary-genetics",
+        "drosophila",
+        "hybrid-inviability",
+        "developmental-biology"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pbio.3004155",
+      "title": "Beyond charismatic conservation: Realigning species recovery with ecosystem function",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-16T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004155",
+      "doi": "10.1371/journal.pbio.3004155",
+      "abstract": "This Formal Comment from the authors of a Perspective that questioned whether charismatic species were being over-conserved at the expense of whole ecosystems responds to questions raised about how ‘over-conservation’ should be defined and their choice of example species.",
+      "sourceId": "plos-biology",
       "lifeScienceRouting": {
         "verdict": "yes",
         "method": "scope-default"
@@ -413,49 +590,43 @@
       "section": "other",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": true
+      "featured": true,
+      "titleZh": "超越魅力保育：將物種復育與生態系功能重新對齊",
+      "summaryZh": "本篇來自 Perspective 作者的正式評論（Formal Comment），針對先前質疑是否過度保育具魅力物種而犧牲整體生態系的觀點，回應了關於如何定義「過度保育」以及其選擇範例物種的提問。這項討論有助於釐清物種保育策略與生態系功能之間的關係。",
+      "topicTags": [
+        "conservation",
+        "ecosystem-function",
+        "species-recovery"
+      ]
     },
     {
-      "id": "10.1038/s41564-026-02558-2",
-      "title": "Light history drives accumulation of heritable energy stores that enhance diatom growth",
-      "journal": "Nature Microbiology",
-      "publishedDate": "2026-12-16T00:00:00.000Z",
-      "url": "https://www.nature.com/articles/s41564-026-02558-2",
-      "doi": "10.1038/s41564-026-02558-2",
-      "abstract": "Microfluidics-based time-resolved single-cell tracking of Thalassiosira pseudonana shows how cells growing in the dark can achieve growth rates similar to those grown in the light.",
-      "sourceId": "nature-microbiology",
+      "id": "10.1371/journal.pbio.3004112",
+      "title": "The SIRT6 dilemma: To repair or to repress",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-16T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004112",
+      "doi": "10.1371/journal.pbio.3004112",
+      "abstract": "SIRT6 phosphorylation at Serine 10 tilts the balance for mouse life span by switching between DNA repair and retrotransposon repression. A new study in PLOS Biology deciphers the effect of SIRT6 phosphorylation on the mouse aging process and identifies a functional trade-off implicated in organismal fitness. SIRT6 phosphorylation at Serine 10 tilts the balance for mouse lifespan by switching between DNA repair and retrotransposon repression. This study deciphers the effect of SIRT6 phosphorylation on the mouse aging process and identifies a functional trade-off implicated in organismal fitness.",
+      "sourceId": "plos-biology",
       "lifeScienceRouting": {
         "verdict": "yes",
         "method": "scope-default"
       },
       "matchedKeywords": [
-        "single-cell"
-      ],
-      "section": "single-cell-spatial",
-      "digestLine": "line-b",
-      "digestTaggingMethod": "llm",
-      "featured": true
-    },
-    {
-      "id": "10.1038/s41564-026-02553-7",
-      "title": "An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning",
-      "journal": "Nature Microbiology",
-      "publishedDate": "2026-12-16T00:00:00.000Z",
-      "url": "https://www.nature.com/articles/s41564-026-02553-7",
-      "doi": "10.1038/s41564-026-02553-7",
-      "abstract": "Investigation of an extracellular algicidal bacterium suggests it could be an evolutionary intermediate between free-living bacteria and obligate parasites within the Rickettsiales.",
-      "sourceId": "nature-microbiology",
-      "lifeScienceRouting": {
-        "verdict": "yes",
-        "method": "scope-default"
-      },
-      "matchedKeywords": [
-        "evolution"
+        "biology"
       ],
       "section": "biology",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": true
+      "featured": true,
+      "titleZh": "SIRT6 的困境：修復還是抑制",
+      "summaryZh": "本研究探討了小鼠 SIRT6 在絲胺酸 10（Serine 10）位置的磷酸化，如何透過在 DNA 修復與反轉錄轉座子（retrotransposon）抑制之間進行切換，進而影響小鼠的壽命。一項發表於《PLOS Biology》的新研究解構了 SIRT6 磷酸化對小鼠老化過程的影響，並指出了其中涉及個體適應度（organismal fitness）的功能性權衡。這項發現有助於理解調控老化與基因體穩定性之間的機制。",
+      "topicTags": [
+        "sirt6",
+        "dna-repair",
+        "aging",
+        "genetics"
+      ]
     },
     {
       "id": "10.64898/2026.12.15.774143",
@@ -482,7 +653,8 @@
       "section": "single-cell-spatial",
       "digestLine": "preprint",
       "digestTaggingMethod": "keyword-fallback",
-      "featured": true
+      "featured": false,
+      "titleZh": "人類胰島細胞核單核染色質可及性圖譜"
     },
     {
       "id": "10.64898/2026.12.15.774075",
@@ -516,40 +688,76 @@
       "section": "single-cell-spatial",
       "digestLine": "preprint",
       "digestTaggingMethod": "keyword-fallback",
-      "featured": false
+      "featured": false,
+      "titleZh": "細胞解析空間轉錄強化形態學的全片重建"
     },
     {
-      "id": "10.64898/2026.12.14.772600",
-      "title": "TGFB Signalling Controls Murine Renal Patterning and Nephrogenesis Via Cell Adhesion Molecule 1",
+      "id": "10.64898/2026.12.10.766376",
+      "title": "Sex- and region-stratified single-nucleus transcriptomics reveals a shared inflammatory microglial program with sex differences in magnitude rather than identity in Alzheimer disease",
       "journal": "bioRxiv",
       "publishedDate": "2026-12-16",
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.772600v1",
-      "doi": "10.64898/2026.12.14.772600",
-      "abstract": "Nephron formation requires coordinated signaling between stromal cells and nephron progenitors to regulate the mesenchymal to epithelial transition by which nephrogenic precursor cells epithelialize and differentiate. Previously, we demonstrated that stromal Hedgehog signaling promotes nephrogenesis through TGFB Receptor 2-dependent mechanisms that regulated nephrogenic MET. However, the downstream effectors linking TGFB signaling to epithelial differentiation remained unknown. Here, we identify Cell Adhesion Molecule 1, a member of the immunoglobulin CAM family as a novel downstream target of TGFBR2 during kidney development. Bulk and single cell RNA sequencing of embryonic kidneys with Tgfbr2 deficiency engineered in both Foxd1+ and Six2+ cells (Tgfbr2-deficient) revealed a significant downregulation of Cadm1. TGFBR2-mediated regulation of CADM1 was further supported by the presence of conserved SMAD2/3-binding sites within the Cadm1 locus, and a dose-dependent increase in CADM1 protein expression in response to TGFb1, and co-immunoprecipitation of CADM1 with TGFBR2 in HEK-293T cells in vitro. While lineage-specific deletion of Cadm1 alone did not disrupt nephrogenesis, deletion of both Cadm1 and Tgfbr2 in either Foxd1+ stromal cells, Six2+ nephron progenitors, or in both these cell lineages abrogated nephron formation in a manner more severe than that observed with deficiency of Tgfbr2 alone. RNA sequencing of Tgfbr2 deficient mouse kidney tissue also identified decreased expression of Neural Cell Adhesion Molecule, a member of the CAM family and a marker of nephrogenic MET. In HEK-293T cells, NCAM expression is decreased by siRNA-mediated CADM1 deficiency and NCAM co-immunoprecipitates with CADM1, but not with TGFBR2, Together, these findings identify a TGFBR2, CADM1, NCAM molecular network that links stromal signaling to MET and nephron formation and establish cell adhesion regulation as a key downstream mechanism by which TGFB signaling controls nephrogenesis.",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.766376v1",
+      "doi": "10.64898/2026.12.10.766376",
+      "abstract": "Background: Women are disproportionately affected by Alzheimers disease (AD), and microglia are central to its pathogenesis. Whether the microglial inflammatory response in AD differs by sex and region is unclear. Methods: We re-analyzed a human microglia single-nucleus RNA-sequencing atlas of the hippocampus (HPC; 86 samples, 66 donors) and prefrontal cortex (PFC; 469 samples, 423 donors). Within each sex, inflammatory (MG2/MG8/MG10) AD microglia were compared with homeostatic (MG0) non-AD microglia, and differentially expressed genes (DEGs) were classified as sex-neutral, sex-specific or sex-dimorphic. Findings were tested with donor-level pseudobulk models, contrasts de-confounding state from diagnosis, and leave-one-donor-out refits. Results: Sex-neutral genes dominated classified DEGs (253 of 311 in HPC; 1,128 of 1,136 in PFC). A 109-gene core changed in the same direction in all four sex-by-region contrasts, comprising chemokines (CCL3, CCL3L1, CCL2), IL1B, S100A8/S100A9, AP-1/EGR/NR4A immediate-early factors and negative-feedback regulators. Donor-level effect sizes agreed with nucleus-level estimates (Spearman {rho} 0.83 - 0.96), 82 of 85 testable core genes kept their direction, and no gene showed a significant sex-by-condition interaction. Core effects were modestly larger in men in both regions at the donor level (P [&le;] 1.6 x 10-). A post hoc hippocampal subset larger in women (CCL3 log2FC 9.45 vs 6.15) kept its direction without reaching donor-level significance. De-confounded contrasts showed a microglial state program present in AD and non-AD donors. Conclusions: Hippocampal and prefrontal inflammatory microglia share a conserved AP-1 chemokine program, largely independent of diagnosis within a state. Sex modulates the magnitude of this program rather than its identity, with modest donor-level differences.",
       "authors": [
-        "Qubisi, S.",
-        "Dumbrava, M. G.",
-        "Stronks, K.",
-        "Rowan, C. J.",
-        "Bhatti, J.",
-        "D'Cruz, R.",
-        "Sultana, R.",
-        "Rosenblum, N."
+        "Abdlaziz, R.",
+        "Elnabwy, F.",
+        "AlSaadi, K.",
+        "Yousri, M.",
+        "Hassan, Y. M."
       ],
-      "articleType": "developmental biology",
+      "articleType": "bioinformatics",
       "sourceId": "biorxiv",
       "lifeScienceRouting": {
         "verdict": "yes",
         "method": "scope-default"
       },
       "matchedKeywords": [
-        "single cell",
-        "development"
+        "single-nucleus"
       ],
       "section": "single-cell-spatial",
       "digestLine": "preprint",
       "digestTaggingMethod": "keyword-fallback",
-      "featured": false
+      "featured": false,
+      "titleZh": "在阿茲海默病中，性別和區域分層的單核轉錄揭示了具有性別差異而非身份差異的共同炎性小膠質程式"
+    },
+    {
+      "id": "10.64898/2026.12.14.773974",
+      "title": "Lineage-specific retinoic acid responses link epithelial plasticity at the gastroesophageal junction to Barrett's esophagus",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-16",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773974v1",
+      "doi": "10.64898/2026.12.14.773974",
+      "abstract": "Barrett's esophagus, a precursor of esophageal adenocarcinoma, arises at the gastroesophageal junction, where squamous and glandular epithelia meet. How these lineages respond to shared signals and how those responses relate to metaplasia remain unclear. Spatial transcriptomics of human gastroesophageal tissue spanning healthy, cardia- and intestinal-metaplasia, integrated with single-cell profiles, revealed lineage-partitioned retinoid-associated programs. Gastric glands were enriched for synthesis and handling genes, whereas squamous epithelium expressed receptor, ligand-delivery, and response/feedback components. This distribution changed across metaplastic states. Dietary vitamin A deficiency remodeled the murine squamous-columnar boundary. In lineage-defined organoids, retinoic acid receptor (RAR) activation induced a reversible, low-proliferative, quiescent state in esophageal cells, and retention of lineage. Conversely, RAR inhibition weakened gastric identity and enriched a cell state with intestinal and enteroendocrine features. Reciprocal mapping and genome-wide comparisons linked this gastric state to human intestinalized epithelium. Together, these findings identify distinct roles for retinoid signaling in squamous proliferation and gastric epithelial identity at the gastroesophageal junction and suggest that increased retinoic acid activity drives squamous cells toward quiescence, whereas reduced activity favors a Barrett-associated intestinal program in gastric epithelium.",
+      "authors": [
+        "Kumar, N.",
+        "Prakash, P. G.",
+        "Mbonu, P. N.",
+        "Wentland, C.",
+        "Kurian, S. M.",
+        "Dhanraj, J. B.",
+        "Son, D.",
+        "Mollenkopf, H.-J.",
+        "Biebl, M.",
+        "Gurumurthy, R. K.",
+        "Chumduri, C."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "spatial transcriptomics",
+        "genome"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "特定血緣線的視黃酸反應將食道下段上皮可塑性與巴雷特食道聯繫起來"
     },
     {
       "id": "10.1038/s41467-026-79892-w",
@@ -568,7 +776,16 @@
       "section": "other",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": true
+      "featured": true,
+      "titleZh": "利用時間解析光譜觀察光系統一中葉綠素 Soret 態至類胡蘿蔔素 S2 態的能量轉移",
+      "summaryZh": "本研究利用時間解析光譜觀察光系統一（photosystem-I）中，能量從葉綠素轉移至類胡蘿蔔素的路徑。類胡蘿蔔素作為光系統的組成部分，能協助葉綠素進行光能捕捉。這項工作顯示了在藍光激發下，此能量轉移途徑可用於重新導引葉綠素所吸收的過剩能量。",
+      "topicTags": [
+        "photosystem-i",
+        "energy-transfer",
+        "chlorophyll",
+        "carotenoid",
+        "spectroscopy"
+      ]
     },
     {
       "id": "10.1038/s41467-026-80387-x",
@@ -589,7 +806,16 @@
       "section": "biology",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": true
+      "featured": true,
+      "titleZh": "針對胰腺導管腺癌中纖維化細胞亞型的靶向納米藥物重編程",
+      "summaryZh": "研究人員開發了一種以機敏感整合素為目標的肽導向納米系統，能同時作用於髒髒細胞亞型，實現纖維化細胞的重編程。此策略與抗PD-L1治療協同，顯示出改善膠質母細胞瘤治療效果的潛力。",
+      "topicTags": [
+        "nanomedicine",
+        "cancer-associated-fibroblasts",
+        "pancreatic-cancer",
+        "immunotherapy",
+        "cell-reprogramming"
+      ]
     },
     {
       "id": "10.1038/s41467-026-80408-9",
@@ -608,7 +834,14 @@
       "section": "other",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": true
+      "featured": true,
+      "titleZh": "GTPase 活化蛋白 Gyp6 結合 Retromer 並去活化 Rab7/Ypt7 以協調內體載體之形成",
+      "summaryZh": "Retromer 外殼在 Rab GTPase Rab7/Ypt7 的控制下於內體（endosome）分選貨物。本研究顯示，酵母菌 GAP Gyp6 透過兩個位點結合 Retromer，並去活化 Ypt7 以促進內體貨物載體的離開。這項發現闡明了協調內體載體形成的分子機制。",
+      "topicTags": [
+        "structural-biology",
+        "cell-biology",
+        "membrane-trafficking"
+      ]
     },
     {
       "id": "10.1038/s41467-026-81189-x",
@@ -627,36 +860,49 @@
       "section": "other",
       "digestLine": "line-b",
       "digestTaggingMethod": "llm",
-      "featured": true
+      "featured": true,
+      "titleZh": "我很好奇：頂端還是基底側？一般性與人類適應性沙門氏菌血清型之不同的侵入前趨向性",
+      "summaryZh": "本研究探討一般性與人類適應性沙門氏菌血清型（Salmonella serovars）在侵入前的趨向性差異，關注其為頂端或基底側的表現。相關發現有助於深入理解不同沙門氏菌血清型在感染機轉上的差異。透過釐清這些微生物特性，能為相關領域提供重要的基礎科學認知。",
+      "topicTags": [
+        "microbiology",
+        "salmonella",
+        "infectious-disease"
+      ]
     }
   ],
   "routing": {
     "enabled": true,
     "stats": {
-      "total": 42,
-      "passedByScope": 16,
-      "llmClassified": 26,
-      "llmYes": 8,
+      "total": 85,
+      "passedByScope": 21,
+      "llmClassified": 64,
+      "llmYes": 28,
       "llmNotSure": 0,
-      "llmNo": 18,
+      "llmNo": 36,
       "keywordFallbackClassified": 0,
       "keywordFallbackYes": 0,
       "keywordFallbackNo": 0,
-      "included": 24,
-      "excluded": 18,
-      "llmPrimaryClassified": 26,
-      "llmFallbackClassified": 0
+      "included": 49,
+      "excluded": 36,
+      "llmPrimaryClassified": 63,
+      "llmFallbackClassified": 1
     },
     "model": {
       "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
       "observed": [
         "nvidia/nemotron-3.5-lightning-30b-a3b"
       ],
-      "primarySucceeded": 26,
+      "fallbackReasons": {
+        "parse_or_other": 1
+      },
+      "primarySucceeded": 63,
       "keywordFallback": 0,
       "fallback": {
         "requested": "gemini-3.5-flash-lite",
-        "succeeded": 0
+        "observed": [
+          "gemini-3.5-flash-lite"
+        ],
+        "succeeded": 1
       }
     }
   },
@@ -664,13 +910,13 @@
     "enabled": true,
     "llmTagging": true,
     "tagging": {
-      "primarySucceeded": 17,
+      "primarySucceeded": 20,
       "fallbackSucceeded": 0,
       "keywordFallback": 0,
       "threshold": 0.75,
-      "llmClassified": 17,
-      "llmTagged": 17,
-      "llmLineA": 1,
+      "llmClassified": 20,
+      "llmTagged": 20,
+      "llmLineA": 4,
       "llmLineB": 16,
       "fallback": 0,
       "fallbackLineA": 0,
@@ -678,34 +924,34 @@
       "failures": 0
     },
     "selection": {
-      "total": 19,
-      "candidates": 19,
+      "total": 24,
+      "candidates": 23,
       "featured": 12,
-      "overflow": 7,
-      "lineA": 1,
+      "overflow": 11,
+      "lineA": 4,
       "lineB": 15,
-      "preprint": 3,
-      "skip": 0,
-      "featuredLineA": 0,
-      "featuredLineB": 11,
-      "featuredPreprint": 1,
-      "overflowLineA": 1,
-      "overflowLineB": 4,
-      "overflowPreprint": 2
+      "preprint": 4,
+      "skip": 1,
+      "featuredLineA": 2,
+      "featuredLineB": 10,
+      "featuredPreprint": 0,
+      "overflowLineA": 2,
+      "overflowLineB": 5,
+      "overflowPreprint": 4
     },
     "summarize": {
       "requested": 12,
-      "llmSummarized": 0,
-      "primarySucceeded": 0,
-      "fallbackSucceeded": 0,
-      "failed": 12
+      "llmSummarized": 12,
+      "primarySucceeded": 8,
+      "fallbackSucceeded": 4,
+      "failed": 0
     },
     "translate": {
-      "requested": 7,
-      "llmTranslated": 0,
+      "requested": 11,
+      "llmTranslated": 11,
       "primarySucceeded": 0,
-      "fallbackSucceeded": 0,
-      "failed": 7
+      "fallbackSucceeded": 11,
+      "failed": 0
     },
     "models": {
       "spatial": {
@@ -713,63 +959,52 @@
         "observed": [
           "nvidia/nemotron-3.5-lightning-30b-a3b"
         ],
-        "primarySucceeded": 17,
+        "primarySucceeded": 20,
         "keywordFallback": 0,
         "fallback": {
           "requested": "gemini-3.5-flash-lite",
           "succeeded": 0
         },
-        "llmTagged": 17
+        "llmTagged": 20
       },
       "summarize": {
         "requested": 12,
-        "failed": 12,
+        "failed": 0,
         "primary": {
           "requested": "gemini-3.5-flash-lite",
-          "unavailable": {
-            "kind": "model_unavailable",
-            "status": 404,
-            "host": "integrate.api.nvidia.com"
-          },
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
           "fallbackReasons": {
-            "model_unavailable": 12
+            "provider_error": 4
           },
-          "succeeded": 0
+          "succeeded": 8
         },
         "fallback": {
           "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
-          "unavailable": {
-            "kind": "model_unavailable",
-            "status": 404,
-            "host": "generativelanguage.googleapis.com"
-          },
-          "succeeded": 0
+          "observed": [
+            "nvidia/nemotron-3.5-lightning-30b-a3b"
+          ],
+          "succeeded": 4
         }
       },
       "translate": {
-        "requested": 7,
-        "succeeded": 0,
-        "failed": 7,
+        "requested": 11,
+        "succeeded": 11,
+        "failed": 0,
         "model": {
           "requested": "gemini-3.5-flash-lite",
-          "unavailable": {
-            "kind": "model_unavailable",
-            "status": 404,
-            "host": "integrate.api.nvidia.com"
-          },
           "fallbackReasons": {
-            "model_unavailable": 1
+            "provider_error": 2
           }
         },
         "primarySucceeded": 0,
         "fallback": {
           "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
-          "unavailable": {
-            "kind": "model_unavailable",
-            "status": 404,
-            "host": "generativelanguage.googleapis.com"
-          },
-          "succeeded": 0
+          "observed": [
+            "nvidia/nemotron-3.5-lightning-30b-a3b"
+          ],
+          "succeeded": 11
         }
       }
     }
@@ -819,12 +1054,96 @@
     },
     {
       "paper": {
+        "id": "10.1038/d41586-026-03981-5",
+        "title": "How 3D printing could reduce humanity’s ‘material footprint’",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03981-5",
+        "doi": "10.1038/d41586-026-03981-5",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
         "id": "10.1038/d41586-026-04043-6",
         "title": "Why we need a science of selection",
         "journal": "Nature",
         "publishedDate": "2026-12-16T00:00:00.000Z",
         "url": "https://www.nature.com/articles/d41586-026-04043-6",
         "doi": "10.1038/d41586-026-04043-6",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03861-y",
+        "title": "Superconductivity around 0 °C observed in ultra-high-pressure experiments",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03861-y",
+        "doi": "10.1038/d41586-026-03861-y",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04138-0",
+        "title": "The Nature Podcast festive spectacular 2026",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04138-0",
+        "doi": "10.1038/d41586-026-04138-0",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04102-y",
+        "title": "Superconductors achieve temperature milestone after decades",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04102-y",
+        "doi": "10.1038/d41586-026-04102-y",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03687-8",
+        "title": "Electron ‘ripples’ used to image altermagnetism",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03687-8",
+        "doi": "10.1038/d41586-026-03687-8",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03857-8",
+        "title": "‘Alien’s-eye view’ of Earth could be used to find other habitable planets",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03857-8",
+        "doi": "10.1038/d41586-026-03857-8",
         "sourceId": "nature"
       },
       "reason": "life-science-routing",
@@ -875,6 +1194,20 @@
     },
     {
       "paper": {
+        "id": "10.1038/d41586-026-04047-2",
+        "title": "Why science needs a new deal with technology companies",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04047-2",
+        "doi": "10.1038/d41586-026-04047-2",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
         "id": "10.1038/d41586-026-04035-6",
         "title": "The UN is in turmoil — here’s how that could harm science",
         "journal": "Nature",
@@ -895,6 +1228,188 @@
         "publishedDate": "2026-12-16T00:00:00.000Z",
         "url": "https://www.nature.com/articles/d41586-026-04052-5",
         "doi": "10.1038/d41586-026-04052-5",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03856-9",
+        "title": "Heat and carbon stored in the ocean could take a shortcut towards the surface",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03856-9",
+        "doi": "10.1038/d41586-026-03856-9",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11395-6",
+        "title": "Spectral observations of Earth as a habitable exoplanet analogue",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11395-6",
+        "doi": "10.1038/s41586-026-11395-6",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11426-2",
+        "title": "A shortcut in Atlantic overturning",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11426-2",
+        "doi": "10.1038/s41586-026-11426-2",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11438-y",
+        "title": "Evidence for superconductivity above 270 K in pressurized ternary La–Sc–H",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11438-y",
+        "doi": "10.1038/s41586-026-11438-y",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11372-z",
+        "title": "Reversible lignin stabilization during aqueous alkaline pulping",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11372-z",
+        "doi": "10.1038/s41586-026-11372-z",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11349-y",
+        "title": "Nearly pristine gas in a galaxy one billion years after the Big Bang",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11349-y",
+        "doi": "10.1038/s41586-026-11349-y",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11382-x",
+        "title": "Evidence for quadruple spin-texture locking in a 2D d-wave altermagnet",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11382-x",
+        "doi": "10.1038/s41586-026-11382-x",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11418-2",
+        "title": "Cohesion establishment by CTCF and MCM3",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11418-2",
+        "doi": "10.1038/s41586-026-11418-2",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11446-y",
+        "title": "Projected AMOC weakening linked to numerical rather than physical mixing",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11446-y",
+        "doi": "10.1038/s41586-026-11446-y",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11378-7",
+        "title": "Site-specific micro- and mesostructure control in metal 3D printing",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11378-7",
+        "doi": "10.1038/s41586-026-11378-7",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11314-9",
+        "title": "Mass-manufacturable 448-Gbps-class monolithic germanium photodetectors",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11314-9",
+        "doi": "10.1038/s41586-026-11314-9",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11371-0",
+        "title": "Neglected carbon leakage across global metal recycling supply chains",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11371-0",
+        "doi": "10.1038/s41586-026-11371-0",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11437-z",
+        "title": "Evidence for superconductivity onset at about 270 K in pressurized ternary La–Sc–H",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11437-z",
+        "doi": "10.1038/s41586-026-11437-z",
         "sourceId": "nature"
       },
       "reason": "life-science-routing",
@@ -931,6 +1446,20 @@
     },
     {
       "paper": {
+        "id": "10.1038/d41586-026-04131-7",
+        "title": "Daily Briefing: Deep-sea snails decorate themselves to their own tastes",
+        "journal": "Nature",
+        "publishedDate": "2026-12-15T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04131-7",
+        "doi": "10.1038/d41586-026-04131-7",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
         "id": "10.1038/d41586-026-04036-5",
         "title": "CRISPR was meant to transform medicine. What’s holding it back?",
         "journal": "Nature",
@@ -951,48 +1480,6 @@
         "publishedDate": "2026-12-14T00:00:00.000Z",
         "url": "https://www.nature.com/articles/s41586-026-11527-y",
         "doi": "10.1038/s41586-026-11527-y",
-        "sourceId": "nature"
-      },
-      "reason": "life-science-routing",
-      "verdict": "no",
-      "method": "llm"
-    },
-    {
-      "paper": {
-        "id": "10.1038/s41586-026-11471-x",
-        "title": "Author Correction: Discovery of WRN inhibitor HRO761 with synthetic lethality in MSI cancers",
-        "journal": "Nature",
-        "publishedDate": "2026-12-10T00:00:00.000Z",
-        "url": "https://www.nature.com/articles/s41586-026-11471-x",
-        "doi": "10.1038/s41586-026-11471-x",
-        "sourceId": "nature"
-      },
-      "reason": "life-science-routing",
-      "verdict": "no",
-      "method": "llm"
-    },
-    {
-      "paper": {
-        "id": "10.1038/d41586-026-03918-y",
-        "title": "China is the global leader in clinical trials — and it’s changing what drugs get made",
-        "journal": "Nature",
-        "publishedDate": "2026-12-09T00:00:00.000Z",
-        "url": "https://www.nature.com/articles/d41586-026-03918-y",
-        "doi": "10.1038/d41586-026-03918-y",
-        "sourceId": "nature"
-      },
-      "reason": "life-science-routing",
-      "verdict": "no",
-      "method": "llm"
-    },
-    {
-      "paper": {
-        "id": "10.1038/s41586-026-11492-6",
-        "title": "Author Correction: Domain-alteration chimeras rewire oncogenic complexes in prostate cancer",
-        "journal": "Nature",
-        "publishedDate": "2026-12-09T00:00:00.000Z",
-        "url": "https://www.nature.com/articles/s41586-026-11492-6",
-        "doi": "10.1038/s41586-026-11492-6",
         "sourceId": "nature"
       },
       "reason": "life-science-routing",
