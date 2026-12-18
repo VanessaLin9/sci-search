@@ -1,0 +1,1034 @@
+{
+  "furtherReadingCapped": [],
+  "reportDate": "2026-12-18",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 22,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 75,
+        "rawItemCount": 75,
+        "missingDateCount": 0,
+        "reportDateItemCount": 6,
+        "onReportDateCount": 6,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 9,
+        "rawItemCount": 26,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 3,
+        "onReportDateCount": 3,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 1,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 7,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-15"
+      }
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 2,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 1,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 48,
+        "rawItemCount": 48,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 88,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-15"
+      }
+    },
+    {
+      "sourceId": "elife",
+      "sourceName": "eLife",
+      "status": "not-attempted",
+      "reason": "not-collected"
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 30,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 8,
+        "onReportDateCount": 8,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 2,
+        "missingDateCount": 0,
+        "reportDateItemCount": 2,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18",
+        "zeroReason": "filtered-out"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-18T16:24:47.312Z",
+  "papers": [
+    {
+      "id": "10.1038/s41592-026-03411-4",
+      "title": "An efficient, effective and interpretable protein language model using sparse experts",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-17T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03411-4",
+      "doi": "10.1038/s41592-026-03411-4",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "使用稀疏專家的有效、高效且具可解釋性的蛋白質語言模型"
+    },
+    {
+      "id": "10.1038/s41592-026-03331-3",
+      "title": "REFLEX enables targeted mRNA capture with massively scaled profiling of cell states",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-17T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03331-3",
+      "doi": "10.1038/s41592-026-03331-3",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "REFLEX 實現具備大規模細胞狀態分析的標靶 mRNA 捕獲技術"
+    },
+    {
+      "id": "10.1038/s41588-026-02896-1",
+      "title": "Author Correction: Human TRAF6 deficiency causes osteopetrosis, lymphoproliferation and immune deficiency",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-18T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02896-1",
+      "doi": "10.1038/s41588-026-02896-1",
+      "sourceId": "nature-genetics",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "skip",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false
+    },
+    {
+      "id": "10.1038/s41588-026-02864-9",
+      "title": "Powerful mapping of cis-genetic effects on gene expression across diverse populations identifies disease-critical genes",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-18T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02864-9",
+      "doi": "10.1038/s41588-026-02864-9",
+      "abstract": "Abstract Expression quantitative trait loci (eQTLs) are key to linking disease-associated variants from genome-wide association studies (GWASs) to target genes, but functional data from non-European populations remain limited. While previous work has leveraged data from multiple populations to improve GWAS power and polygenic risk score (PRS) accuracy, multi-ancestry data have not yet been used to better estimate cis -genetic effects on gene expression. Here we present a method, Multi-Ancestry Gene Expression Prediction Regularized Optimization (MAGEPRO), that constructs robust genetic models of gene expression in understudied populations or cell types by fitting a regularized linear combination of eQTL summary data across diverse cohorts. In simulations and across eight real-world eQTL cohorts representing three ancestries (average $$n=355$$ n = 355 ), MAGEPRO consistently outperformed existing tools in gene expression prediction tasks. Integration with GWAS summary statistics across 66 complex traits (representing 22 phenotypes and 3 ancestries) resulted in 2,331 previously unreported gene–trait associations, many replicating across ancestries and offering biological insights into traits like white blood cell count and heart failure. Overall, MAGEPRO is a powerful tool to enhance inference of gene regulatory effects in underpowered datasets and has improved our understanding of population-specific and shared genetic effects on complex traits.",
+      "sourceId": "nature-genetics",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "跨多元族群的順式基因遺傳效應強力對應有助識別疾病關鍵基因",
+      "summaryZh": "本研究介紹了一種名為 MAGEPRO 的方法，透過結合來自多元世代的 eQTL 摘要數據來建構基因表現的強健遺傳模型，藉此改善資源不足族群或細胞類型中的預測能力。在模擬與真實世界的 eQTL 世代分析中，MAGEPRO 在基因表現預測任務上的表現持續優於現有工具。將此方法與複雜性狀的 GWAS 摘要統計數據進行整合，成功識別出 2,331 個先前未曾報告過的基因與性狀關聯，為白血球計數及心臟衰竭等性狀提供了生物學見解。這項工具增強了在統計檢定力不足的資料集中對基因調控效應的推論，並加深了對複雜性狀之族群專屬與共享遺傳效應的理解。",
+      "topicTags": [
+        "genetics",
+        "gene-expression",
+        "eqtl",
+        "gwas",
+        "multi-ancestry"
+      ]
+    },
+    {
+      "id": "10.1038/s41588-026-02868-5",
+      "title": "Analysis of next-generation phenotyping performance for rare diseases across global populations in the GestaltMatcher Database",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-18T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02868-5",
+      "doi": "10.1038/s41588-026-02868-5",
+      "sourceId": "nature-genetics",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "利用 GestaltMatcher 資料庫分析全球族群罕見疾病的新一代表現型分析效能"
+    },
+    {
+      "id": "10.1038/s41559-026-03213-z",
+      "title": "Morphological and biomolecular data make complementary contributions to palaeoanthropology",
+      "journal": "Nature Ecology & Evolution",
+      "publishedDate": "2026-12-18T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41559-026-03213-z",
+      "doi": "10.1038/s41559-026-03213-z",
+      "abstract": "Recent technological developments have made palaeogenomics and palaeoproteomics available to palaeoanthropology. This Review discusses the contributions of morphological and biomolecular data to the study of human evolution and the challenges of integrating these types of data.",
+      "sourceId": "nature-ecology-evolution",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "development",
+        "evolution"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "形態學與生物分子數據對古人類學的互補貢獻",
+      "summaryZh": "這篇評論文章探討了隨著近年技術發展而普及的古基因體學與古蛋白質學，指出形態學與生物分子數據對人類演化研究所作出的互補貢獻。文章同時討論了整合這兩類數據時所面臨的挑戰，有助於理解這些不同數據類型在古人類學中的應用與結合方式。",
+      "topicTags": [
+        "palaeoanthropology",
+        "human-evolution",
+        "paleogenomics",
+        "paleoproteomics"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pbio.3003929",
+      "title": "Environmental enrichment during development reorganizes the directional topography of mouse proprioceptive cortex",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-17T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3003929",
+      "doi": "10.1371/journal.pbio.3003929",
+      "abstract": "The organization of proprioceptive cortex emerges from experience-dependent patterns of limb use during development, rather than merely reflecting peripheral innervation. However, the degree and specifics of these developmental changes remain poorly understood. To address this question, we investigated how early environmental enrichment (EE) reshapes the topography and functional properties of the mouse forelimb proprioceptive cortex. Using wide-field calcium imaging, we found that EE did not induce major reorganization of the mesoscale activation map. To resolve cellular-level topography, we used a custom large-field fluorescence macroscope enabling unbiased single-neuron imaging across the entire activation area and mapped the preferred limb movement direction of each neuron. We identified a topographically organized directional bias (anisotropy) in neuronal tuning for movements directed toward the body, with neurons in somatosensory and motor parts of the map preferring different movement directions. EE did not abolish this anisotropy but reorganized it. Anisotropic zones matched the somatosensory and motor anatomical locations more closely, and neurons in both areas aligned to a single preferred direction. Our findings therefore show that enriched limb use, rather than redrawing the cortical map, coordinates its sensory and motor components, revealing a developmental mechanism that tunes the mouse proprioceptive cortex for body-directed movements prominent in its natural behavior.",
+      "sourceId": "plos-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "development"
+      ],
+      "section": "biology",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "發育期間的环境豐富化重組小鼠本體感覺皮質的方向地形學",
+      "summaryZh": "本研究探討早期環境豐富化（EE）如何重塑小鼠前肢本體感覺皮質的地形與功能特性。利用廣域鈣成像與自定義的大視野螢幕顯微鏡進行單神經元成像，研究人員發現環境豐富化並未誘發中尺度活化圖譜的大幅重組，但重組了神經元對動作方向調控的各向異性。這些結果顯示，豐富的前肢使用並未重劃皮質圖譜，而是協調其感覺與運動組件，揭示了一種在自然行為中微調本體感覺皮質以適應軀體指向動作的發育機制。",
+      "topicTags": [
+        "neuroscience",
+        "cortex",
+        "development",
+        "imaging"
+      ]
+    },
+    {
+      "id": "10.1126/science.aeb4238",
+      "title": "Mutant IDH silences GSX2 to reprogram neural progenitor cell fate and promote gliomagenesis",
+      "journal": "Science",
+      "publishedDate": "2026-12-17T06:58:01.000Z",
+      "url": "https://www.science.org/doi/abs/10.1126/science.aeb4238?af=R",
+      "doi": "10.1126/science.aeb4238",
+      "abstract": "Isocitrate dehydrogenase ( IDH ) mutations arise early in gliomas and are associated with a defined neurodevelopmental cancer cell hierarchy. However, how mutant IDH contributes to this hierarchy and whether this interaction promotes gliomagenesis remain unclear. We captured the dynamics of Idh-mutant glioma initiation in engineered mice through time-resolved, single-cell genomics. Mutant Idh activates and induces lineage switching of neural progenitor cells (NPCs), expanding transformation-permissive oligodendrocyte precursor cells at the expense of interneurons. Lineage switching is mediated by promoter hypermethylation and silencing of Gsx2 , a homeobox gene required for neurogenesis. Ablating Gsx2 recapitulates NPC fate reprogramming by mutant Idh whereas restoring Gsx2 inhibits mutant Idh-driven gliomagenesis. Therefore, IDH oncogenes divert neural cell developmental trajectories to promote glioma initiation and establish a distinctive tumor cell state profile.",
+      "sourceId": "science",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "cancer",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "突變 IDH 靜默 GSX2 以重編神經前體細胞命運並促進星膠母細胞形成",
+      "summaryZh": "研究利用工程化小鼠的時間單細胞基因組學，探討 IDH 突變在星膠母細胞形成中的機制。結果顯示，突變 IDH 啟動並誘導神經前體細胞（NPC）的命運切換，使其向具變形潛能的 oligodendrocyte 前體細胞方向分化，同時犧牲 interneuron。這一過程透過 IDH 導致的基因體甲基化而靜默家箱基因 GSX2 實現。實驗證實，GSX2 的敲除會重現 NPC 的命運重編，而恢復 GSX2 的表達則能抑制突變 IDH 驅動的星膠母細胞形成。研究指出，IDH 致癌基因透過改變神經細胞的發展軌跡，促進腫瘤啟動並建立獨特的腫瘤細胞狀態。",
+      "topicTags": [
+        "cancer",
+        "neuroscience",
+        "single-cell",
+        "epigenetics",
+        "glioma"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80698-z",
+      "title": "Adaptive restructuring of Plasmodium falciparum populations associated with malaria resurgence in Rwanda",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-18T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80698-z",
+      "doi": "10.1038/s41467-026-80698-z",
+      "abstract": "The authors analyse 1,176 malaria parasite isolates from Rwanda and identify temporal genomic restructuring and enrichment of K189-containing backgrounds in culture, highlighting variants requiring functional validation",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "盧安達瘧疾復發與惡性瘧原蟲族群的適應性重組",
+      "summaryZh": "本研究分析來自盧安達的 1,176 個瘧原蟲分離株，識別出時間上的基因體重組以及培養物中含有 K189 背景的富集現象。這些結果突顯出需要進行功能性驗證的變異。這項研究有助於理解瘧疾復發與寄生蟲族群變化的關聯。",
+      "topicTags": [
+        "plasmodium-falciparum",
+        "malaria",
+        "genomics",
+        "population-genetics"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80271-8",
+      "title": "Estrogens increase efferocytosis of cancer cells by macrophages to establish an immunosuppressive tumor microenvironment",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-18T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80271-8",
+      "doi": "10.1038/s41467-026-80271-8",
+      "abstract": "‘Previously, oestrogens have been shown to promote an immune-suppressive tumour microenvironment. Here, the authors report that oestrogen does so by promoting CX3CR1 upregulation in macrophages, increasing efferocytosis of apoptotic tumour cells and limiting type I interferon signaling",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [
+        "cancer"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "雌激素透過促進巨噬細胞對癌細胞的胞葬作用來建立免疫抑制性腫瘤微環境",
+      "summaryZh": "本研究探討了雌激素如何促進免疫抑制性腫瘤微環境的形成。作者指出，雌激素會促進巨噬細胞中 CX3CR1 的上調，進而增加對細胞凋亡腫瘤細胞的胞葬作用，並限制第一型干擾素訊息傳遞。這項發現揭示了雌激素調節腫瘤微環境免疫狀態的機制。",
+      "topicTags": [
+        "estrogens",
+        "macrophages",
+        "tumor-microenvironment",
+        "cancer"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80474-z",
+      "title": "Targeted delivery of selective BET inhibitors",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-18T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80474-z",
+      "doi": "10.1038/s41467-026-80474-z",
+      "abstract": "Cancer treatments targeting BET proteins can be effective but are often limited by toxicity on healthy tissues. Here, the authors develop a prostate-specific membrane antigen-targeted BET inhibitor conjugate that selectively delivers and re-leases the drug in prostate cancer tumours, suppressing tumour growth in mice while eliminating distribution in non-tumour tissues, thus reducing toxicity.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [
+        "cancer"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "標鎖定傳遞選擇性 BET 抑制劑",
+      "summaryZh": "標靶 BET 蛋白質的癌症治療雖然有效，但經常受到健康組織毒性的限制。本研究開發了一種前列腺特異性膜抗原標靶的 BET 抑制劑偶聯物，能選擇性地在前列腺癌腫瘤中遞送並釋放藥物。這項技術在小鼠實驗中抑制了腫瘤生長，同時消除了非腫瘤組織的藥物分佈，從而降低了毒性。",
+      "topicTags": [
+        "cancer",
+        "targeted-delivery",
+        "bet-inhibitors"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80163-x",
+      "title": "Transcriptional bridge converts DNA lesion geometries into polarized R-loop transcripts",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-18T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80163-x",
+      "doi": "10.1038/s41467-026-80163-x",
+      "abstract": "Cotranscriptional R-loops are critical for genome integrity. Here, the authors show that E. coli RNA polymerase bypasses certain DNA template defects via an intramolecular template switch to generate R-loops with transcripts polarized by DNA template geometry. This influences DNA repair route triage.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "轉錄橋將 DNA 损傷幾何轉化為極化 R-loop 轉錄",
+      "summaryZh": "研究顯示，大腸桿菌 RNA 聚合酶可以繞過 DNA 模板上的某些缺陷，經由內部模板轉換產生 R-loop。這些 R-loop 的轉錄極化受 DNA 模板幾何形狀影響，進而影響 DNA 修復途徑的分流決策。",
+      "topicTags": [
+        "r-loop",
+        "transcription",
+        "dna-repair",
+        "genome-integrity"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80088-5",
+      "title": "3D genome remodeling during in vitro human hematopoietic development is linked to disease trait genetics",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-18T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80088-5",
+      "doi": "10.1038/s41467-026-80088-5",
+      "abstract": "Three-dimensional genome organization helps coordinate gene regulation during development. Here, the authors map chromatin reorganization during human blood cell formation, showing that changes in genome topology precede activation of hematopoietic regulatory programs and identifying molecular motors as regulators of hematopoietic progenitor emergence.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [
+        "development",
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "體外人類造血發展過程中的三維基因組重組與疾病遺傳特徵相關",
+      "summaryZh": "研究人員利用高通量測序技術，在體外系統中追蹤人類血液細胞發展過程中的三維基因組重組情形。結果顯示，染色體結構變化先於血液調節程式啟動，並識別出調控造血前體出現的分子馬達。發現的重組模式與疾病相關的遺傳特徵相連結，提供了了解發生機制的新視角。",
+      "topicTags": [
+        "3d-genome",
+        "hematopoiesis",
+        "chromatin",
+        "genetics"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 61,
+      "passedByScope": 7,
+      "llmClassified": 54,
+      "llmYes": 31,
+      "llmNotSure": 0,
+      "llmNo": 23,
+      "keywordFallbackClassified": 0,
+      "keywordFallbackYes": 0,
+      "keywordFallbackNo": 0,
+      "included": 38,
+      "excluded": 23,
+      "llmPrimaryClassified": 54,
+      "llmFallbackClassified": 0
+    },
+    "model": {
+      "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "observed": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "primarySucceeded": 54,
+      "keywordFallback": 0,
+      "fallback": {
+        "requested": "gemini-3.5-flash-lite",
+        "succeeded": 0
+      }
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 12,
+      "fallbackSucceeded": 0,
+      "keywordFallback": 0,
+      "threshold": 0.75,
+      "llmClassified": 12,
+      "llmTagged": 12,
+      "llmLineA": 3,
+      "llmLineB": 9,
+      "fallback": 0,
+      "fallbackLineA": 0,
+      "fallbackLineB": 0,
+      "failures": 0
+    },
+    "selection": {
+      "total": 13,
+      "candidates": 12,
+      "featured": 9,
+      "overflow": 3,
+      "lineA": 3,
+      "lineB": 9,
+      "preprint": 0,
+      "skip": 1,
+      "featuredLineA": 2,
+      "featuredLineB": 7,
+      "featuredPreprint": 0,
+      "overflowLineA": 1,
+      "overflowLineB": 2,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 9,
+      "llmSummarized": 9,
+      "primarySucceeded": 6,
+      "fallbackSucceeded": 3,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 3,
+      "llmTranslated": 3,
+      "primarySucceeded": 3,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "observed": [
+          "nvidia/nemotron-3.5-lightning-30b-a3b"
+        ],
+        "primarySucceeded": 12,
+        "keywordFallback": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "succeeded": 0
+        },
+        "llmTagged": 12
+      },
+      "summarize": {
+        "requested": 9,
+        "failed": 0,
+        "primary": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "fallbackReasons": {
+            "provider_error": 3
+          },
+          "succeeded": 6
+        },
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "observed": [
+            "nvidia/nemotron-3.5-lightning-30b-a3b"
+          ],
+          "succeeded": 3
+        }
+      },
+      "translate": {
+        "requested": 3,
+        "succeeded": 3,
+        "failed": 0,
+        "model": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ]
+        },
+        "primarySucceeded": 3,
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "succeeded": 0
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04046-3",
+        "title": "Magical leaves and dug-up poetry: Books in brief",
+        "journal": "Nature",
+        "publishedDate": "2026-12-18T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04046-3",
+        "doi": "10.1038/d41586-026-04046-3",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04091-y",
+        "title": "The nostalgia trap",
+        "journal": "Nature",
+        "publishedDate": "2026-12-18T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04091-y",
+        "doi": "10.1038/d41586-026-04091-y",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03778-6",
+        "title": "Developing your grant-proposal playbook",
+        "journal": "Nature",
+        "publishedDate": "2026-12-18T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03778-6",
+        "doi": "10.1038/d41586-026-03778-6",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04094-9",
+        "title": "The super El Niño is spurring an ‘unprecedented’ surge of CO2 in Earth’s atmosphere",
+        "journal": "Nature",
+        "publishedDate": "2026-12-18T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04094-9",
+        "doi": "10.1038/d41586-026-04094-9",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04106-8",
+        "title": "Five AI discoveries from the world’s biggest machine-learning conference",
+        "journal": "Nature",
+        "publishedDate": "2026-12-18T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04106-8",
+        "doi": "10.1038/d41586-026-04106-8",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04144-2",
+        "title": "Speed up retractions — or slow down publication",
+        "journal": "Nature",
+        "publishedDate": "2026-12-18T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04144-2",
+        "doi": "10.1038/d41586-026-04144-2",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04053-4",
+        "title": "Scientists vow to protect academic freedom after far-right win in Germany",
+        "journal": "Nature",
+        "publishedDate": "2026-12-17T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04053-4",
+        "doi": "10.1038/d41586-026-04053-4",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04158-w",
+        "title": "This Moon rock could be long-sought piece of lunar mantle",
+        "journal": "Nature",
+        "publishedDate": "2026-12-17T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04158-w",
+        "doi": "10.1038/d41586-026-04158-w",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04156-y",
+        "title": "Anthropic releases hundreds of AI biology ‘conjectures’ — and offers $100 million for testing them",
+        "journal": "Nature",
+        "publishedDate": "2026-12-17T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04156-y",
+        "doi": "10.1038/d41586-026-04156-y",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11536-x",
+        "title": "Descriptor-guided coordination engineering for perovskite–CIGS tandems",
+        "journal": "Nature",
+        "publishedDate": "2026-12-17T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11536-x",
+        "doi": "10.1038/s41586-026-11536-x",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11416-4",
+        "title": "Mechanism of WAPL-driven cohesin release and regulation by cellular ligands",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11416-4",
+        "doi": "10.1038/s41586-026-11416-4",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11390-x",
+        "title": "A paired superficial adenohypophysis is ancestral for jawed vertebrates",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11390-x",
+        "doi": "10.1038/s41586-026-11390-x",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11398-3",
+        "title": "Computational design of a zero-radius proximity labelling enzyme",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11398-3",
+        "doi": "10.1038/s41586-026-11398-3",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11440-4",
+        "title": "Conformational ensemble prediction for multidomain proteins and complexes",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11440-4",
+        "doi": "10.1038/s41586-026-11440-4",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11424-4",
+        "title": "Architecture and assembly mechanisms of PSI–PSII megacomplexes",
+        "journal": "Nature",
+        "publishedDate": "2026-12-16T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11424-4",
+        "doi": "10.1038/s41586-026-11424-4",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1126/science.ads9600",
+        "title": "Lander observations of a rock with centimeter-sized olivine clasts sourced from the lunar mantle",
+        "journal": "Science",
+        "publishedDate": "2026-12-17T06:58:01.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/science.ads9600?af=R",
+        "doi": "10.1126/science.ads9600",
+        "sourceId": "science"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1126/science.aej3898",
+        "title": "Climate controls bedrock river concavity",
+        "journal": "Science",
+        "publishedDate": "2026-12-17T06:58:01.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/science.aej3898?af=R",
+        "doi": "10.1126/science.aej3898",
+        "sourceId": "science"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1126/science.adw7532",
+        "title": "Signatures of superconductivity near reentrant and fractional quantum anomalous Hall insulators",
+        "journal": "Science",
+        "publishedDate": "2026-12-17T06:58:01.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/science.adw7532?af=R",
+        "doi": "10.1126/science.adw7532",
+        "sourceId": "science"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1126/science.adx9157",
+        "title": "Direct real-space imaging of sign-reversal superconducting state by scanning Josephson tunneling",
+        "journal": "Science",
+        "publishedDate": "2026-12-17T06:58:01.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/science.adx9157?af=R",
+        "doi": "10.1126/science.adx9157",
+        "sourceId": "science"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1126/sciadv.aef2247",
+        "title": "Rock diversity revealed by pinpoint landing: Japan’s first lunar lander uncovers mantle-crust evolution at Mare Nectaris",
+        "journal": "Science Advances",
+        "publishedDate": "2026-12-17T08:00:00.000Z",
+        "url": "https://www.science.org/doi/abs/10.1126/sciadv.aef2247?af=R",
+        "doi": "10.1126/sciadv.aef2247",
+        "sourceId": "science-advances"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80605-6",
+        "title": "Photocatalyzed tail-to-tail olefin cross-coupling",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-18T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80605-6",
+        "doi": "10.1038/s41467-026-80605-6",
+        "abstract": "Olefin cross-coupling offers a versatile route to C(sp³)–C(sp³) bond formation, but controlling tail-to-tail regioselectivity remains challenging. Here, the authors report a modular photoredox strategy that harnesses in situ hydroboration and radical addition to enable regioselective coupling of abundant alkenes into sp³-rich molecules.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80370-6",
+        "title": "Anthropogenic emissions amplify global soil moisture seasonality",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-18T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80370-6",
+        "doi": "10.1038/s41467-026-80370-6",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80069-8",
+        "title": "More equable past and future warm climates in unprecedented high-resolution simulations",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-18T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80069-8",
+        "doi": "10.1038/s41467-026-80069-8",
+        "abstract": "This study finds that a high-resolution climate model better captures the Eocene’s mild polar temperatures and warm winters, suggesting that conventional models may underestimate regional and seasonal warming in past and future warm climates.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    }
+  ]
+}
