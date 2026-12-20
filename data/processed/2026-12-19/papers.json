@@ -1,0 +1,443 @@
+{
+  "furtherReadingCapped": [],
+  "reportDate": "2026-12-19",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 22,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature did not return XML"
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 9,
+        "rawItemCount": 26,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-20"
+      }
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 7,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-15"
+      }
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 2,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 1,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 90,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 83,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-15"
+      }
+    },
+    {
+      "sourceId": "elife",
+      "sourceName": "eLife",
+      "status": "not-attempted",
+      "reason": "not-collected"
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 28,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-communications did not return XML"
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 28,
+        "missingDateCount": 0,
+        "reportDateItemCount": 28,
+        "onReportDateCount": 2,
+        "latestItemDate": "2026-12-19"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-20T15:43:23.604Z",
+  "papers": [
+    {
+      "id": "10.1038/s41564-026-02559-1",
+      "title": "RicO promotes chromosome segregation by anchoring replication origins to the membrane in Staphylococcus aureus",
+      "journal": "Nature Microbiology",
+      "publishedDate": "2026-12-18T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41564-026-02559-1",
+      "doi": "10.1038/s41564-026-02559-1",
+      "abstract": "Regulator and Insulator of Chromosomal Origins (RicO) binds sequence-specific motifs near the chromosomal replication origin and interacts with the cell membrane, anchoring DNA to the cell envelope, influencing chromosomal organization and promoting effective chromosome segregation in Staphylococcus aureus.",
+      "sourceId": "nature-microbiology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "RicO 透過將複製起點錨定至細胞膜來促進金黃色葡萄球菌的染色體分離",
+      "summaryZh": "本研究指出，金黃色葡萄球菌中的 Regulator and Insulator of Chromosomal Origins (RicO) 會結合染色體複製起點附近的序列特異性基元，並與細胞膜互動。透過將 DNA 錨定至細胞包被，RicO 能影響染色體組織並促進有效的染色體分離。這項發現闡明了細菌染色體分離與細胞膜組織之間的關鍵機制。",
+      "topicTags": [
+        "microbiology",
+        "chromosomal-segregation",
+        "staphylococcus-aureus"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.18.775034",
+      "title": "CORE-QTL: A Statistical Framework for Single-cell Co-expression QTL Mapping",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-19",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.18.775034v1",
+      "doi": "10.64898/2026.12.18.775034",
+      "abstract": "Increasing evidence suggests that genetic variants identified through genome-wide association studies (GWAS) influence disease risk by altering gene networks in specific cell types. Single-cell RNA-seq (scRNA-seq) enables co-expression quantitative trait loci (co-eQTL) analysis to identify such effects, but these analyses are challenged by the high technical noise, strong within-individual correlations, and the extreme computational demands from genome-wide testing. Here, we present CORE-QTL, a flexible statistical framework that identifies genetic effects on gene co-expression using a latent-variable model estimated with generalized estimating equations. This method accommodates technical noise and within-individual correlations, and is computationally efficient for genome-wide applications. In evaluations based on real data, CORE-QTL demonstrates better Type I error control and increased statistical power compared to existing methods, while maintaining low computational cost. Applied to scRNA-seq brain data from an Alzheimer's disease (AD) cohort, CORE-QTL provides new evidence for microglia-specific regulatory mechanisms underlying multiple AD GWAS variants. Notably, rs72824905 may influence intracellular calcium signaling, while rs4985556 may influence JAK/STAT signaling through regulation of IL-34 abundance in microglia.",
+      "authors": [
+        "Liu, Y.",
+        "Zhang, J.",
+        "Su, C."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "scRNA-seq",
+        "genome"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "CORE-QTL：單細胞共表現 QTL 對應的統計框架",
+      "summaryZh": "本研究提出了 CORE-QTL，這是一個靈活的統計框架，利用廣義估計方程式估計的潛變數模型來識別基因對基因共表現的遺傳影響。此方法能夠適應技術噪音與個體內相關性，並在全基因組應用中具備計算效率。在實際資料評估中，CORE-QTL 展示了較現有方法更好的第一型錯誤控制與更高的統計檢定力，同時維持低計算成本。應用於阿茲海默症（AD）世代的單細胞 RNA 定序（scRNA-seq）大腦資料時，CORE-QTL 為多個 AD 基因體關聯分析（GWAS）變異背後的微膠細胞（microglia）特異性調節機制提供了新的證據。",
+      "topicTags": [
+        "single-cell",
+        "eqtl",
+        "statistical-framework",
+        "genetics",
+        "neuroscience"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.13.773719",
+      "title": "Single nucleus RNA sequencing distinguishes early cell types and expression patterns in the fetal cattle horn bud",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-19",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.13.773719v1",
+      "doi": "10.64898/2026.12.13.773719",
+      "abstract": "The genetic mechanisms of horn formation in bovids, the family of even-toed hoofed mammals including cattle, goats, and antelopes, are still unknown. Horns are dangerous to farmworkers and other animals, and they are often removed by physical means that may cause animal welfare concerns, necessitating the development of better genetic controls for preventing horn growth. Much research focuses on postnatal horn formation, rather than the crucial fetal developmental stages when horns initially differentiate from other cranial tissues. We performed single-nucleus RNA sequencing on a fetal cattle horn bud at 70 days post conception to identify cell types and expression patterns of early horn development. We found extensive expression of RXFP2, a gene often linked to horn formation, in horn bud nuclei, as well as genes related to bone formation; however, the horn bud at this stage did not tend to express greater-than-average proportions of genes linked to horn formation in previous research. This research provides important context for early stages of horn development through nucleus-level gene expression, allowing greater understanding of how putative horn genes may influence horn formation.",
+      "authors": [
+        "Calamari, Z. T.",
+        "Kuchinad, O.",
+        "Son, M.",
+        "Stevens, L. E.",
+        "Becker, G.",
+        "Khilji, S.",
+        "Olagunju, T.",
+        "Schaub, D.",
+        "Shira, K.",
+        "Stegemiller, M.",
+        "Murdoch, B."
+      ],
+      "articleType": "developmental biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single nucleus",
+        "single-nucleus",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "單核RNA定序解析胎牛角芽的早期細胞類型與表現模式",
+      "summaryZh": "本研究利用單核RNA定序（single-nucleus RNA sequencing）分析受孕後70天的胎牛角芽，藉此識別早期角發育的細胞類型與基因表現模式。研究發現，角芽細胞中廣泛表現與角形成相關的基因 RXFP2 以及骨骼形成相關基因，但此階段的角芽並未傾向表現高於平均比例、過去研究所指的角形成相關基因。這項研究提供了胎兒角發育早期階段的重要核層級基因表現背景，有助於進一步理解假定的角相關基因如何影響角的形成。",
+      "topicTags": [
+        "single-nucleus-rna-seq",
+        "fetal-development",
+        "gene-expression",
+        "bovid"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 3,
+      "passedByScope": 3,
+      "llmClassified": 0,
+      "llmYes": 0,
+      "llmNotSure": 0,
+      "llmNo": 0,
+      "keywordFallbackClassified": 0,
+      "keywordFallbackYes": 0,
+      "keywordFallbackNo": 0,
+      "included": 3,
+      "excluded": 0
+    },
+    "model": {
+      "requested": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 1,
+      "fallbackSucceeded": 0,
+      "keywordFallback": 0,
+      "threshold": 0.75,
+      "llmClassified": 1,
+      "llmTagged": 1,
+      "llmLineA": 0,
+      "llmLineB": 1,
+      "fallback": 0,
+      "fallbackLineA": 0,
+      "fallbackLineB": 0,
+      "failures": 0
+    },
+    "selection": {
+      "total": 3,
+      "candidates": 3,
+      "featured": 3,
+      "overflow": 0,
+      "lineA": 0,
+      "lineB": 1,
+      "preprint": 2,
+      "skip": 0,
+      "featuredLineA": 0,
+      "featuredLineB": 1,
+      "featuredPreprint": 2,
+      "overflowLineA": 0,
+      "overflowLineB": 0,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 3,
+      "llmSummarized": 3,
+      "primarySucceeded": 3,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 0,
+      "llmTranslated": 0,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "observed": [
+          "nvidia/nemotron-3.5-lightning-30b-a3b"
+        ],
+        "primarySucceeded": 1,
+        "keywordFallback": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "succeeded": 0
+        },
+        "llmTagged": 1
+      },
+      "summarize": {
+        "requested": 3,
+        "failed": 0,
+        "primary": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 3
+        },
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "succeeded": 0
+        }
+      },
+      "translate": {
+        "requested": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "model": {
+          "requested": "gemini-3.5-flash-lite"
+        },
+        "primarySucceeded": 0,
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "succeeded": 0
+        }
+      }
+    }
+  }
+}
