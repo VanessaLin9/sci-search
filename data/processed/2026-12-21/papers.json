@@ -1,0 +1,1004 @@
+{
+  "furtherReadingCapped": [],
+  "reportDate": "2026-12-21",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 22,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 75,
+        "rawItemCount": 75,
+        "missingDateCount": 0,
+        "reportDateItemCount": 8,
+        "onReportDateCount": 8,
+        "latestItemDate": "2026-12-21"
+      }
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 9,
+        "rawItemCount": 26,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 8,
+        "onReportDateCount": 8,
+        "latestItemDate": "2026-12-21"
+      }
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 2,
+        "onReportDateCount": 2,
+        "latestItemDate": "2026-12-21"
+      }
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 1,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-21"
+      }
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 3,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 2,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-21"
+      }
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 1,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-21"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 1,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 90,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 83,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-15"
+      }
+    },
+    {
+      "sourceId": "elife",
+      "sourceName": "eLife",
+      "status": "not-attempted",
+      "reason": "not-collected"
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 29,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 1,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-21"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 8,
+        "onReportDateCount": 5,
+        "latestItemDate": "2026-12-21"
+      }
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 15,
+        "missingDateCount": 0,
+        "reportDateItemCount": 15,
+        "onReportDateCount": 3,
+        "latestItemDate": "2026-12-21"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-21T19:54:08.214Z",
+  "papers": [
+    {
+      "id": "10.1038/s41592-026-03407-0",
+      "title": "A rather atypical postdoc: co-developing an electron microscope tailored to cryo-EM",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03407-0",
+      "doi": "10.1038/s41592-026-03407-0",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "一場非典型的博士後研究：共同開發專為冷動電子顯微鏡量身打造的電子顯微鏡"
+    },
+    {
+      "id": "10.1038/s41592-026-03293-6",
+      "title": "Template-based RNA structure prediction advanced through a blind code competition",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03293-6",
+      "doi": "10.1038/s41592-026-03293-6",
+      "abstract": "Abstract Automatically predicting RNA three-dimensional (3D) structure from sequence remains an unsolved challenge in biology and biotechnology. Here we describe a Kaggle code competition engaging over 1,700 teams and 43 previously unreleased structures to tackle this challenge. The top three submitted algorithms achieved scores within statistical error of the winners of the recent CASP16 (16th Critical Assessment of Structure Prediction) competition. Unexpectedly, the top Kaggle strategy involved a pipeline for discovering 3D templates, without the use of deep learning. We integrated this template-modeling pipeline and other Kaggle strategies to develop a single model, RNAPro, that retrospectively outperformed individual Kaggle models on the same test set. These results suggest a growing importance of template-based modeling in RNA structure prediction.",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "biology"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "透過盲測程式碼競賽推進以模板為基礎的 RNA 結構預測",
+      "summaryZh": "本研究描述一項透過 Kaggle 程式碼競賽來應對預測 RNA 三維結構挑戰的成果，該競賽吸引了超過 1,700 支隊伍參與並使用了 43 個先前未發布的結構。研究團隊整合了競賽中表現最佳的策略（其中包含未直接使用深度學習的模板發現管線）以及其他方法，開發出名為 RNAPro 的單一模型。這些結果顯示了以模板為基礎的建模方法在 RNA 結構預測中日益增加的重要性。",
+      "topicTags": [
+        "rna-structure",
+        "computational-biology",
+        "structure-prediction"
+      ]
+    },
+    {
+      "id": "10.1038/s41592-026-03390-6",
+      "title": "Accurate and fast segmentation of filaments and membranes in micrographs and tomograms with TARDIS-EM",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03390-6",
+      "doi": "10.1038/s41592-026-03390-6",
+      "abstract": "Abstract Segmentation of macromolecular structures is the primary bottleneck for studying biomolecules and their organization with electron microscopy in two and three dimensions, requiring months of manual effort. Transformer-based rapid dimensionless instance segmentation (TARDIS-EM) is a deep learning framework that automatically and accurately annotates membranes and filaments. Pretrained TARDIS-EM models can segment electron tomography (ET) reconstructions from both three-dimensional and two-dimensional electron micrographs of cryogenic and plastic-embedded samples. Furthermore, by implementing a novel geometric transformer architecture, TARDIS-EM is the only method to provide accurate instance segmentations of these structures. Reducing the annotation time for ET data from months to minutes, we demonstrate segmentation of membranes and filaments in over 13,000 tomograms in the Chan Zuckerberg Imaging Institute Data Portal. Thus, TARDIS-EM enables quantitative biophysical analysis at scale. We show this in application to kinetochore–microtubule attachment and virus–membrane interactions. TARDIS-EM can be extended to new biomolecules and applications and is available open-source from GitHub ( https://github.com/SMLC-NYSBC/TARDIS ).",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "TARDIS-EM：電子顯微鏡膜與絲狀結構自動分割",
+      "summaryZh": "本研究介紹 TARDIS-EM，一個基於深度學習的框架，能自動且精準地分割電子顯微鏡二維與三維重建中的膜與絲狀結構。預訓練模型適用於冷凍與塑膠嵌入樣本，利用幾何變壓器架構提供唯一的實例分割能力。研究者利用該工具分析超過一萬三千個樣本，並應用於絲黏體微管結合與病毒-膜相互作用，顯著縮短分割時間，啟用大規模的定量生物物理分析。",
+      "topicTags": [
+        "deep-learning",
+        "electron-microscopy",
+        "segmentation",
+        "transformer",
+        "biophysics"
+      ]
+    },
+    {
+      "id": "10.1038/s41592-026-03322-4",
+      "title": "An agentic AI spatial molecular foundation model of the brain",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03322-4",
+      "doi": "10.1038/s41592-026-03322-4",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "大腦的自主式AI空間分子基礎模型"
+    },
+    {
+      "id": "10.1038/s41592-026-03381-7",
+      "title": "Precise calcium-to-spike inference using biophysical generative models",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03381-7",
+      "doi": "10.1038/s41592-026-03381-7",
+      "abstract": "Abstract Accurate spike inference from calcium fluorescence is limited by nonlinear indicator kinetics and scarce ground-truth data. Here we introduce calcium spike processing using integrated kinetic estimation and simulation (C-SPIKES), a biophysical-model-based inference framework. Using stopped-flow measurements and neuronal recordings, we identified activity-dependent indicator dynamics, such as history-dependent slowing of fluorescence decay, that cause systematic errors in linear inference methods. These measurements informed a multistate GCaMP model, yielding the two approaches comprising C-SPIKES: Biophys SMC for Bayesian spike inference and Biophys ML , a neural-network decoder trained on synthetic data. Dataset-specific calibration enables tailored decoders trained from simulated data spanning diverse firing rates and patterns, which outperform those trained exclusively on experimental data. Across cell types, both approaches improve spike timing and detection accuracy. C-SPIKES provides a generalizable strategy for leveraging biophysical models to develop accurate, fast and flexible spike inference methods demonstrated for a variety of calcium indicators.",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "使用生物物理生成模型進行精確的鈣離子至神經脈衝推論",
+      "summaryZh": "本研究介紹了名為 C-SPIKES 的生物物理模型推論框架，旨在解決鈣螢光訊號在推論神經脈衝（spike）時面臨的非線性指標動力學與缺乏真實基準資料的限制。透過停流測量與神經元紀錄，研究團隊識別出如歷史相依的螢光衰減變慢等活性相依指標動力學，並據此建構多狀態 GCaMP 模型以支援 C-SPIKES 的兩種方法：Bayesian 脈衝推論的 Biophys SMC 以及基於合成資料訓練的神經網路解碼器 Biophys ML。資料集專屬的校準能產生針對多樣化發放率與模式模擬資料訓練的客製化解碼器，其效能優於僅使用實驗資料訓練的解碼器。這項策略跨細胞類型改善了脈衝的時間與偵測準確度，並為多種鈣離子指標提供具通用性的方法。",
+      "topicTags": [
+        "biophysical-model",
+        "calcium-imaging",
+        "neuroscience",
+        "machine-learning"
+      ]
+    },
+    {
+      "id": "10.1038/s41592-026-03396-0",
+      "title": "Systematic evaluation of super-resolution methods in spatial transcriptomics",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03396-0",
+      "doi": "10.1038/s41592-026-03396-0",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "spatial transcriptomics"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "空間轉錄體學中超解析度方法的系統性評估"
+    },
+    {
+      "id": "10.1038/s41592-026-03389-z",
+      "title": "Boltz-1: democratizing biomolecular interaction modeling",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03389-z",
+      "doi": "10.1038/s41592-026-03389-z",
+      "abstract": "Abstract Understanding biomolecular interactions is fundamental to advancing molecular design and drug discovery. Here we introduce Boltz-1, an open-source deep learning model incorporating innovations in model architecture, speed optimization and data processing, which approaches (and in many cases matches) the accuracy of AlphaFold3 in predicting the three-dimensional structures of biomolecular complexes. Boltz-1 performs on par with state-of-the-art commercial models across a diverse range of analyses, setting a benchmark for open and accessible tools in structural biology. We further introduce Boltz-steering, a new inference-time steering technique that can correct physically implausible predictions, as well as pocket conditioning, which enables predictions to be guided toward specific binding sites. Case studies illustrate how the model can support biological discovery and the development of new computational methods. By releasing the training and inference code, model weights, datasets and benchmarks under an MIT license, we aim to foster global collaboration and provide a robust platform for advancing biomolecular modeling.",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "biology",
+        "development",
+        "structural biology"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "Boltz-1：實現生物分子互動建模的民主化",
+      "summaryZh": "本研究介紹了 Boltz-1，這是一個結合模型架構、速度優化與數據處理創新的開源深度學習模型，用於預測生物分子複合體的三維結構。該模型在預測準確度上接近甚至在許多情況下符合 AlphaFold3，並在多樣化的分析中展現出與現今最先進商業模型相當的表現。研究亦推出了能在推論時修正物理上不合理預測的 Boltz-steering 技術，以及能引導預測至特定結合位點的 pocket conditioning。透過以 MIT 授權釋出相關程式碼、模型權重、數據集與基準，此研究為結構生物學提供了一個開放且可及的強大平台。",
+      "topicTags": [
+        "biomolecular-interaction",
+        "deep-learning",
+        "structural-biology",
+        "open-source"
+      ]
+    },
+    {
+      "id": "10.1038/s41592-026-03316-2",
+      "title": "Modern genetic near-infrared probes powering deep multimodal imaging and multiplexed biosensing",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03316-2",
+      "doi": "10.1038/s41592-026-03316-2",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "驅動深層多模態成像與多重生物感測的現代基因近紅外光探針"
+    },
+    {
+      "id": "10.1038/s41588-026-02852-z",
+      "title": "Global population diversity improves facial image analysis in rare diseases",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02852-z",
+      "doi": "10.1038/s41588-026-02852-z",
+      "sourceId": "nature-genetics",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "全球族群多樣性有助於改善罕見疾病的面部影像分析"
+    },
+    {
+      "id": "10.1038/s41588-026-02878-3",
+      "title": "Polygenic risk for schizophrenia is associated with alternative polyadenylation as a molecular mechanism contributing to synaptic impairment",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02878-3",
+      "doi": "10.1038/s41588-026-02878-3",
+      "abstract": "Abstract Schizophrenia (SCZ) is highly heritable, yet how dispersed polygenic risk converges on molecular mechanisms that alter neuronal function remains unclear. Here we performed multiomic profiling of induced pluripotent, stem-cell-derived, cortical glutamatergic neurons from individuals with SCZ, bipolar disorder, major depressive disorder and controls. Although diagnosis and polygenic risk showed limited global convergence across most molecular modalities, alternative polyadenylation (APA) of 3ʹ-untranslated regions emerged as a SCZ-associated and genetic risk-associated signature enriched in synaptic genes, including GRIA1 . Altered APA was linked to dysregulated RNA-binding proteins, including the SCZ risk gene PTBP2 . RNA-binding protein perturbation recapitulated subsets of SCZ-associated APA, whereas PTBP2 directly bound APA-regulated synaptic transcripts and modulated synaptic and network phenotypes. Consistently, targeted manipulation of GRIA1 APA altered neuronal network dynamics. These findings identify APA as a post-transcriptional regulatory layer associated with polygenic risk and synaptic neuronal phenotypes in SCZ.",
+      "sourceId": "nature-genetics",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "思覺失調症的多基因風險與替代性多聚腺苷酸化相關，為突觸受損提供分子機制",
+      "summaryZh": "本研究對思覺失調症、雙極性疾患、重度憂鬱症患者及對照組的誘導性多能幹細胞衍生皮質麩胺酸能神經元進行多體學分析。結果顯示，3'非轉譯區的替代性 polyadenylation (APA) 是與思覺失調症及基因風險相關的特徵，並富含於 GRIA1 等突觸基因中。經研究發現，改變的 APA 與失調的 RNA 結合蛋白（包含思覺失調症風險基因 PTBP2）有關，而 PTBP2 會直接結合受 APA 調控的突觸轉錄本並調節神經元網路表型。這些發現指出了 APA 作為思覺失調症中與多基因風險和突觸神經元表型相關的轉錄後調控層次。",
+      "topicTags": [
+        "schizophrenia",
+        "genetics",
+        "synapse",
+        "neuroscience"
+      ]
+    },
+    {
+      "id": "10.1038/s41556-026-02116-2",
+      "title": "Non-canonical cytokinesis is driven by nematic-flow-mediated mechanical uncoupling and adhesion-based invagination",
+      "journal": "Nature Cell Biology",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41556-026-02116-2",
+      "doi": "10.1038/s41556-026-02116-2",
+      "abstract": "Abstract Cleavage—the series of rapid cell divisions that follow fertilization—marks the onset of metazoan development and represents a deeply conserved evolutionary process. Across animals, two principal modes exist: complete (holoblastic) and incomplete (meroblastic) cleavage. Although holoblastic cleavage resembles conventional cytokinesis both in vitro and in vivo, the mechanisms underlying meroblastic cleavage have remained poorly understood. Using zebrafish embryos as a model, we show that meroblastic cleavage proceeds through a distinct two-step mechanism. The process begins with the assembly and contraction of a large, arc-shaped actomyosin cable. However, this contractile event alone is insufficient to complete division. A second phase, driven by cadherin-mediated membrane adhesion, is required to invaginate the furrow ridge. Strikingly, this transition depends on mechanical uncoupling of the contractile cable from the surrounding cortex. Here we demonstrate that such uncoupling arises from an active nematic instability, which both enhances contractility along the cable and generates actin depletion zones that relieve lateral connections. Together, these findings reveal that meroblastic cleavage is governed not by a single actomyosin-based event but by a sequential interplay between cytoskeletal contraction and cadherin-dependent adhesion, highlighting a mechanism fundamentally distinct from conventional cytokinesis.",
+      "sourceId": "nature-cell-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "development",
+        "evolution"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "由向列流介導之機械解偶聯與基於黏附的內陷所驅動之非典型胞質分裂",
+      "summaryZh": "本研究利用斑馬魚胚胎作為模型，探討多細胞動物發育中卵裂模式之一的平割卵裂（meroblastic cleavage）機制。研究顯示，平割卵裂是透過一個獨特的兩階段機制進行，首先是大型弧形肌動球蛋白索的組裝與收縮，隨後則需要依賴鈣黏素（cadherin）的膜黏附來使溝脊內陷。此轉變取決於收縮索與周圍皮質之間的機械解偶聯，而此解偶聯源自於主動向列不穩定性，能增強收縮索沿線的收縮力並產生肌動蛋白耗竭區以解除側向連接。這些發現揭示了平割卵裂是由細胞骨架收縮與鈣黏素依賴性黏附之間的依序交互作用所調控，突顯出與傳統胞質分裂截然不同的機制。",
+      "topicTags": [
+        "cell-biology",
+        "cytokinesis",
+        "cytoskeleton",
+        "embryo-development"
+      ]
+    },
+    {
+      "id": "10.1038/s41593-026-02532-5",
+      "title": "Schwann cell PIEZO1 mediates pain from tumor perineural invasion through neuronal FGF receptor signaling",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02532-5",
+      "doi": "10.1038/s41593-026-02532-5",
+      "abstract": "Abstract Pain associated with perineural invasion (PNI) is a major complication of pancreatic ductal adenocarcinoma (PDAC), yet the underlying cellular contributions remain poorly defined. Using a mouse model of PNI induced by intraneural PDAC cell injection, we show that Schwann cell membrane stretching triggers mechanical allodynia through PIEZO1 activation. PIEZO1 activation in mouse and human Schwann cells elicits intracellular calcium influx, while selective PIEZO1 silencing and genetic deletion prevent allodynia. RNA sequencing revealed that PIEZO1 activation induces fibroblast growth factor 9 (FGF9) upregulation. In human pancreatic cancer samples, FGF9 levels are higher in invaded nerves compared to non-invaded nerves, and tumor FGF9 expression correlates with pain intensity. Transcriptomic analysis of sensory neurons further indicated that FGF9–FGF receptor signaling induces carbonic anhydrase upregulation, disrupting pH homeostasis and promoting proton-dependent neuronal hyperexcitability through transient receptor potential vanilloid 1 and acid-sensing ion channels to signal pain. These findings identify a Schwann cell–sensory neuron axis driving PNI-associated pain and highlight PIEZO1–FGF9 signaling as a potential therapeutic target in PDAC.",
+      "sourceId": "nature-neuroscience",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "cancer"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "許旺細胞 PIEZO1 透過神經元 FGF 受體訊息傳遞介導腫瘤神經周圍侵犯引起的疼痛",
+      "summaryZh": "本研究利用胰臟導管腺癌神經周圍侵犯的小鼠模型，探討神經周圍侵犯相關疼痛的細胞機制。研究顯示，許旺細胞膜的機械拉伸會透過 PIEZO1 活化引發機械性痛覺過敏，而 PIEZO1 的活化會進一步促使成纖維細胞生長因子 9（FGF9）表現上升。轉錄體分析進一步指出，FGF9 與 FGF 受體訊息傳遞會誘導碳酸酐酶上調，破壞 pH 恆定並促進質子依賴的神經元過度興奮以傳遞疼痛。這些發現確立了驅動神經周圍侵犯相關疼痛的許旺細胞與感覺神經元軸線，並指出 PIEZO1–FGF9 訊息傳遞可作為潛在的治療標靶。",
+      "topicTags": [
+        "neuroscience",
+        "pain",
+        "cancer"
+      ]
+    },
+    {
+      "id": "10.1371/journal.pbio.3004165",
+      "title": "Transcriptome-wide profiling reveals rare pseudouridylation of mammalian microRNAs",
+      "journal": "PLOS Biology",
+      "publishedDate": "2026-12-21T14:00:00.000Z",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004165",
+      "doi": "10.1371/journal.pbio.3004165",
+      "abstract": "Pseudouridine (Ψ) is an important post-transcriptional modification of many noncoding RNAs that is under-characterized in small RNA populations (<30 nt) like tRNA fragments (tRFs) and microRNA (miRNA) due to historical limitations in pseudouridine mapping methods. Ψ modification stabilizes RNA duplex structures and could therefore play an important role in target binding and repression of short regulatory RNAs. To investigate the extent to which mammalian miRNAs are modified with Ψ, we profiled the modification landscape of short (<30 nt) RNA in human cells and mouse tissues using bisulfite sequencing. Our approach was powered to detect small RNA pseudouridylation based on robust detection of expected Ψ positions in tRNA fragments (tRFs), some of which show tissue-specific patterns of modification. In contrast with tRFs, we find that miRNA pseudouridylation is exceedingly rare, with a single modified miRNA (miR-3068-5p) identified in mouse tissues. Pseudouridylated miR-3068-5p differentially repressed predicted miRNA targets with less stable miRNA:mRNA pairing modes. This study fills a long-standing gap in transcriptome-wide Ψ profiling and reveals a new potential function for Ψ as a modulator of the activity of small regulatory RNAs.",
+      "sourceId": "plos-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "轉錄體範圍分析揭示哺乳動物微小核糖核酸中罕見的假尿苷酸化",
+      "summaryZh": "本研究利用亞硫酸鹽定序技術，探討了人類細胞與小鼠組織中小於 30 個核苷酸的短片段 RNA 之假尿苷酸化（Ψ）修飾情形。研究結果顯示，tRNA 片段（tRFs）中可偵測到預期的假尿苷位置，且部分展現出組織特異性修飾模式，相較之下，微小核糖核酸（miRNA）的假尿苷酸化極為罕見，僅在小鼠組織中辨識出一個經修飾的 miR-3068-5p。被假尿苷酸化的 miR-3068-5p 會對具有較不穩定 miRNA:mRNA 配對模式的預測 miRNA 標的產生差異性抑制。這項研究填補了轉錄體範圍 Ψ 分析的長期空白，並揭示了 Ψ 作為小型調節 RNA 活性調節因子的新潛在功能。",
+      "topicTags": [
+        "transcriptome",
+        "microrna",
+        "rna-modification",
+        "pseudouridine",
+        "mammalian"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.12.773614",
+      "title": "Evidence-based reconstruction of cells and tissue domains from Visium HD resolves a tumour-specific signalling niche",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-21",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.773614v1",
+      "doi": "10.64898/2026.12.12.773614",
+      "abstract": "Background. Visium HD measures expression in 2 m bins, but cells rebuilt from them capture only a few hundred genes. How to rebuild and pool cells before inferring transcription factor (TF) activity, tissue domains or cell-cell communication is usually left to untested defaults. Methods. We developed hdbench, an open framework for whole Visium HD slides. It rebuilds cells from bins and pools them into spatial or expression-aware (SuperSpot) metaspots. It then scores each configuration against orthogonal references: pathology, immunofluorescence, CODEX and 7,052 hand-drawn nuclei. Read thinning isolates the effect of sequencing depth, and spatial-block bootstrap and permutation tests measure uncertainty. The benchmark spans five slides from three tissues and two laboratories, with a matched normal colon as control. Results. Pooling improved tissue-region prediction on every slide (+3 to +9 percentage points (pp) of balanced accuracy) and agreement with protein (PAX5-CD20, {rho} 0.35 to 0.43; CDX2-pan-cytokeratin, {rho} 0.43 to 0.55). Its cost in cell-type resolution scaled with depth: read thinning roughly halved the cost of {gamma} = 5 pooling (-8.6 to -3.7 pp in P5; -5.9 to -3.0 pp in P2). Expression-aware metaspots beat spatial pooling in 35 of 36 colorectal comparisons and raised BANKSY agreement with the pathologist from an NMI (normalised mutual information) of 0.63 to 0.76. For cell reconstruction, a StarDist threshold of 0.1-0.3 matched hand-drawn nuclei better than the Bin2cell default (F1 0.61 vs 0.49), and expanding StarDist nuclei by 4 m gave the most informative cells. Using a matched normal colon as control, hdbench resolved a tumour-specific SPP1[-&gt;]CD44 signal at the tumour edge (permutation p [&le;] 0.04). Conclusions. hdbench turns Visium HD processing choices into reference-backed decisions: expression-aware metaspots with pooling matched to sequencing depth, a StarDist threshold of 0.1-0.3 and 4 m nuclear expansion give the most faithful cells, domains and signalling maps, and new methods can be tested against the same references.",
+      "authors": [
+        "Islam, S."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "Visium"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "基於證據的 Visium HD 細胞與組織域重建，解析腫瘤特異性信號微環境",
+      "summaryZh": "研究者開發 hdbench，一個用於完整 Visium HD 切片的開放框架。該框架能將切片重建為細胞並依空間或基因表達特徵（SuperSpot）合併為超級斑點，然後透過病理、免疫螢光、CODEX 以及 7,052 個手繪核對每一種配置的結果。研究發現，合併細胞可在每張切片上提升組織區域預測的準確度（平衡準確度 +3 到 +9 個百分點），並顯著改善與蛋白標記物的相關性。使用匹配的正常結腸作為對照，hdbench 在腫瘤邊緣解析出 SPP1 到 CD44 的腫瘤特異性信號。此外，Expression-aware metaspots 在 35 例結腸癌比較中優於空間合併，並將與病理醫生的協議從正規化互信息 0.63 提升至 0.76。",
+      "topicTags": [
+        "spatial-transcriptomics",
+        "cell-reconstruction",
+        "tumour-microenvironment",
+        "bioinformatics",
+        "benchmarking"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.13.773641",
+      "title": "SenSeeQ reveals the heterogeneity of cellular senescence via cell-type-specific machine learning",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-21",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.13.773641v1",
+      "doi": "10.64898/2026.12.13.773641",
+      "abstract": "Cellular senescence contributes to aging and age-related disease, supports tissue regeneration, and suppresses tumorigenesis. However, accurate identification of senescent cells in complex tissues remains challenging due to the heterogeneity of their molecular signatures. Existing approaches often rely on predefined senescence-associated gene signatures, limiting their ability to capture context-dependent senescence states. Here, we introduce SenSeeQ, a machine learning-based computational framework for identifying and characterizing cell-type-specific senescence signatures in single-cell and single-nucleus RNA sequencing datasets. SenSeeQ integrates biologically informed senescence scoring with support vector machine-based feature selection and classification to derive predictive molecular signatures within individual cell populations. Applying SenSeeQ to human lung and brain transcriptomic datasets reveal substantial heterogeneity of senescence-associated transcriptional signatures, with limited overlap in predictive features across cell types. Our analyses identify cell types that contribute to the senescence-associated cellular burden in lung diseases and in Alzheimer's disease in humans and in mouse models. Together, our findings reveal the cell-type-dependent nature of senotypes and demonstrate the potential of SenSeeQ to dissect the molecular heterogeneity of cellular senescence across tissues and disease contexts.",
+      "authors": [
+        "Krizhanovsky, V.",
+        "Akiva, H."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "single-nucleus"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "SenSeeQ透過細胞類型特異性機器學習揭示細胞衰老的異質性"
+    },
+    {
+      "id": "10.64898/2026.12.13.773636",
+      "title": "Uncertainty-calibrated single-cell surface proteomics prevents false discoveries and uncovers post-transcriptional uncoupling",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-21",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.13.773636v1",
+      "doi": "10.64898/2026.12.13.773636",
+      "abstract": "Cell-surface proteins govern immune recognition, tissue compartmentalization, and checkpoint signaling, yet most single-cell and spatial atlases profile only RNA. Deploying foundation models across tissues exposes three failures: pretrained translators collapse across platforms, frozen embeddings trail local regressions, and uncertified predictions inflate differential-protein false-discovery rates to 19%-35%. We introduce Simplex-Conformal ({Delta}-Conformal) calibration, a model-agnostic framework uniting an ambient-dimension-free minimax risk bound over per-antibody convex combinations with shift-adaptive conformal risk control. Across eight human cohorts (428,091 cells and pixels) and nine foundation models spanning four paradigms, simplex calibration improves 92.2% of transfers and cuts affine-aligned translator error by up to 61%. Under transcript sparsity, unlabeled manifold denoising captures nearly all cognate zero-shot signal, paired cis-chromatin buffers dropout, and protein-sequence attention adds only a modest cognate-absent floor. Under tissue, activation, and cross-site shifts, zero-label likelihood-ratio reweighting separates repairable covariate shift from staining drift, closed by ten target anchors or online updates without refitting. Across 3,736 human CRISPR perturbations, all architectures hit a shared biological ceiling, enabling conformal residuals (3.3-5.1x PR-AUC over single-gene RNA-ADT comparisons) to isolate CMTM6, IL2RA, and MED12 uncoupling while regime-matched gating suppresses false discoveries.",
+      "authors": [
+        "Jia, X."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "CRISPR"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": false,
+      "titleZh": "具備不確定性校準的單細胞表面蛋白質體學可防止錯誤發現並揭示轉錄後解偶聯"
+    },
+    {
+      "id": "10.1038/s41467-026-80658-7",
+      "title": "OnSight Pathology as a real time platform agnostic computational pathology companion for histopathology",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80658-7",
+      "doi": "10.1038/s41467-026-80658-7",
+      "abstract": "Artificial intelligence (AI) has shown promise in enhancing histological analysis; however, limitations such as accessibility act as a barrier to real-world deployment of such models. Here, the authors show that their open and freely downloadable software “OnSight Pathology” can use customized continuous screen capture from a personal computer’s display to provide real-time AI inferences as users review whole slide images for cancer diagnosis and classification.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [
+        "cancer"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "OnSight Pathology：作為實時、平台無關之運算病理學輔助工具的組織病理學平台",
+      "summaryZh": "本研究指出人工智慧在增強組織學分析方面展現出潛力，然而如可近性等限制成為此類模型實際部署的障礙。為此，作者展示了一款開源且可自由下載的「OnSight Pathology」軟體，能夠利用個人電腦顯示器的自定義連續螢幕擷取功能，在使用者檢視全玻片影像進行癌症診斷與分類時，提供實時的人工智慧推論。這項軟體有助於克服實際部署的障礙，並提升實時分析的便利性。",
+      "topicTags": [
+        "computational-pathology",
+        "artificial-intelligence",
+        "histopathology",
+        "cancer-diagnosis"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80578-6",
+      "title": "Differentially evolved sesquiterpene synthases contribute to natural variation of dendrobine accumulation in Dendrobium plants",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80578-6",
+      "doi": "10.1038/s41467-026-80578-6",
+      "abstract": "This study identifies committed (+)-copaborneol synthases for dendrobine biosynthesis in Dendrobium and elucidates the catalytic mechanism and evolution. Microbial production enables evaluation of lifespan-extending and lipid-reducing effects of (+)-copaborneol.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [
+        "evolution"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "不同演化的單萜合酶促成鐵皮蘭二烯生物累積的自然變異",
+      "summaryZh": "研究人員在鐵皮蘭中識別出負責 (+)-二烯戊烯醇合酶，這是二烯生物合成的關鍵酵素。研究闡明了該酵素的催化機制與演化路徑，並利用微生物生產系統驗證了 (+)-二烯戊烯醇對壽命延長與脂質降低的效果。",
+      "topicTags": [
+        "plant-biosynthesis",
+        "natural-variation",
+        "metabolic-engineering"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80458-z",
+      "title": "Super-lubrication suppresses interfacial friction-induced Piezo1-mediated cell apoptosis to promote cartilage repair",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-21T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80458-z",
+      "doi": "10.1038/s41467-026-80458-z",
+      "abstract": "Friction can damage cells involved in cartilage repair. Here, the authors show that friction triggers Piezo1-dependent death of mesenchymal stromal cells in vitro, while a lubricating hydrogel protects these cells and improves cartilage repair in rabbits and non-human primates.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "超潤滑抑制介面摩擦誘發的 Piezo1 調控細胞凋亡以促進軟骨修復",
+      "summaryZh": "本研究探討了摩擦對參與軟骨修復細胞的損害，並指出摩擦會在體外觸發間葉幹細胞（mesenchymal stromal cells）發生依賴 Piezo1 的細胞死亡。研究顯示，潤滑水凝膠能保護這些細胞，並改善兔子與非人類靈長類動物的軟骨修復。這項成果對於理解摩擦力在細胞損傷中的角色以及改善軟骨修復策略具有重要意義。",
+      "topicTags": [
+        "cartilage-repair",
+        "biomaterials",
+        "cell-biology",
+        "mechanotransduction"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 50,
+      "passedByScope": 16,
+      "llmClassified": 34,
+      "llmYes": 24,
+      "llmNotSure": 1,
+      "llmNo": 9,
+      "keywordFallbackClassified": 0,
+      "keywordFallbackYes": 0,
+      "keywordFallbackNo": 0,
+      "included": 41,
+      "excluded": 9,
+      "llmPrimaryClassified": 32,
+      "llmFallbackClassified": 2
+    },
+    "model": {
+      "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "observed": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "fallbackReasons": {
+        "parse_or_other": 1
+      },
+      "primarySucceeded": 32,
+      "keywordFallback": 0,
+      "fallback": {
+        "requested": "gemini-3.5-flash-lite",
+        "observed": [
+          "gemini-3.5-flash-lite"
+        ],
+        "succeeded": 2
+      }
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 8,
+      "fallbackSucceeded": 0,
+      "keywordFallback": 8,
+      "threshold": 0.75,
+      "llmClassified": 16,
+      "llmTagged": 8,
+      "llmLineA": 1,
+      "llmLineB": 7,
+      "fallback": 8,
+      "fallbackLineA": 0,
+      "fallbackLineB": 8,
+      "failures": 8
+    },
+    "selection": {
+      "total": 19,
+      "candidates": 19,
+      "featured": 12,
+      "overflow": 7,
+      "lineA": 1,
+      "lineB": 15,
+      "preprint": 3,
+      "skip": 0,
+      "featuredLineA": 0,
+      "featuredLineB": 11,
+      "featuredPreprint": 1,
+      "overflowLineA": 1,
+      "overflowLineB": 4,
+      "overflowPreprint": 2
+    },
+    "summarize": {
+      "requested": 12,
+      "llmSummarized": 12,
+      "primarySucceeded": 9,
+      "fallbackSucceeded": 3,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 7,
+      "llmTranslated": 7,
+      "primarySucceeded": 7,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "observed": [
+          "nvidia/nemotron-3.5-lightning-30b-a3b"
+        ],
+        "fallbackReasons": {
+          "parse_or_other": 1
+        },
+        "primarySucceeded": 8,
+        "keywordFallback": 8,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "succeeded": 0
+        },
+        "llmTagged": 8
+      },
+      "summarize": {
+        "requested": 12,
+        "failed": 0,
+        "primary": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "fallbackReasons": {
+            "provider_error": 3
+          },
+          "succeeded": 9
+        },
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "observed": [
+            "nvidia/nemotron-3.5-lightning-30b-a3b"
+          ],
+          "succeeded": 3
+        }
+      },
+      "translate": {
+        "requested": 7,
+        "succeeded": 7,
+        "failed": 0,
+        "model": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ]
+        },
+        "primarySucceeded": 7,
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "succeeded": 0
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04166-w",
+        "title": "Rest Ye Merry, Scientists: a song for this year's science news",
+        "journal": "Nature",
+        "publishedDate": "2026-12-21T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04166-w",
+        "doi": "10.1038/d41586-026-04166-w",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04133-5",
+        "title": "US NSF pushes for fast-track PhDs for science students",
+        "journal": "Nature",
+        "publishedDate": "2026-12-21T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04133-5",
+        "doi": "10.1038/d41586-026-04133-5",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03968-2",
+        "title": "How to spot the career wins sitting in your inbox",
+        "journal": "Nature",
+        "publishedDate": "2026-12-21T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03968-2",
+        "doi": "10.1038/d41586-026-03968-2",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04045-4",
+        "title": "Artifical general intelligence is coming: taming it will require democratic reforms",
+        "journal": "Nature",
+        "publishedDate": "2026-12-21T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04045-4",
+        "doi": "10.1038/d41586-026-04045-4",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03477-2",
+        "title": "Microbe mug shots: what drawing cartoons taught me about communicating science",
+        "journal": "Nature",
+        "publishedDate": "2026-12-21T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03477-2",
+        "doi": "10.1038/d41586-026-03477-2",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04164-y",
+        "title": "100 Years of Attenborough: a festive song by Nature",
+        "journal": "Nature",
+        "publishedDate": "2026-12-19T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04164-y",
+        "doi": "10.1038/d41586-026-04164-y",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04073-0",
+        "title": "The setbacks that catapulted these 14 scientists to career success",
+        "journal": "Nature",
+        "publishedDate": "2026-12-18T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04073-0",
+        "doi": "10.1038/d41586-026-04073-0",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80780-6",
+        "title": "Spatiotemporal programming for sustainable urea electrosynthesis via electrochemical carbon capture",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-21T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80780-6",
+        "doi": "10.1038/s41467-026-80780-6",
+        "abstract": "Electrocatalytic coupling of carbon dioxide and nitrate offers a sustainable route to urea synthesis. Here, the authors report a pulsed electrochemical carbon capture strategy to enrich carbon dioxide near active sites and coordinate reactive intermediate generation for urea synthesis.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80790-4",
+        "title": "Solar-driven arene cleavage with CO2 consumption for wastewater treatment",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-21T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80790-4",
+        "doi": "10.1038/s41467-026-80790-4",
+        "abstract": "A solar-driven process converts aromatics into syngas while consuming CO2. Under natural light, the catalyst, iron–indium sulfide on titanium dioxide, removed over 93% of aromatics in wastewater, enabling sustainable waste treatment.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    }
+  ]
+}
