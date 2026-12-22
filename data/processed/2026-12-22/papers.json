@@ -1,0 +1,861 @@
+{
+  "furtherReadingCapped": [],
+  "reportDate": "2026-12-22",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 22,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-10"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 75,
+        "rawItemCount": 75,
+        "missingDateCount": 0,
+        "reportDateItemCount": 7,
+        "onReportDateCount": 7,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 9,
+        "rawItemCount": 26,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 3,
+        "onReportDateCount": 3,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-genetics did not return XML"
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 1,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-biotechnology did not return XML"
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 3,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-21"
+      }
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 1,
+        "onReportDateCount": 1,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-immunology did not return XML"
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-microbiology did not return XML"
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 90,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 53,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-15"
+      }
+    },
+    {
+      "sourceId": "elife",
+      "sourceName": "eLife",
+      "status": "not-attempted",
+      "reason": "not-collected"
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "The operation was aborted due to timeout"
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 8,
+        "onReportDateCount": 8,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 26,
+        "missingDateCount": 0,
+        "reportDateItemCount": 26,
+        "onReportDateCount": 3,
+        "latestItemDate": "2026-12-22"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-22T17:38:30.842Z",
+  "papers": [
+    {
+      "id": "10.1038/s41592-026-03363-9",
+      "title": "mTRACE: modification-enabled tracking of RNA-associated cellular events",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-22T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03363-9",
+      "doi": "10.1038/s41592-026-03363-9",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "mTRACE：支援修飾功能的 RNA 相關細胞事件追蹤技術"
+    },
+    {
+      "id": "10.1038/s41592-026-03283-8",
+      "title": "Cellpose4: improved generalization for biological segmentation",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-22T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03283-8",
+      "doi": "10.1038/s41592-026-03283-8",
+      "abstract": "Abstract Modern algorithms for biological segmentation perform well on images that are similar to their training set. For practical deployment in novel experimental conditions, it is useful to create models that generalize broadly to unseen image categories. Here, to obtain improved generalization, we adapted the pretrained transformer backbone of two foundation models (Segment Anything Model v1 and DINO v3) to the Cellpose framework. The resulting models substantially outperform interhuman agreement. The models are also robust to channel shuffling, cell size, contrast inversions, shot noise, undersampling, isotropic blur and anisotropic blur. The new models can be readily adopted into the Cellpose ecosystem, which includes fine-tuning, human-in-the-loop training, image restoration and three-dimensional segmentation approaches.",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "Cellpose4：改善生物影像分割的廣義性",
+      "summaryZh": "研究人員將 Segment Anything Model v1 與 DINO v3 的預訓練 transformer 結構改良至 Cellpose 框架，以提升在新實驗條件下的廣義性。改良後的模型在廣泛的影像變異情境下（包括通道重排、細胞大小、對比度倒置、噪聲、下採樣、模糊等）均優於人類間一致性，並可直接應用於 Cellpose 生態系統中的微調、人工介入訓練、影像修復與三維分割等功能。",
+      "topicTags": [
+        "image-segmentation",
+        "foundation-model",
+        "biology",
+        "generalization",
+        "cellpose"
+      ]
+    },
+    {
+      "id": "10.1038/s41592-026-03256-x",
+      "title": "Evaluating variant effect prediction across viruses",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-22T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03256-x",
+      "doi": "10.1038/s41592-026-03256-x",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "評估跨病毒的變異效應預測"
+    },
+    {
+      "id": "10.1038/s41559-026-03272-2",
+      "title": "A renewable energy transition that protects biodiversity is feasible and affordable",
+      "journal": "Nature Ecology & Evolution",
+      "publishedDate": "2026-12-22T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41559-026-03272-2",
+      "doi": "10.1038/s41559-026-03272-2",
+      "abstract": "We mapped and costed future renewable energy systems that placed wind, solar and transmission projects in lower biodiversity risk areas in Queensland. Strategically avoiding biodiversity impacts on 30% of the state would preserve about 91% of the distributions of threatened species, meet national clean energy targets and marginally increase residential electricity bills in 2050.",
+      "sourceId": "nature-ecology-evolution",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "兼顧生物多樣性保護的可再生能源轉型具可行性且負擔得起",
+      "summaryZh": "本研究繪製並估算未來再生能源系統的地圖與成本，將風力、太陽能與輸電專案設置於昆士蘭省中生物多樣性風險較低的區域。策略性地避開該省 30% 面積的生物多樣性衝擊，將能保護約 91% 受脅物種的分佈、達成國家清潔能源目標，並在 2050 年僅微幅增加住宅電費。這項研究展示了在保護生物多樣性的同時推動可再生能源轉型的可行性。",
+      "topicTags": [
+        "renewable-energy",
+        "biodiversity",
+        "conservation",
+        "energy-transition"
+      ]
+    },
+    {
+      "id": "10.1038/s41593-026-02533-4",
+      "title": "Schwann cells convert mechanical stress from nerve-invading cancer into pain",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-22T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02533-4",
+      "doi": "10.1038/s41593-026-02533-4",
+      "abstract": "Invasion of peripheral nerves by pancreatic cancer cells exerts mechanical stress on Schwann cells, triggering the activation of the mechanosensitive channel PIEZO1 and transcriptional reprogramming in mice. The resulting upregulation of Fgf9 promotes paracrine signaling to primary sensory neurons that increases their excitability, contributing to the development and maintenance of chronic pain.",
+      "sourceId": "nature-neuroscience",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "cancer",
+        "development"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "許旺細胞將神經侵入性癌症帶來的機械壓力轉化為疼痛",
+      "summaryZh": "本研究指出，胰臟癌細胞侵入周邊神經會對許旺細胞（Schwann cells）施加機械壓力，並在小鼠中觸發機械敏感通道 PIEZO1 的活化與轉錄重編程。隨之而來的 Fgf9 上調會促進對初級感覺神經元的旁分泌訊號傳遞，進而增加其興奮性並促成慢性疼痛的發展與維持。這項發現揭示了神經侵入性癌症導致疼痛的潛在機制。",
+      "topicTags": [
+        "cancer",
+        "neuroscience",
+        "pain",
+        "mechanotransduction"
+      ]
+    },
+    {
+      "id": "10.64898/2026.04.02.716219",
+      "title": "sctrial: Design-Aware Participant-Level Inference for Longitudinal Single-Cell Studies",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.04.02.716219v2",
+      "doi": "10.64898/2026.04.02.716219",
+      "abstract": "Background Longitudinal single-cell studies seek to determine how molecular programs change within participants and whether those changes differ between treatment or response groups. Unequal cell yields, repeated sampling, and heterogeneous responses make the choice of contrast and participant weighting central to interpretation. These studies require a framework that connects the clinical question to the quantity estimated, its uncertainty, and the participants supporting the result. Results We present sctrial, an open-source Python framework that maps longitudinal, paired, and cross-sectional study designs to participant-level estimands. Integrated with AnnData and scverse, sctrial combines difference-in-differences, within-participant changes, standardized between-group comparisons, and response-stratified contrasts with wild cluster bootstrap inference, participant-level permutation testing, influence diagnostics, individual trajectories, and pathway analysis matched to the original contrast. We evaluated sctrial across 93 hierarchical simulation scenarios comprising 32.0 million method-gene results, varying participant numbers, signal architecture, effect magnitude, cell yield, missing visits, arm imbalance, and effect heterogeneity. Its change-score implementation maintained global-null Type I error rates of 4.5-5.5%, with detection power comparable to calibrated pseudobulk methods. At 2,000 tested genes, this implementation completed analysis in 1.83 seconds, 5.8-fold faster than limma-voom and more than 70-fold faster than dreamlet and NEBULA on the benchmark hardware. We applied sctrial to six clinical datasets spanning triple-negative breast cancer chemoimmunotherapy, melanoma immunotherapy, COVID-19 severity, BNT162b2 vaccination, acute myeloid leukemia chemotherapy, and chimeric antigen receptor T cell therapy. Across the clinical applications, sctrial linked group-level estimates to individual trajectories, participant influence, and contrast-specific pathway enrichment. Conclusions sctrial provides a unified framework for estimating and interrogating molecular changes across clinical study designs. It connects treatment-arm comparisons, response-associated trajectories, and disease-severity differences to explicit estimands and participant-level evidence, supporting reproducible interpretation of clinical single-cell studies. Software, documentation, and tutorials are available at https://www.omar-lab.com/sctrial/.",
+      "authors": [
+        "Vasanthakumari, P.",
+        "Valencia, I.",
+        "Aghmiouni, M. R.",
+        "Magana, B.",
+        "Osrodek, M.",
+        "Le, A.",
+        "Coleman, K.",
+        "Omar, M. N."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "sctrial：縱向單細胞研究的設計感知參與者層級推斷",
+      "summaryZh": "本研究推出了 sctrial，這是一個開源 Python 框架，旨在將縱向、配對及橫斷面研究設計對應至參與者層級的估計目標。此框架整合了 AnnData 與 scverse，結合了多種對比方法與群集拔靴法推斷、參與者層級置換檢定及影響診斷等功能。評估結果顯示，其變更分數實作維持了良好的型一錯誤率，且檢定效力與校準過的偽群集方法相當，同時展現出顯著較快的執行速度。作者將 sctrial 應用於涵蓋多種癌症、免疫療法、疫苗接種及感染症的六個臨床資料集，成功將群體層級的估計值連結至個別軌跡與參與者影響。",
+      "topicTags": [
+        "single-cell",
+        "computational-biology",
+        "longitudinal-studies",
+        "python"
+      ]
+    },
+    {
+      "id": "10.64898/2026.05.18.725966",
+      "title": "A harmonized single-cell RNA-seq atlas of human localized and metastatic prostate cancers and benign tissues",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.05.18.725966v2",
+      "doi": "10.64898/2026.05.18.725966",
+      "abstract": "Combining publicly available single-cell RNA sequencing (scRNA-seq) datasets from independent studies increases the number of samples and allows cross-study comparisons. Here we present a harmonized scRNA-seq atlas of the human prostate assembled from 17 studies. It comprises 163 samples from 105 donors, spanning normal, benign and hyperplastic tissue as well as primary cancer and metastatic castration-resistant cancer. Raw reads (FASTQ or binary alignment map (BAM) files) were uniformly reprocessed to reduce technical variability. Sample metadata were curated into a unified schema of donor identity, tissue site, disease state and histologic grade. The atlas contains 740,975 cells after quality control and annotation. Per-sample clusters were assigned to 18 harmonized cell types by correlating their pseudobulks with reference profiles and by marker review. The processed expression matrices, standardized metadata and main processing code are publicly available for reanalysis and for studying heterogeneity across prostate disease states.",
+      "authors": [
+        "Cho, H.",
+        "Zhang, Y.",
+        "Zhou, J.",
+        "Daggar, A.",
+        "Kang, S.",
+        "Mannan, R.",
+        "Cao, X.",
+        "Graham, M. K.",
+        "Wang, R.",
+        "De Marzo, A. M.",
+        "Yegnasubramanian, S.",
+        "Dhanasekaran, S. M.",
+        "Chinnaiyan, A. M."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "scRNA-seq",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "人類侷限性與轉移性攝護腺癌及良性組織之一致性單細胞RNA定序圖譜",
+      "summaryZh": "本研究結合了來自 17 項獨立研究的公開單細胞 RNA 定序（scRNA-seq）資料集，建構出涵蓋 105 位捐贈者共 163 個樣本的人類攝護腺一致性圖譜。研究團隊將原始讀段進行一致化重新處理以降低技術變異，並將樣本後設資料（metadata）整理成統一格式，最終包含經品質控制與註釋的 740,975 個細胞。透過參考資料比對與標記審查，每個樣本的分群被歸納為 18 種一致性細胞類型。處理後的表達矩陣、標準化後設資料與主要處理程式碼皆已公開，可供重新分析及研究攝護腺疾病狀態間的異質性。",
+      "topicTags": [
+        "single-cell",
+        "rna-seq",
+        "prostate-cancer",
+        "atlas",
+        "genomics"
+      ]
+    },
+    {
+      "id": "10.64898/2026.02.25.708020",
+      "title": "Notch-driven asymmetry dictates hair cell behavior via a fate-specific kinase",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-22",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.02.25.708020v3",
+      "doi": "10.64898/2026.02.25.708020",
+      "abstract": "The mechanisms that convert cell fate decisions into directed cell behaviors remain poorly understood. In the zebrafish lateral line, progenitor cells produce two daughter sensory hair cells of distinct molecular identities through Notch-mediated symmetry-breaking. These sister cells then undergo coordinated movements that robustly position them relative to one another. Here, using 4D image analysis, we show that the direction of each cell's movement is transcriptionally determined by Notch. Using single-cell RNA sequencing, we identify fate-dependent transcriptional programs. We show that the differentially expressed kinase stk32a is required for proper cell-pair movements and subsequent specific polarization of the hair bundle, the cell's mechanosensory apparatus. Together, these findings link a binary fate decision to the directed movements and hair-bundle polarization that shape a sensory epithelium.",
+      "authors": [
+        "Atlas, E.",
+        "Reagor, C. C.",
+        "Frost, B.",
+        "Krishnakumar, S.",
+        "Hudspeth, A. J.",
+        "Jacobo, A."
+      ],
+      "articleType": "developmental biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "Notch 驅動的不對稱性透過命運特異性激酶決定毛細胞行為",
+      "summaryZh": "本研究探討了細胞命運決定如何轉化為定向細胞行為。在斑馬魚側線中，祖細胞透過 Notch 媒介的對稱破裂產生兩種具有不同分子特徵的子代感覺毛細胞，隨後這些姊妹細胞會進行協調運動以定位彼此。利用 4D 影像分析與單細胞 RNA 定序，研究顯示每個細胞的運動方向是由 Notch 進行轉錄決定，並識別出命運依賴的轉錄程式。結果表明，差異表現的激酶 stk32a 對於正確的細胞對運動以及毛束（細胞的機械感覺器官）的特定極化是必需的。",
+      "topicTags": [
+        "notch",
+        "hair-cell",
+        "single-cell-rna-seq",
+        "zebrafish",
+        "development"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80539-z",
+      "title": "Posterior cingulate cortex-centered default mode network dynamics encode shared affective appraisal during narrative comprehension",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-22T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80539-z",
+      "doi": "10.1038/s41467-026-80539-z",
+      "abstract": "Shared emotional meaning need not rely on identical brain connectivity. People who agree on how a movie feels show more synchronized activity in a brain network involved in understanding stories, while its connectivity patterns can remain diverse.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "後扣帶皮層為中心的預設模式網路動態編碼敘事理解期間的共享情感評價",
+      "summaryZh": "本研究探討了共享的情感意義不一定需要依賴相同的大腦連結性。對電影感受有一致看法的人，在參與理解故事的大腦網路中會展現出較為同步的活動，而其連結模式則可以維持多樣性。這項發現有助於理解人類在敘事理解過程中如何編碼共享的情感評價。",
+      "topicTags": [
+        "default-mode-network",
+        "narrative-comprehension",
+        "affective-appraisal",
+        "neuroscience"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80379-x",
+      "title": "Beyond methodological gaps, financial and societal barriers to aquatic eDNA deployment need to be addressed",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-22T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80379-x",
+      "doi": "10.1038/s41467-026-80379-x",
+      "abstract": "Beyond methodological gaps, societal, financial, and infrastructural barriers continue to limit eDNA adoption in aquatic ecosystem conservation. Here, we examine the key obstacles and advocate for more horizontal eDNA frameworks that adhere to common methodological principles and encourage collaboration, mutual understanding, and knowledge exchange among scientists, local experts, and conservation stakeholders.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "水生 eDNA 部署除了方法學上的差距外，還需克服財務與社會障礙",
+      "summaryZh": "本研究指出，除了方法學上的差距外，社會、財務與基礎設施等障礙持續限制了水生生態系保育中 eDNA 的採用。研究團隊檢視了關鍵障礙，並提倡更具水平整合的 eDNA 架構，以遵循共同的方法學原則。這些架構能促進科學家、地方專家與保育利害關係人之間的合作、相互理解及知識交流。",
+      "topicTags": [
+        "edna",
+        "aquatic-ecosystem",
+        "conservation",
+        "environmental-science"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80681-8",
+      "title": "Effective strategies to control a large chikungunya fever outbreak in China",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-22T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80681-8",
+      "doi": "10.1038/s41467-026-80681-8",
+      "abstract": "This is a modeling study of China’s 2025 chikungunya outbreak, which found that early and combined interventions, particularly vector control plus bite reduction, were most effective at limiting the scale of the epidemic.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "中國基孔肯雅熱大型疫情的有效控制策略",
+      "summaryZh": "本研究為針對中國 2025 年基孔肯雅熱（chikungunya）疫情的建模研究。結果發現，早期且綜合性的干預措施，特別是病媒控制加上減少叮咬，對於限制疫情規模最為有效。這項研究有助於了解如何有效控制此類大型疫情。",
+      "topicTags": [
+        "epidemiology",
+        "infectious-disease",
+        "outbreak-control",
+        "public-health"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80856-3",
+      "title": "Aqueous-operable organic neuromorphic devices for biointerfaced sensing and computing",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-22T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80856-3",
+      "doi": "10.1038/s41467-026-80856-3",
+      "abstract": "Wei et al. used organic semiconductor materials and organic electrochemical transistor architectures to develop an ion-trapping and blocking strategy, creating low-voltage, biocompatible neuromorphic devices that work in water-based solutions for biointerfaced sensing and computing.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "適用於水相環境的有機神經型態裝置，可用於生物介面感測與運算",
+      "summaryZh": "Wei等人利用有機半導體材料與有機電化學電晶體架構，發展出一種離子捕獲與阻斷策略。這項技術創造出可在水基溶液中運作的低電壓、具生物相容性的神經型態裝置。此研究成果有助於推展生物介面感測與運算的應用。",
+      "topicTags": [
+        "neuromorphic-devices",
+        "organic-electronics",
+        "biosensing",
+        "biointerfaces"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80910-0",
+      "title": "Mechanism of human NTCP inhibition by high-affinity inhibitor",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-22T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80910-0",
+      "doi": "10.1038/s41467-026-80910-0",
+      "abstract": "NTCP transports bile acids and serves as the entry receptor for hepatitis B and D viruses. Here, authors reveal how a high-affinity selective small-molecular inhibitor locks NTCP in an inward-facing conformation, blocking bile acid transport and virus binding.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "高親和力抑制劑對人類 NTCP 的抑制機制",
+      "summaryZh": "本研究揭示了一種高親和力選擇性小分子抑制劑如何將鈉離子牛磺膽酸共轉運多肽（NTCP）鎖定在朝內構象中，進而阻斷膽酸運輸與病毒結合。NTCP 不僅負責運輸膽酸，也是 B 型與 D 型肝炎病毒的入侵受體。這項發現有助於理解該受體的抑制機制。",
+      "topicTags": [
+        "structural-biology",
+        "virology",
+        "molecular-mechanism"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80597-3",
+      "title": "Replication initiation by the origin-binding protein UL9 in herpes simplex",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-22T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80597-3",
+      "doi": "10.1038/s41467-026-80597-3",
+      "abstract": "DNA replication in herpes simplex virus initiates when the helicase UL9 and ICP8 bind to replication origins. Here, the authors reveal that the UL9 dimer is activated through origin specific sequences, leading to ejection of one protomer. The active, loaded UL9 monomer then cooperates with ICP8 to drive origin unwinding.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "單純皰疹病毒中原點結合蛋白 UL9 的複製起始機制",
+      "summaryZh": "本研究揭示了當解旋酶 UL9 與 ICP8 結合至複製原點時，UL9 二聚體會透過原點特異性序列被活化，進而導致其中一個單體被排出。隨後，被活化的負載型 UL9 單體會與 ICP8 合作，共同驅動複製原點的解旋。這項發現對於理解單純皰疹病毒的 DNA 複製起始過程提供了重要的機制見解。",
+      "topicTags": [
+        "dna-replication",
+        "herpes-simplex-virus",
+        "structural-biology",
+        "virology"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 41,
+      "passedByScope": 8,
+      "llmClassified": 33,
+      "llmYes": 25,
+      "llmNotSure": 0,
+      "llmNo": 8,
+      "keywordFallbackClassified": 0,
+      "keywordFallbackYes": 0,
+      "keywordFallbackNo": 0,
+      "included": 33,
+      "excluded": 8,
+      "llmPrimaryClassified": 33,
+      "llmFallbackClassified": 0
+    },
+    "model": {
+      "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "observed": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "primarySucceeded": 33,
+      "keywordFallback": 0,
+      "fallback": {
+        "requested": "gemini-3.5-flash-lite",
+        "succeeded": 0
+      }
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 11,
+      "fallbackSucceeded": 0,
+      "keywordFallback": 0,
+      "threshold": 0.75,
+      "llmClassified": 11,
+      "llmTagged": 11,
+      "llmLineA": 2,
+      "llmLineB": 9,
+      "fallback": 0,
+      "fallbackLineA": 0,
+      "fallbackLineB": 0,
+      "failures": 0
+    },
+    "selection": {
+      "total": 14,
+      "candidates": 14,
+      "featured": 12,
+      "overflow": 2,
+      "lineA": 2,
+      "lineB": 9,
+      "preprint": 3,
+      "skip": 0,
+      "featuredLineA": 1,
+      "featuredLineB": 8,
+      "featuredPreprint": 3,
+      "overflowLineA": 1,
+      "overflowLineB": 1,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 12,
+      "llmSummarized": 12,
+      "primarySucceeded": 11,
+      "fallbackSucceeded": 1,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 2,
+      "llmTranslated": 2,
+      "primarySucceeded": 2,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "observed": [
+          "nvidia/nemotron-3.5-lightning-30b-a3b"
+        ],
+        "primarySucceeded": 11,
+        "keywordFallback": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "succeeded": 0
+        },
+        "llmTagged": 11
+      },
+      "summarize": {
+        "requested": 12,
+        "failed": 0,
+        "primary": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "fallbackReasons": {
+            "provider_error": 1
+          },
+          "succeeded": 11
+        },
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "observed": [
+            "nvidia/nemotron-3.5-lightning-30b-a3b"
+          ],
+          "succeeded": 1
+        }
+      },
+      "translate": {
+        "requested": 2,
+        "succeeded": 2,
+        "failed": 0,
+        "model": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ]
+        },
+        "primarySucceeded": 2,
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "succeeded": 0
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04182-w",
+        "title": "Job satisfaction trends need a closer look",
+        "journal": "Nature",
+        "publishedDate": "2026-12-22T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04182-w",
+        "doi": "10.1038/d41586-026-04182-w",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04185-7",
+        "title": "What is the function of consciousness? The answer could shape AI",
+        "journal": "Nature",
+        "publishedDate": "2026-12-22T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04185-7",
+        "doi": "10.1038/d41586-026-04185-7",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04183-9",
+        "title": "Scientific responsibility does not end at publication",
+        "journal": "Nature",
+        "publishedDate": "2026-12-22T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04183-9",
+        "doi": "10.1038/d41586-026-04183-9",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04184-8",
+        "title": "Journals mustn’t penalize authors who use AI for language support",
+        "journal": "Nature",
+        "publishedDate": "2026-12-22T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04184-8",
+        "doi": "10.1038/d41586-026-04184-8",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-03980-6",
+        "title": "‘Mathocalypse’ 2026: frontier AI labs must follow the norms of science",
+        "journal": "Nature",
+        "publishedDate": "2026-12-22T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-03980-6",
+        "doi": "10.1038/d41586-026-03980-6",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04177-7",
+        "title": "Anthropic’s call for biological ‘conjecture’ collaborations comes under scrutiny",
+        "journal": "Nature",
+        "publishedDate": "2026-12-21T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04177-7",
+        "doi": "10.1038/d41586-026-04177-7",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80768-2",
+        "title": "SimMOF: AI agent for automated MOF simulations",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-22T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80768-2",
+        "doi": "10.1038/s41467-026-80768-2",
+        "abstract": "This study introduces SimMOF, a large language model (LLM)-based multi-agent framework that automates simulations of metal-organic frameworks, making computational materials research more accessible and efficient.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80526-4",
+        "title": "A mobile ULF magnetoelectric antenna array with record-long-distance communication in cross-medium mine environment",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-22T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80526-4",
+        "doi": "10.1038/s41467-026-80526-4",
+        "abstract": "Authors show that a compact magnetoelectric antenna array significantly improves the performance of deep-underground communication by enabling ultralow-frequency signal transmission over 660 m and supporting data communication at 60 bps over 420 m in a mine.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    }
+  ]
+}
