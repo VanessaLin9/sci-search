@@ -129,8 +129,8 @@
 
 | | |
 |---|---|
-| **Location** | `config/sources.json` (all entries, e.g. L9, L18, L27 … L153) |
-| **Binding** | **Broad-science** (LLM gate): `nature`, `science`, `science-advances`, `pnas`, `nature-communications`. **Life-science-only** (auto-yes): all other configured feeds including `cell`, Nature verticals, `elife`, `plos-biology`, `biorxiv`. |
+| **Location** | `config/sources.json` (all entries, e.g. L9, L18, L27 … L145) |
+| **Binding** | **Broad-science** (LLM gate): `nature`, `science`, `science-advances`, `pnas`, `nature-communications`. **Life-science-only** (auto-yes): all other configured feeds including `cell`, Nature verticals, `plos-biology`, `biorxiv`. |
 | **Strength** | config-driven |
 | **Extraction hint** | Move to `src/domain/life-science/sources.scope.json` or TS table; keep `config/sources.json` as re-export during transition. |
 

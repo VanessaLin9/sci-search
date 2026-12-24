@@ -282,6 +282,7 @@ data/processed/{date}/papers.json  # 30-day rolling retention on main
 ## MVP v1 scope / known limits
 
 - **bioRxiv** is live (`biorxiv-api` in `sources.json`); medRxiv is not wired
+- **eLife** is not collected: there is no CSV ingest, and eLife is not in `config/sources.json`
 - bioRxiv fine screen is yes-only (`not_sure` excluded); LLM failure fail-opens to keyword-matched set so cron is not blocked
 - Broad-science routing degrades (missing verdict / timeout / bad JSON) into keyword fallback or `no` — daily digest must still complete
 - Digest LLM: tagging failures skip or thin out 繁中 fields; featured summarize and overflow translate both use the primary digest model, then the same optional cross-provider fallback (`DIGEST_LLM_FALLBACK_*`, e.g. Gemini) for failures only — daily still completes (see `runDigestPhase`)
