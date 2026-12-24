@@ -4,6 +4,7 @@
  * - 整體 JSON／頂層 shape 壞掉 → 整批失敗（呼叫端維持 keyword fallback）
  * - 部分 item 壞掉 → 只丟棄不安全項，合法且 identity 可確認的保留
  * - identity：`id` 優先；只有 `id` 缺漏且 normalized title 在同批唯一對應一篇預期 paper 才 title-match
+ * - title-only 且能唯一對應時，先登記 identity claim 再驗證 payload；malformed duplicate 仍 fail closed
  * - `id` 存在但 unknown／duplicate，或 title 不明確／重複 → fail closed，不套用
  * - 不靠 index／順序猜測
  */
@@ -102,6 +103,23 @@ function optionalTrimmedString(value: unknown): string | undefined {
   return trimmed || undefined;
 }
 
+/** 沒有字串 id 時，才允許用唯一 title 當作 identity claim。 */
+function resolveTitleOnlyExpectedId(
+  row: unknown,
+  titleToItemIds: ReadonlyMap<string, string[]>,
+): string | undefined {
+  if (!row || typeof row !== "object" || Array.isArray(row)) return undefined;
+  const rawRecord = row as { id?: unknown; title?: unknown };
+  const idMissing =
+    rawRecord.id === undefined || (typeof rawRecord.id === "string" && rawRecord.id.trim() === "");
+  if (!idMissing) return undefined;
+  if (typeof rawRecord.title !== "string") return undefined;
+  const titleKey = normalizeTaggingTitle(rawRecord.title);
+  if (!titleKey) return undefined;
+  const matches = titleToItemIds.get(titleKey) ?? [];
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
 /**
  * 解析 tagging LLM content。
  * `items` 順序只用於 missing／keyword fallback 回報，對應 key 一律用 identity。
@@ -141,26 +159,31 @@ export function parseTaggingBatchResponse(
   type TitleMatchCandidate = {
     rowIndex: number;
     titleKey: string;
-    digestLine: DigestLine;
   };
-  const titleMatchCandidates: TitleMatchCandidate[] = [];
+  const unresolvedTitleRows: TitleMatchCandidate[] = [];
+  const titleMatchedIds = new Set<string>();
 
   resultsResult.results.forEach((row, rowIndex) => {
     const rawId = extractRawStringId(row);
+    // payload 驗證前先登記可唯一對應的 title-only identity，讓 malformed duplicate 也能 fail closed。
+    const titleOnlyExpectedId = rawId ? undefined : resolveTitleOnlyExpectedId(row, titleToItemIds);
+    const identityId = rawId ?? titleOnlyExpectedId;
     const duplicateOccurrence = noteDuplicateExpectedId({
-      rawId,
+      rawId: identityId,
       expectedSet,
       seenExpectedIds,
       blockedIds,
       appliedById: lineById,
     });
-    if (duplicateOccurrence && rawId) {
+    if (duplicateOccurrence && identityId) {
       duplicate += 1;
       issues.push({
         kind: "duplicate_id",
-        path: formatZodPath(["results", rowIndex, "id"]),
-        message: `duplicate id ${rawId}; all rows for this id discarded`,
-        id: rawId,
+        path: formatZodPath(["results", rowIndex, rawId ? "id" : "title"]),
+        message: rawId
+          ? `duplicate id ${identityId}; all rows for this id discarded`
+          : `duplicate title-match for ${identityId}; discarded`,
+        id: identityId,
       });
     }
 
@@ -170,7 +193,7 @@ export function parseTaggingBatchResponse(
         kind: "invalid_type",
         path: formatZodPath(["results", rowIndex]),
         message: "expected object",
-        id: rawId,
+        id: identityId,
       });
       return;
     }
@@ -182,7 +205,7 @@ export function parseTaggingBatchResponse(
         kind: "invalid_type",
         path: formatZodPath(["results", rowIndex, "id"]),
         message: "id must be a string",
-        id: rawId,
+        id: identityId,
       });
       return;
     }
@@ -192,7 +215,7 @@ export function parseTaggingBatchResponse(
         kind: "invalid_type",
         path: formatZodPath(["results", rowIndex, "title"]),
         message: "title must be a string",
-        id: rawId,
+        id: identityId,
       });
       return;
     }
@@ -203,7 +226,7 @@ export function parseTaggingBatchResponse(
       const classified = classifyRowZodIssue(parsed.error, rowIndex);
       issues.push({
         ...classified,
-        id: rawId,
+        id: identityId,
       });
       return;
     }
@@ -241,61 +264,38 @@ export function parseTaggingBatchResponse(
       return;
     }
 
-    titleMatchCandidates.push({
+    if (titleOnlyExpectedId) {
+      if (duplicateOccurrence || blockedIds.has(titleOnlyExpectedId)) {
+        return;
+      }
+      lineById.set(titleOnlyExpectedId, digestLine);
+      titleMatchedIds.add(titleOnlyExpectedId);
+      return;
+    }
+
+    unresolvedTitleRows.push({
       rowIndex,
       titleKey: normalizeTaggingTitle(title),
-      digestLine,
     });
   });
 
-  const titleClaims = new Map<string, TitleMatchCandidate[]>();
-  for (const candidate of titleMatchCandidates) {
+  for (const candidate of unresolvedTitleRows) {
     const matches = titleToItemIds.get(candidate.titleKey) ?? [];
-    if (matches.length !== 1) {
-      unknown += matches.length === 0 ? 1 : 0;
-      issues.push({
-        kind: "ambiguous_title",
-        path: formatZodPath(["results", candidate.rowIndex, "title"]),
-        message:
-          matches.length === 0
-            ? "title did not uniquely match an expected paper"
-            : "normalized title matches multiple expected papers",
-      });
-      continue;
-    }
-
-    const matchedId = matches[0]!;
-    const claims = titleClaims.get(matchedId) ?? [];
-    claims.push(candidate);
-    titleClaims.set(matchedId, claims);
-  }
-
-  let titleMatched = 0;
-  for (const [matchedId, claims] of titleClaims) {
-    if (claims.length !== 1) {
-      duplicate += claims.length - 1;
-      blockedIds.add(matchedId);
-      lineById.delete(matchedId);
-      issues.push({
-        kind: "duplicate_id",
-        path: formatZodPath(["results", claims[1]!.rowIndex, "title"]),
-        message: `duplicate title-match for ${matchedId}; discarded`,
-        id: matchedId,
-      });
-      continue;
-    }
-
-    if (blockedIds.has(matchedId) || lineById.has(matchedId)) {
-      continue;
-    }
-
-    lineById.set(matchedId, claims[0]!.digestLine);
-    titleMatched += 1;
+    unknown += matches.length === 0 ? 1 : 0;
+    issues.push({
+      kind: "ambiguous_title",
+      path: formatZodPath(["results", candidate.rowIndex, "title"]),
+      message:
+        matches.length === 0
+          ? "title did not uniquely match an expected paper"
+          : "normalized title matches multiple expected papers",
+    });
   }
 
   const llmTaggedIds = new Set(lineById.keys());
   const keywordFallbackIds = expectedIds.filter((id) => !lineById.has(id));
   const salvaged = lineById.size;
+  const titleMatched = [...titleMatchedIds].filter((id) => lineById.has(id)).length;
 
   return {
     batchFailed: false,

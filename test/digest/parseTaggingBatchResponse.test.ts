@@ -233,14 +233,107 @@ describe("parseTaggingBatchResponse", () => {
     assert.equal(parsed.summary.duplicate, 1);
   });
 
-  test("id match wins over a later title-only row for the same paper", () => {
+  test("fail-closes when an id row and a title-only row claim the same paper", () => {
     const parsed = parseTaggingBatchResponse(
       body([row("p1", "line-a"), { title: "Alpha Study", digest_line: "skip" }]),
       ITEMS.slice(0, 1),
     );
 
-    assert.equal(parsed.lineById.get("p1"), "line-a");
+    assert.equal(parsed.lineById.has("p1"), false);
     assert.equal(parsed.titleMatched, 0);
+    assert.deepEqual(parsed.keywordFallbackIds, ["p1"]);
+    assert.equal(parsed.summary.duplicate, 1);
+  });
+
+  test("fail-closes when a valid title-only row is followed by a malformed title-only duplicate", () => {
+    const parsed = parseTaggingBatchResponse(
+      body([
+        { title: "Alpha Study", digest_line: "line-a" },
+        { title: "Alpha Study", digest_line: null },
+        row("p2", "line-b"),
+      ]),
+      ITEMS.slice(0, 2),
+    );
+
+    assert.equal(parsed.lineById.has("p1"), false);
+    assert.equal(parsed.lineById.get("p2"), "line-b");
+    assert.deepEqual(parsed.keywordFallbackIds, ["p1"]);
+    assert.equal(parsed.titleMatched, 0);
+    assert.equal(parsed.summary.duplicate, 1);
+    assert.equal(parsed.summary.invalid, 1);
+    assert.equal(parsed.issues.some((issue) => issue.kind === "duplicate_id" && issue.id === "p1"), true);
+  });
+
+  test("fail-closes when a malformed title-only row is followed by a valid title-only duplicate", () => {
+    const parsed = parseTaggingBatchResponse(
+      body([
+        { title: "Alpha Study", digest_line: null },
+        { title: "alpha study", digest_line: "line-a" },
+        row("p2", "line-b"),
+      ]),
+      ITEMS.slice(0, 2),
+    );
+
+    assert.equal(parsed.lineById.has("p1"), false);
+    assert.equal(parsed.lineById.get("p2"), "line-b");
+    assert.deepEqual(parsed.keywordFallbackIds, ["p1"]);
+    assert.equal(parsed.titleMatched, 0);
+    assert.equal(parsed.summary.duplicate, 1);
+    assert.equal(parsed.summary.invalid, 1);
+  });
+
+  test("fail-closes when an id row is followed by a malformed title-only claim for the same paper", () => {
+    const parsed = parseTaggingBatchResponse(
+      body([row("p1", "line-a"), { title: "Alpha Study", digest_line: null }, row("p2", "line-b")]),
+      ITEMS.slice(0, 2),
+    );
+
+    assert.equal(parsed.lineById.has("p1"), false);
+    assert.equal(parsed.lineById.get("p2"), "line-b");
+    assert.deepEqual(parsed.keywordFallbackIds, ["p1"]);
+    assert.equal(parsed.summary.duplicate, 1);
+    assert.equal(parsed.summary.invalid, 1);
+  });
+
+  test("fail-closes when a valid title-only row is followed by a malformed id claim for the same paper", () => {
+    const parsed = parseTaggingBatchResponse(
+      body([{ title: "Alpha Study", digest_line: "line-a" }, { id: "p1", digest_line: null }, row("p2", "line-b")]),
+      ITEMS.slice(0, 2),
+    );
+
+    assert.equal(parsed.lineById.has("p1"), false);
+    assert.equal(parsed.lineById.get("p2"), "line-b");
+    assert.deepEqual(parsed.keywordFallbackIds, ["p1"]);
+    assert.equal(parsed.titleMatched, 0);
+    assert.equal(parsed.summary.duplicate, 1);
+    assert.equal(parsed.summary.invalid, 1);
+  });
+
+  test("fail-closes when a malformed id row is followed by a valid title-only claim for the same paper", () => {
+    const parsed = parseTaggingBatchResponse(
+      body([{ id: "p1", digest_line: null }, { title: "Alpha Study", digest_line: "line-a" }, row("p2", "line-b")]),
+      ITEMS.slice(0, 2),
+    );
+
+    assert.equal(parsed.lineById.has("p1"), false);
+    assert.equal(parsed.lineById.get("p2"), "line-b");
+    assert.deepEqual(parsed.keywordFallbackIds, ["p1"]);
+    assert.equal(parsed.titleMatched, 0);
+    assert.equal(parsed.summary.duplicate, 1);
+    assert.equal(parsed.summary.invalid, 1);
+  });
+
+  test("fail-closes when a malformed title-only row is followed by a valid id claim for the same paper", () => {
+    const parsed = parseTaggingBatchResponse(
+      body([{ title: "Alpha Study", digest_line: null }, row("p1", "line-a"), row("p2", "line-b")]),
+      ITEMS.slice(0, 2),
+    );
+
+    assert.equal(parsed.lineById.has("p1"), false);
+    assert.equal(parsed.lineById.get("p2"), "line-b");
+    assert.deepEqual(parsed.keywordFallbackIds, ["p1"]);
+    assert.equal(parsed.summary.duplicate, 1);
+    assert.equal(parsed.summary.invalid, 1);
   });
 
   test("formatTaggingBatchSummary is stable for logs", () => {
