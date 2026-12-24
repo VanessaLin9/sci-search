@@ -1,6 +1,6 @@
 /**
  * Default RSS source IDs for the pipeline, in priority order.
- * Excludes non-RSS kinds (e.g. elife csv, biorxiv-api) from config/sources.json.
+ * Excludes non-RSS kinds (e.g. biorxiv-api) from config/sources.json.
  */
 export const DEFAULT_RSS_SOURCE_IDS = [
   "cell",
@@ -49,7 +49,6 @@ export const SOURCE_SCOPE_BY_ID = {
   "nature-microbiology": "life-science-only",
   "science-advances": "broad-science",
   pnas: "broad-science",
-  elife: "life-science-only",
   "plos-biology": "life-science-only",
   "nature-communications": "broad-science",
   biorxiv: "life-science-only",

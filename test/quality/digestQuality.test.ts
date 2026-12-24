@@ -162,7 +162,9 @@ test("pipeline distinguishes zero matching RSS/API from failed RSS and partially
     keywords,
     reportDate: "2026-11-08",
     scopeBySourceId: buildSourceScopeById(sources),
-    rssSourceIds: ["cell", "nature-methods"],
+    rssSourceIds: sources
+      .filter((source) => source.kind === "rss")
+      .map((source) => source.id),
     biorxivSourceIds: ["biorxiv"],
   });
   const statuses = summarizeSourceStatuses(sources, run.sourceResults);
@@ -183,8 +185,20 @@ test("pipeline distinguishes zero matching RSS/API from failed RSS and partially
     /cell_biology/,
   );
   assert.equal(
-    statuses.find((s) => s.sourceId === "elife")!.status,
-    "not-attempted",
+    sources.some((source) => source.id === "elife"),
+    false,
+  );
+  assert.equal(
+    statuses.some((status) => status.status === "not-attempted"),
+    false,
+  );
+  assert.equal(
+    buildDigestQuality({
+      reportDate: "2026-11-08",
+      papers: [],
+      sourceStatus: statuses,
+    }).issues.includes("source-not-attempted"),
+    false,
   );
   const persisted = toProcessedPapersFile({ ...run, sourceStatus: statuses });
   assert.deepEqual(
