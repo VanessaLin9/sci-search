@@ -8,7 +8,18 @@
  * - 觸發：2026-07-31 單列 `invalid_type` 曾讓整批 titleZh 消失
  */
 import { z } from "zod";
-import { parseJsonFromLlmContent } from "../routing/parseLlmJson.js";
+import {
+  classifyZodIssue,
+  emptyStructuredParseSummary,
+  extractRawStringId,
+  formatStructuredParseSummary,
+  formatZodPath,
+  normalizeStructuredId,
+  noteDuplicateExpectedId,
+  parseStructuredJson,
+  requireResultsArray,
+  type StructuredParseSummary,
+} from "./parseStructuredOutput.js";
 
 const translateRowSchema = z.object({
   id: z.string().min(1),
@@ -32,15 +43,7 @@ export type TranslateBatchIssue =
       id?: string;
     };
 
-export type TranslateBatchParseSummary = {
-  requested: number;
-  valid: number;
-  salvaged: number;
-  invalid: number;
-  missing: number;
-  duplicate: number;
-  unknown: number;
-};
+export type TranslateBatchParseSummary = StructuredParseSummary;
 
 export type TranslateBatchParseResult = {
   /** 整批 JSON／頂層 shape 失敗時為 true；呼叫端應整批 fallback。 */
@@ -51,53 +54,29 @@ export type TranslateBatchParseResult = {
   issues: TranslateBatchIssue[];
 };
 
-function emptySummary(requested: number): TranslateBatchParseSummary {
-  return {
-    requested,
-    valid: 0,
-    salvaged: 0,
-    invalid: 0,
-    missing: requested,
-    duplicate: 0,
-    unknown: 0,
-  };
-}
-
-function formatZodPath(path: (string | number)[]): string {
-  if (path.length === 0) return "(root)";
-  return path
-    .map((segment, index) =>
-      typeof segment === "number" ? `[${segment}]` : index === 0 ? String(segment) : `.${segment}`,
-    )
-    .join("");
-}
-
 function classifyRowZodIssue(
   error: z.ZodError,
   rowIndex: number,
 ): { kind: TranslateRowIssueKind; path: string; message: string } {
-  const issue = error.issues[0];
-  const path = formatZodPath(["results", rowIndex, ...issue.path]);
-  const message = issue.message;
+  const classified = classifyZodIssue(error, ["results", rowIndex]);
 
-  if (issue.code === "invalid_type") {
-    if (issue.received === "undefined") {
-      return { kind: "missing_field", path, message };
+  if (classified.code === "invalid_type") {
+    if (classified.received === "undefined") {
+      return { kind: "missing_field", path: classified.path, message: classified.message };
     }
-    return { kind: "invalid_type", path, message };
+    return { kind: "invalid_type", path: classified.path, message: classified.message };
   }
 
-  if (issue.code === "too_small") {
-    const field = issue.path[issue.path.length - 1];
-    if (field === "title_zh") {
-      return { kind: "empty_title", path, message };
+  if (classified.code === "too_small") {
+    if (classified.field === "title_zh") {
+      return { kind: "empty_title", path: classified.path, message: classified.message };
     }
-    if (field === "id") {
-      return { kind: "missing_field", path, message };
+    if (classified.field === "id") {
+      return { kind: "missing_field", path: classified.path, message: classified.message };
     }
   }
 
-  return { kind: "invalid_type", path, message };
+  return { kind: "invalid_type", path: classified.path, message: classified.message };
 }
 
 function batchFailure(
@@ -108,30 +87,9 @@ function batchFailure(
     batchFailed: true,
     titleZhById: new Map(),
     failedIds: [...expectedIds],
-    summary: emptySummary(expectedIds.length),
+    summary: emptyStructuredParseSummary(expectedIds.length),
     issues: [issue],
   };
-}
-
-/** 正規化 raw／parsed id；空白-only 視為無 identity。 */
-function normalizeId(value: unknown): string | undefined {
-  if (typeof value !== "string") return undefined;
-  const trimmed = value.trim();
-  return trimmed || undefined;
-}
-
-function extractRawStringId(row: unknown): string | undefined {
-  if (!row || typeof row !== "object" || Array.isArray(row)) return undefined;
-  return normalizeId((row as { id?: unknown }).id);
-}
-
-function discardId(
-  id: string,
-  titleZhById: Map<string, string>,
-  blockedIds: Set<string>,
-): void {
-  titleZhById.delete(id);
-  blockedIds.add(id);
 }
 
 /**
@@ -143,30 +101,14 @@ export function parseTranslateBatchResponse(
   expectedIds: readonly string[],
 ): TranslateBatchParseResult {
   const expectedSet = new Set(expectedIds);
-  let raw: unknown;
-
-  try {
-    raw = parseJsonFromLlmContent(content);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    return batchFailure(expectedIds, { kind: "json_parse", message });
+  const parsedJson = parseStructuredJson(content);
+  if (!parsedJson.ok) {
+    return batchFailure(expectedIds, parsedJson.failure);
   }
 
-  if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
-    return batchFailure(expectedIds, {
-      kind: "schema_shape",
-      path: "(root)",
-      message: "expected object with results array",
-    });
-  }
-
-  const results = (raw as { results?: unknown }).results;
-  if (!Array.isArray(results)) {
-    return batchFailure(expectedIds, {
-      kind: "schema_shape",
-      path: "results",
-      message: "results must be an array",
-    });
+  const resultsResult = requireResultsArray(parsedJson.raw);
+  if (!resultsResult.ok) {
+    return batchFailure(expectedIds, resultsResult.failure);
   }
 
   const titleZhById = new Map<string, string>();
@@ -177,24 +119,24 @@ export function parseTranslateBatchResponse(
   let duplicate = 0;
   let unknown = 0;
 
-  results.forEach((row, rowIndex) => {
+  resultsResult.results.forEach((row, rowIndex) => {
     // 先從 raw row 擷取 id：malformed 列仍要參與 duplicate fail-closed（PR #31 review）。
     const rawId = extractRawStringId(row);
-    let duplicateOccurrence = false;
-    if (rawId && expectedSet.has(rawId)) {
-      if (blockedIds.has(rawId) || seenExpectedIds.has(rawId)) {
-        discardId(rawId, titleZhById, blockedIds);
-        duplicate += 1;
-        duplicateOccurrence = true;
-        issues.push({
-          kind: "duplicate_id",
-          path: formatZodPath(["results", rowIndex, "id"]),
-          message: `duplicate id ${rawId}; all rows for this id discarded`,
-          id: rawId,
-        });
-      } else {
-        seenExpectedIds.add(rawId);
-      }
+    const duplicateOccurrence = noteDuplicateExpectedId({
+      rawId,
+      expectedSet,
+      seenExpectedIds,
+      blockedIds,
+      appliedById: titleZhById,
+    });
+    if (duplicateOccurrence && rawId) {
+      duplicate += 1;
+      issues.push({
+        kind: "duplicate_id",
+        path: formatZodPath(["results", rowIndex, "id"]),
+        message: `duplicate id ${rawId}; all rows for this id discarded`,
+        id: rawId,
+      });
     }
 
     // duplicate 仍繼續做 schema／trim 檢查，避免 ordering 改變 invalid 計數（PR #31 review）。
@@ -209,7 +151,7 @@ export function parseTranslateBatchResponse(
       return;
     }
 
-    const id = normalizeId(parsed.data.id);
+    const id = normalizeStructuredId(parsed.data.id);
     const titleZh = parsed.data.title_zh.trim();
     if (!id || !titleZh) {
       invalid += 1;
@@ -262,9 +204,5 @@ export function parseTranslateBatchResponse(
 }
 
 export function formatTranslateBatchSummary(summary: TranslateBatchParseSummary): string {
-  return (
-    `requested=${summary.requested} valid=${summary.valid} salvaged=${summary.salvaged} ` +
-    `invalid=${summary.invalid} missing=${summary.missing} ` +
-    `duplicate=${summary.duplicate} unknown=${summary.unknown}`
-  );
+  return formatStructuredParseSummary(summary);
 }
