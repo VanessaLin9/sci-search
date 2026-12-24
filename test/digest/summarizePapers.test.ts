@@ -730,3 +730,136 @@ describe("summarizeFeaturedPapers dual-model fallback", () => {
     assert.equal(stats.fallbackSucceeded, 1);
   });
 });
+
+describe("summarizeFeaturedPapers structured-output classification", () => {
+  test("schema failure on one paper does not pollute another paper", async (t) => {
+    const logs: string[] = [];
+    t.mock.method(console, "log", (...args: unknown[]) => logs.push(args.join(" ")));
+
+    installSummarizeFetch((request) => {
+      if (request.paperId === "good") return jsonOk("good", request.model);
+      return new Response(
+        JSON.stringify(
+          chatCompletion(
+            JSON.stringify({
+              id: "bad",
+              title_zh: "壞標題",
+              summary_zh: null,
+              topic_tags: ["x"],
+            }),
+            request.model,
+          ),
+        ),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    });
+
+    const { fieldsById, stats } = await summarizeFeaturedPapers({
+      papers: [featuredPaper("good"), featuredPaper("bad")],
+      scopeBySourceId,
+      config: digestConfig({
+        fallbackModel: undefined,
+        fallbackApiKey: undefined,
+        fallbackBaseUrl: undefined,
+        summarizeConcurrency: 1,
+      }),
+      clock: createFakeClock(),
+      jitterMs: () => 0,
+    });
+
+    assert.equal(fieldsById.get("good")?.summaryZh, "繁中摘要 good");
+    assert.equal(fieldsById.has("bad"), false);
+    assert.equal(stats.primarySucceeded, 1);
+    assert.equal(stats.failed, 1);
+    assert.match(logs.join("\n"), /schema_validation/);
+    assert.match(logs.join("\n"), /invalid_type at summary_zh/);
+    assert.match(logs.join("\n"), /summarize parse: requested=2 valid=1 salvaged=1/);
+  });
+
+  test("distinguishes provider failure, JSON parse failure, and schema validation failure", async (t) => {
+    const logs: string[] = [];
+    t.mock.method(console, "log", (...args: unknown[]) => logs.push(args.join(" ")));
+
+    installSummarizeFetch((request) => {
+      if (request.paperId === "provider") return httpError(500, "provider boom");
+      if (request.paperId === "json") {
+        return new Response(JSON.stringify(chatCompletion("{ not json", request.model)), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }
+      return new Response(
+        JSON.stringify(
+          chatCompletion(
+            JSON.stringify({
+              id: "schema",
+              title_zh: "標題",
+              topic_tags: ["x"],
+            }),
+            request.model,
+          ),
+        ),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    });
+
+    const { fieldsById, stats } = await summarizeFeaturedPapers({
+      papers: [featuredPaper("provider"), featuredPaper("json"), featuredPaper("schema")],
+      scopeBySourceId,
+      config: digestConfig({
+        fallbackModel: undefined,
+        fallbackApiKey: undefined,
+        fallbackBaseUrl: undefined,
+        summarizeConcurrency: 1,
+      }),
+      clock: createFakeClock(),
+      jitterMs: () => 0,
+    });
+
+    assert.equal(fieldsById.size, 0);
+    assert.equal(stats.failed, 3);
+    const joined = logs.join("\n");
+    assert.match(joined, /parse=provider_failure/);
+    assert.match(joined, /parse=json_parse/);
+    assert.match(joined, /parse=schema_validation/);
+    assert.match(joined, /json_parse=1 schema_validation=1 id_mismatch=0 provider_failure=1/);
+    assert.match(joined, /json_parse json_parse:/);
+  });
+
+  test("missing fields keep the English fallback for that paper only", async () => {
+    installSummarizeFetch((request) => {
+      if (request.paperId === "ok") return jsonOk("ok", request.model);
+      return new Response(
+        JSON.stringify(
+          chatCompletion(
+            JSON.stringify({
+              id: "missing",
+              title_zh: "只有標題",
+              summary_zh: "只有摘要",
+            }),
+            request.model,
+          ),
+        ),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    });
+
+    const { fieldsById, stats } = await summarizeFeaturedPapers({
+      papers: [featuredPaper("ok"), featuredPaper("missing")],
+      scopeBySourceId,
+      config: digestConfig({
+        fallbackModel: undefined,
+        fallbackApiKey: undefined,
+        fallbackBaseUrl: undefined,
+        summarizeConcurrency: 1,
+      }),
+      clock: createFakeClock(),
+      jitterMs: () => 0,
+    });
+
+    assert.equal(fieldsById.has("ok"), true);
+    assert.equal(fieldsById.has("missing"), false);
+    assert.equal(stats.llmSummarized, 1);
+    assert.equal(stats.failed, 1);
+  });
+});

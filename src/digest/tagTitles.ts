@@ -8,32 +8,19 @@
  * 單 batch 掛掉 → 該批全部 keyword；缺漏 id 結尾再補 keyword（INV-030）。
  * HTTP / response_format 重試見 `callDigestTaggingCompletion`（PR #21）。
  */
-import { z } from "zod";
-import { parseJsonFromLlmContent } from "../routing/parseLlmJson.js";
 import { planDigestTaggingBatches } from "./batchSizing.js";
 import { callDigestTaggingCompletion } from "./callDigestCompletion.js";
 import { extractDigestMessageContent } from "./extractDigestContent.js";
 import { getDigestLlmConfig, maskApiKey } from "./config.js";
 import { digestLineFromKeywords } from "./keywordDigestLine.js";
 import { logDigest } from "./digestLog.js";
+import {
+  formatTaggingBatchSummary,
+  parseTaggingBatchResponse,
+} from "./parseTaggingBatchResponse.js";
 import { toDigestTaggingInput } from "./toTaggingInput.js";
 import type { DigestTaggingInput, DigestTaggingStats } from "./types.js";
-import { digestLineSchema } from "../domain/life-science/index.js";
 import type { ClassifiedPaper, DigestLine, SourceScope } from "../types.js";
-
-const taggingResultRowSchema = z
-  .object({
-    id: z.string().optional(),
-    title: z.string().optional(),
-    digest_line: digestLineSchema,
-  })
-  .refine((row) => Boolean(row.id?.trim() || row.title?.trim()), {
-    message: "each result needs id or title",
-  });
-
-const llmResponseSchema = z.object({
-  results: z.array(taggingResultRowSchema),
-});
 
 export type TagTitlesWithLlmResult = {
   lineById: Map<string, DigestLine>;
@@ -132,72 +119,32 @@ export async function tagTitlesWithLlm(options: {
   };
 }
 
-function normalizeTitle(title: string): string {
-  return title.trim().toLowerCase().replace(/\s+/g, " ");
-}
-
-function resolveBatchTaggingResults(
-  items: DigestTaggingInput[],
-  rows: z.infer<typeof taggingResultRowSchema>[],
+function logTaggingParseOutcome(
   batchLabel: string,
-): BatchTaggingOutcome {
-  const lineById = new Map<string, DigestLine>();
-  const llmTaggedIds = new Set<string>();
-  const itemIds = new Set(items.map((item) => item.id));
-  let titleMatched = 0;
+  parsed: ReturnType<typeof parseTaggingBatchResponse>,
+): void {
+  logDigest(`${batchLabel}: ${formatTaggingBatchSummary(parsed.summary)}`);
 
-  for (const row of rows) {
-    const id = row.id?.trim();
-    if (id && itemIds.has(id)) {
-      lineById.set(id, row.digest_line);
-      llmTaggedIds.add(id);
+  for (const issue of parsed.issues) {
+    if (issue.kind === "json_parse" || issue.kind === "schema_shape") {
+      logDigest(`${batchLabel}: ${issue.kind}: ${issue.message}`);
+      continue;
     }
+    const idHint = issue.id ? ` id=${issue.id}` : "";
+    logDigest(`${batchLabel}: ${issue.kind} at ${issue.path}${idHint}`);
   }
 
-  const titleToItemIds = new Map<string, string[]>();
-  for (const item of items) {
-    const key = normalizeTitle(item.title);
-    const list = titleToItemIds.get(key) ?? [];
-    list.push(item.id);
-    titleToItemIds.set(key, list);
+  if (parsed.titleMatched > 0) {
+    logDigest(`${batchLabel}: matched ${parsed.titleMatched} paper(s) by title`);
   }
-
-  for (const row of rows) {
-    const id = row.id?.trim();
-    if (id && itemIds.has(id)) continue;
-
-    const titleKey = row.title?.trim() ? normalizeTitle(row.title) : "";
-    if (!titleKey) continue;
-
-    const matches = titleToItemIds.get(titleKey) ?? [];
-    if (matches.length !== 1) continue;
-
-    const matchedId = matches[0];
-    if (lineById.has(matchedId)) continue;
-
-    lineById.set(matchedId, row.digest_line);
-    llmTaggedIds.add(matchedId);
-    titleMatched += 1;
-  }
-
-  const keywordFallbackIds: string[] = [];
-  for (const item of items) {
-    if (!lineById.has(item.id)) {
-      keywordFallbackIds.push(item.id);
-    }
-  }
-
-  if (titleMatched > 0) {
-    logDigest(`${batchLabel}: matched ${titleMatched} paper(s) by title`);
-  }
-  if (keywordFallbackIds.length > 0) {
+  if (parsed.keywordFallbackIds.length > 0) {
     logDigest(
-      `${batchLabel}: keyword fallback for ${keywordFallbackIds.length} missing: ${keywordFallbackIds.join(", ")}`,
+      `${batchLabel}: keyword fallback for ${parsed.keywordFallbackIds.length} missing: ${parsed.keywordFallbackIds.join(", ")}`,
     );
   }
 
   const counts = { a: 0, b: 0, pre: 0, skip: 0 };
-  for (const line of lineById.values()) {
+  for (const line of parsed.lineById.values()) {
     if (line === "line-a") counts.a += 1;
     else if (line === "line-b") counts.b += 1;
     else if (line === "preprint") counts.pre += 1;
@@ -206,8 +153,6 @@ function resolveBatchTaggingResults(
   logDigest(
     `${batchLabel}: parsed · line-a ${counts.a}, line-b ${counts.b}, preprint ${counts.pre}, skip ${counts.skip}`,
   );
-
-  return { lineById, llmTaggedIds, titleMatched, keywordFallbackIds };
 }
 
 function mergeBatchOutcomes(a: BatchTaggingOutcome, b: BatchTaggingOutcome): BatchTaggingOutcome {
@@ -275,14 +220,15 @@ async function classifyTaggingBatchOnce(
     logDigest(`${batchLabel}: warning: JSON taken from reasoning_content`);
   }
 
-  let parsed;
-  try {
-    parsed = llmResponseSchema.parse(parseJsonFromLlmContent(content));
-  } catch (parseError) {
+  const parsed = parseTaggingBatchResponse(content, items);
+  logTaggingParseOutcome(batchLabel, parsed);
+
+  // 整體 JSON／頂層 shape 失敗才整批丟出；部分 item 壞掉則 salvage 合法列。
+  if (parsed.batchFailed) {
+    const kind = parsed.issues[0]?.kind ?? "unknown";
     const preview = content.trim().slice(0, 400);
     const wrapped = new Error(
-      `${batchLabel}: invalid JSON (finish_reason=${finishReason}, ${content.length} chars): ${preview}${content.length > 400 ? "…" : ""}`,
-      { cause: parseError },
+      `${batchLabel}: invalid JSON (finish_reason=${finishReason}, ${content.length} chars, ${kind}): ${preview}${content.length > 400 ? "…" : ""}`,
     );
     if (items.length > 1 && shouldRetrySplitBatch(wrapped, finishReason)) {
       throw wrapped;
@@ -290,5 +236,10 @@ async function classifyTaggingBatchOnce(
     throw wrapped;
   }
 
-  return resolveBatchTaggingResults(items, parsed.results, batchLabel);
+  return {
+    lineById: parsed.lineById,
+    llmTaggedIds: parsed.llmTaggedIds,
+    titleMatched: parsed.titleMatched,
+    keywordFallbackIds: parsed.keywordFallbackIds,
+  };
 }

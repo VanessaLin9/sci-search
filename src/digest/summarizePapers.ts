@@ -17,15 +17,14 @@ import { waitForDigestFallbackRetry } from "./digestFallbackRetry.js";
  *
  * SDK `summarizeMaxRetries` 應為 0；retry／wait／fallback 由本層決定（避免 SDK 再撞同一個 overloaded worker）。
  * LLM HTTP 走 `callDigestChatCompletion`（gate=`digest-summarize`）。
+ * 單篇 structured-output 契約 owner：`parseSummarizeResponse`。
  */
-import { z } from "zod";
 import type { Clock } from "../routing/clock.js";
 import { systemClock } from "../routing/clock.js";
 import {
   classifyRoutingFailure,
   type ClassifiedRoutingFailure,
 } from "../routing/classifyRoutingFailure.js";
-import { parseJsonFromLlmContent } from "../routing/parseLlmJson.js";
 import { createRoutingBudget, MIN_USEFUL_REQUEST_MS, type RoutingBudget } from "../routing/routingBudget.js";
 import { callDigestChatCompletion } from "./callDigestChat.js";
 import {
@@ -36,6 +35,13 @@ import {
 } from "./config.js";
 import { extractDigestMessageContent } from "./extractDigestContent.js";
 import { logDigest } from "./digestLog.js";
+import {
+  formatSummarizeParseSummary,
+  parseSummarizeResponse,
+  SummarizeStructuredOutputError,
+  type SummarizeParseFailureKind,
+} from "./parseSummarizeResponse.js";
+import { emptyStructuredParseSummary, type StructuredParseSummary } from "./parseStructuredOutput.js";
 import { runWithConcurrency } from "./runWithConcurrency.js";
 import { llmModelUsage, observedLlmModel, type DigestSummarizeModels } from "../llm/llmModelUsage.js";
 import {
@@ -45,13 +51,6 @@ import {
 import { toDigestSummarizeInput } from "./toSummarizeInput.js";
 import type { DigestSummarizeStats } from "./types.js";
 import type { ClassifiedPaper, SourceScope } from "../types.js";
-
-const summarizeResponseSchema = z.object({
-  id: z.string(),
-  title_zh: z.string().min(1),
-  summary_zh: z.string().min(1),
-  topic_tags: z.array(z.string()).min(1).max(8),
-});
 
 export type PaperSummarizeFields = {
   titleZh: string;
@@ -79,6 +78,7 @@ type SummarizeOneFailure = {
   observed?: string;
   durationMs: number;
   failure: ClassifiedRoutingFailure;
+  parseKind?: SummarizeParseFailureKind | "provider_failure";
   budgetSkipped?: boolean;
 };
 
@@ -165,19 +165,44 @@ async function attemptSummarize(options: {
     const usageHint = usage
       ? `, tokens ${usage.completion_tokens ?? "?"} completion`
       : "";
-    const { content, usedReasoningFallback } = extractDigestMessageContent(
-      completion.choices[0]?.message,
-    );
+    let content: string;
+    let usedReasoningFallback: boolean;
+    try {
+      ({ content, usedReasoningFallback } = extractDigestMessageContent(
+        completion.choices[0]?.message,
+      ));
+    } catch (extractError) {
+      const message = extractError instanceof Error ? extractError.message : String(extractError);
+      throw new SummarizeStructuredOutputError({
+        ok: false,
+        failureKind: "json_parse",
+        issues: [{ kind: "json_parse", message }],
+        summary: emptyStructuredParseSummary(1),
+      });
+    }
     if (usedReasoningFallback) {
       logDigest(`${label}: warning: JSON taken from reasoning_content`);
     }
     if (!content?.trim()) {
-      throw new Error("empty output");
+      throw new SummarizeStructuredOutputError({
+        ok: false,
+        failureKind: "json_parse",
+        issues: [{ kind: "json_parse", message: "empty output" }],
+        summary: emptyStructuredParseSummary(1),
+      });
     }
 
-    const parsed = summarizeResponseSchema.parse(parseJsonFromLlmContent(content));
-    if (parsed.id !== paper.id) {
-      throw new Error(`id mismatch (expected ${paper.id}, got ${parsed.id})`);
+    const parsed = parseSummarizeResponse(content, paper.id);
+    logDigest(`${label}: ${formatSummarizeParseSummary(parsed.summary)}`);
+    if (!parsed.ok) {
+      for (const issue of parsed.issues) {
+        if (issue.kind === "json_parse" || issue.kind === "schema_shape") {
+          logDigest(`${label}: ${parsed.failureKind} ${issue.kind}: ${issue.message}`);
+        } else {
+          logDigest(`${label}: ${parsed.failureKind} ${issue.kind} at ${issue.path}`);
+        }
+      }
+      throw new SummarizeStructuredOutputError(parsed);
     }
 
     const durationMs = clock.now() - startedAt;
@@ -185,16 +210,12 @@ async function attemptSummarize(options: {
       `${label}: ok · model=${model}` +
         (observed && observed !== model ? ` observed=${observed}` : "") +
         ` role=${role} durationMs=${durationMs} ` +
-        `(${parsed.topic_tags.length} tags, finish_reason=${finishReason}${usageHint})`,
+        `(${parsed.fields.topicTags.length} tags, finish_reason=${finishReason}${usageHint})`,
     );
     return {
       ok: true,
       id: paper.id,
-      fields: {
-        titleZh: parsed.title_zh.trim(),
-        summaryZh: parsed.summary_zh.trim(),
-        topicTags: parsed.topic_tags.map((tag) => tag.trim()).filter(Boolean),
-      },
+      fields: parsed.fields,
       role,
       model,
       observed,
@@ -202,12 +223,14 @@ async function attemptSummarize(options: {
     };
   } catch (error) {
     const durationMs = clock.now() - startedAt;
+    const parseKind =
+      error instanceof SummarizeStructuredOutputError ? error.parseKind : "provider_failure";
     const failure = classifyRoutingFailure(error);
     logDigest(
       `${label}: failed · model=${model}` +
         (observed && observed !== model ? ` observed=${observed}` : "") +
         ` role=${role} durationMs=${durationMs} ` +
-        `kind=${failure.kind}` +
+        `kind=${failure.kind} parse=${parseKind}` +
         (failure.status != null ? ` status=${failure.status}` : "") +
         ` (${failure.message})`,
     );
@@ -219,6 +242,7 @@ async function attemptSummarize(options: {
       observed,
       durationMs,
       failure,
+      parseKind,
     };
   }
 }
@@ -406,6 +430,18 @@ export async function summarizeFeaturedPapers(options: {
   const primaryObserved: string[] = [];
   const fallbackObserved: string[] = [];
   const failedPapers: Array<{ paper: ClassifiedPaper; index: number }> = [];
+  const parseCounts = {
+    json_parse: 0,
+    schema_validation: 0,
+    id_mismatch: 0,
+    provider_failure: 0,
+  };
+
+  const noteParseFailure = (result: SummarizeOneResult) => {
+    if (result.ok) return;
+    const kind = result.parseKind ?? "provider_failure";
+    parseCounts[kind] += 1;
+  };
 
   for (let index = 0; index < primaryResults.length; index += 1) {
     const result = primaryResults[index];
@@ -414,6 +450,7 @@ export async function summarizeFeaturedPapers(options: {
       primarySucceeded += 1;
     } else {
       failedPapers.push({ paper: featured[index], index });
+      noteParseFailure(result);
     }
     if (result.observed) primaryObserved.push(result.observed);
   }
@@ -450,6 +487,7 @@ export async function summarizeFeaturedPapers(options: {
         fallbackSucceeded += 1;
       } else {
         failed += 1;
+        noteParseFailure(result);
       }
       if (result.observed) fallbackObserved.push(result.observed);
     }
@@ -462,6 +500,15 @@ export async function summarizeFeaturedPapers(options: {
 
   const llmSummarized = primarySucceeded + fallbackSucceeded;
   const failedIds = featured.filter((paper) => !fieldsById.has(paper.id)).map((paper) => paper.id);
+  const phaseSummary: StructuredParseSummary = {
+    requested: featured.length,
+    valid: llmSummarized,
+    salvaged: llmSummarized,
+    invalid: parseCounts.schema_validation,
+    missing: failed,
+    duplicate: 0,
+    unknown: parseCounts.id_mismatch,
+  };
   if (failedIds.length > 0) {
     logDigest(
       `WARNING chinese_incomplete stage=summarize failed=${failed} ids=${JSON.stringify(failedIds)}`,
@@ -470,6 +517,11 @@ export async function summarizeFeaturedPapers(options: {
   logDigest(
     `summarize done: ${llmSummarized} LLM ` +
       `(primary=${primarySucceeded}, fallback=${fallbackSucceeded}), ${failed} failed`,
+  );
+  logDigest(
+    `summarize parse: ${formatSummarizeParseSummary(phaseSummary)} ` +
+      `json_parse=${parseCounts.json_parse} schema_validation=${parseCounts.schema_validation} ` +
+      `id_mismatch=${parseCounts.id_mismatch} provider_failure=${parseCounts.provider_failure}`,
   );
 
   return {
