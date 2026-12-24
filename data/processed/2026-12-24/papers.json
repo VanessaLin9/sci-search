@@ -1,0 +1,917 @@
+{
+  "furtherReadingCapped": [
+    {
+      "id": "10.1038/d41586-026-03943-x",
+      "doi": "10.1038/d41586-026-03943-x",
+      "url": "https://www.nature.com/articles/d41586-026-03943-x"
+    },
+    {
+      "id": "10.1038/s41586-026-11564-7",
+      "doi": "10.1038/s41586-026-11564-7",
+      "url": "https://www.nature.com/articles/s41586-026-11564-7"
+    },
+    {
+      "id": "10.1038/s41586-026-11327-4",
+      "doi": "10.1038/s41586-026-11327-4",
+      "url": "https://www.nature.com/articles/s41586-026-11327-4"
+    },
+    {
+      "id": "10.1038/d41586-026-04097-6",
+      "doi": "10.1038/d41586-026-04097-6",
+      "url": "https://www.nature.com/articles/d41586-026-04097-6"
+    },
+    {
+      "id": "10.1038/d41586-026-04132-6",
+      "doi": "10.1038/d41586-026-04132-6",
+      "url": "https://www.nature.com/articles/d41586-026-04132-6"
+    },
+    {
+      "id": "10.1038/d41586-026-04022-x",
+      "doi": "10.1038/d41586-026-04022-x",
+      "url": "https://www.nature.com/articles/d41586-026-04022-x"
+    },
+    {
+      "id": "10.1038/d41586-026-04072-1",
+      "doi": "10.1038/d41586-026-04072-1",
+      "url": "https://www.nature.com/articles/d41586-026-04072-1"
+    },
+    {
+      "id": "10.1038/d41586-026-03863-w",
+      "doi": "10.1038/d41586-026-03863-w",
+      "url": "https://www.nature.com/articles/d41586-026-03863-w"
+    },
+    {
+      "id": "10.1038/s41586-026-11435-1",
+      "doi": "10.1038/s41586-026-11435-1",
+      "url": "https://www.nature.com/articles/s41586-026-11435-1"
+    },
+    {
+      "id": "10.1038/s41586-026-11420-8",
+      "doi": "10.1038/s41586-026-11420-8",
+      "url": "https://www.nature.com/articles/s41586-026-11420-8"
+    },
+    {
+      "id": "10.1038/s41586-026-11442-2",
+      "doi": "10.1038/s41586-026-11442-2",
+      "url": "https://www.nature.com/articles/s41586-026-11442-2"
+    },
+    {
+      "id": "10.1038/s41586-026-11460-0",
+      "doi": "10.1038/s41586-026-11460-0",
+      "url": "https://www.nature.com/articles/s41586-026-11460-0"
+    },
+    {
+      "id": "10.1038/d41586-026-03858-7",
+      "doi": "10.1038/d41586-026-03858-7",
+      "url": "https://www.nature.com/articles/d41586-026-03858-7"
+    },
+    {
+      "id": "10.1038/s41586-026-11451-1",
+      "doi": "10.1038/s41586-026-11451-1",
+      "url": "https://www.nature.com/articles/s41586-026-11451-1"
+    }
+  ],
+  "reportDate": "2026-12-24",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 6,
+        "onReportDateCount": 6,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "succeeded",
+      "furtherReadingCapped": 14,
+      "coverage": {
+        "intakeCount": 75,
+        "rawItemCount": 75,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 9,
+        "rawItemCount": 26,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-ecology-evolution: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 2,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 4,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-immunology: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-microbiology: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 90,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 81,
+        "rawItemCount": 87,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "elife",
+      "sourceName": "eLife",
+      "status": "not-attempted",
+      "reason": "not-collected"
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 19,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 8,
+        "onReportDateCount": 8,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 0,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "zeroReason": "empty-feed"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-24T17:22:23.343Z",
+  "papers": [
+    {
+      "id": "10.1016/j.cell.2026.11.042",
+      "title": "Architectures of genetic therapy: Innovation in epilepsy",
+      "journal": "Cell",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01456-X?rss=yes",
+      "doi": "10.1016/j.cell.2026.11.042",
+      "abstract": "In a recent NEJM Correspondence, Dai et al. present a first-in-human trial using intrahippocampal delivery of an AAV-encoded inhibitory chemogenetic receptor, reducing seizure frequency by 92.6% in three adults with temporal lobe epilepsy. This Preview places the study within the broader context of emerging genetic approaches to epilepsy.",
+      "sourceId": "cell",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "基因治療架構：癲癇治療的創新",
+      "summaryZh": "本篇預覽文章探討了一項近期發表於《NEJM》的首次人體試驗，該試驗透過海馬迴內遞送腺相關病毒（AAV）編碼的抑制性化學遺傳學受體，使三名顳葉癲癇成人的發作頻率降低了 92.6%。此研究將這項成果置於更廣泛的背景中，檢視了新興的癲癇基因治療方法。這有助於理解基因治療在神經系統疾病中的創新應用與發展脈絡。",
+      "topicTags": [
+        "gene-therapy",
+        "epilepsy",
+        "neuroscience"
+      ]
+    },
+    {
+      "id": "10.1016/j.cell.2026.11.041",
+      "title": "A vitamin checkpoint for antitumor CD8+ T cells",
+      "journal": "Cell",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01455-8?rss=yes",
+      "doi": "10.1016/j.cell.2026.11.041",
+      "abstract": "In this issue of Cell, Chen and colleagues identify vitamin B2 (VB2) competition as a mechanism of metabolic immune evasion. Differential expression of VB2 transporters between tumor cells and CD8⁺ T cells limits T cell nutrient uptake, weakens antioxidant defenses, and increases susceptibility to ferroptosis, revealing new opportunities to support antitumor immunity.",
+      "sourceId": "cell",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "抗腫瘤 CD8+ T 細胞的維生素檢查點",
+      "summaryZh": "本研究指出維生素 B2（VB2）競爭是代謝免疫逃脫的一種機制。腫瘤細胞與 CD8⁺ T 細胞之間 VB2 運輸蛋白的差異表現，限制了 T 細胞的營養攝取、減弱其抗氧化防禦並增加對鐵死亡（ferroptosis）的敏感性。這項發現揭示了支持抗腫瘤免疫的新契機。",
+      "topicTags": [
+        "immunology",
+        "cancer",
+        "metabolism",
+        "t-cells"
+      ]
+    },
+    {
+      "id": "10.1016/j.cell.2026.11.014",
+      "title": "Inducing cancer ferroptosis with chemical probes in vivo",
+      "journal": "Cell",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01396-6?rss=yes",
+      "doi": "10.1016/j.cell.2026.11.014",
+      "abstract": "In this issue of Cell, Naowarojna et al. and Pan et al. report chemical probes for inducing ferroptosis in mouse cancer models. These probes will define cancer contexts for which ferroptosis may be an effective therapeutic approach and suggest that this mode of cell death can be safely and selectively triggered in tumors.",
+      "sourceId": "cell",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "cancer"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "以化學探針在活體內誘導癌症細胞鐵死亡",
+      "summaryZh": "Naowarojna 等人與 Pan 等人於《Cell》期刊報導了用於在小鼠癌症模型中誘導鐵死亡的化學探針。這些探針將有助於界定鐵死亡作為有效治療方法的癌症情境，並顯示此種細胞死亡模式能在腫瘤中安全且具選擇性地被觸發。",
+      "topicTags": [
+        "cancer",
+        "ferroptosis",
+        "chemical-probes",
+        "in-vivo"
+      ]
+    },
+    {
+      "id": "10.1016/j.cell.2026.11.040",
+      "title": "The gut microbiome: A window to the cancer-bearing host",
+      "journal": "Cell",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01457-1?rss=yes",
+      "doi": "10.1016/j.cell.2026.11.040",
+      "abstract": "In this issue of Cell, Yang et al. establish a large, real-world, pan-cancer microbiome cohort, distinguishing shared and cancer-specific microbial alterations and extending clinical relevance beyond immune checkpoint inhibitors. Their findings motivate prospective studies evaluating microbiome profiling to diagnose cancer-associated dysbiosis, refine prognostication, predict treatment-related toxicity, and guide therapeutic decisions.",
+      "sourceId": "cell",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "cancer",
+        "microbiome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "腸道微生物組：通往帶癌宿主的窗口",
+      "summaryZh": "本研究建立了一個大型的真實世界泛癌微生物組世代，藉此區分出共有的與癌症特異性的微生物改變，並將臨床相關性延伸至免疫檢查點抑制劑（immune checkpoint inhibitors）之外。研究結果促使未來進行前瞻性研究，評估利用微生物組分析來診斷癌症相關的菌叢失調（dysbiosis）、改善預後評估、預測治療相關毒性，以及指導治療決策。",
+      "topicTags": [
+        "gut-microbiome",
+        "cancer",
+        "microbiome"
+      ]
+    },
+    {
+      "id": "10.1016/j.cell.2026.11.020",
+      "title": "A scent of safety in numbers",
+      "journal": "Cell",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01402-9?rss=yes",
+      "doi": "10.1016/j.cell.2026.11.020",
+      "abstract": "In this issue of Cell, Yuan et al. show that communal oviposition in locust depends on egg-associated bacteria producing a volatile that deters predators. Uncovering the molecular mechanisms underlying its production and detection across bacteria, locusts and ants, they reveal how microbial signals can couple reproductive coordination with offspring defense.",
+      "sourceId": "cell",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "群聚中的安全氣息",
+      "summaryZh": "本期 Cell 的研究顯示，蝗蟲的集體產卵行為取決於與卵相關的細菌，這些細菌會產生能威懾掠食者的揮發性物質。研究團隊揭示了該物質在細菌、蝗蟲與螞蟻間產生物理與檢測機制的分子基礎，展現出微生物訊號如何將繁殖協調與後代防禦連結起來。這項發現闡明瞭跨物種的化學溝通機制，對於理解微生物在昆蟲生態與防禦中的角色具有重要意義。",
+      "topicTags": [
+        "microbiology",
+        "chemical-ecology",
+        "behavior",
+        "insect"
+      ]
+    },
+    {
+      "id": "10.1016/j.cell.2026.11.029",
+      "title": "Habitat for immunity: How the gut environment shapes long-lived IgA responses to microbiota versus enteropathogens",
+      "journal": "Cell",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01411-X?rss=yes",
+      "doi": "10.1016/j.cell.2026.11.029",
+      "abstract": "This review covers the development and biology of IgA, the antibody most abundant and critical for mucosal immunity. Further, a model is proposed for making long-lived IgA plasma cells that may help with the development of vaccines toward durable, sterilizing mucosal immunity.",
+      "sourceId": "cell",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "biology",
+        "development"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "免疫的棲息地：腸道環境如何形對抗微生物群與腸道病原體的長壽 IgA 反應",
+      "summaryZh": "本篇評論探討了黏膜免疫中數量最多且至關重要的抗體 IgA 之發展與生物學特性。文中進一步提出了一個關於產生長壽 IgA 漿細胞的模型，可能有助於開發能夠提供持久且具殺菌效果之黏膜免疫的疫苗。這些研究結果對於理解腸道環境如何形塑長期免疫反應具有重要意義。",
+      "topicTags": [
+        "mucosal-immunity",
+        "iga",
+        "microbiota",
+        "vaccines"
+      ]
+    },
+    {
+      "id": "10.1038/d41586-026-03609-8",
+      "title": "Ancient teeth in southern China are from an unresolved hominin lineage",
+      "journal": "Nature",
+      "publishedDate": "2026-12-23T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/d41586-026-03609-8",
+      "doi": "10.1038/d41586-026-03609-8",
+      "sourceId": "nature",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "中國南方出土的古代牙齒屬於未解明的人屬演化支"
+    },
+    {
+      "id": "10.1038/d41586-026-03871-w",
+      "title": "AI can use smartwatch signals to detect high blood pressure",
+      "journal": "Nature",
+      "publishedDate": "2026-12-23T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/d41586-026-03871-w",
+      "doi": "10.1038/d41586-026-03871-w",
+      "sourceId": "nature",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "AI 可利用智慧手錶訊號偵測高血壓"
+    },
+    {
+      "id": "10.1038/d41586-026-04096-7",
+      "title": "‘Molecular earthquakes’ ripple through Earth’s main methane-producing enzyme",
+      "journal": "Nature",
+      "publishedDate": "2026-12-23T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/d41586-026-04096-7",
+      "doi": "10.1038/d41586-026-04096-7",
+      "sourceId": "nature",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "「分子地震」在地球主要產甲烷酶中掀起波瀾"
+    },
+    {
+      "id": "10.1038/s41586-026-11469-5",
+      "title": "A neural clock underlying an auditory memory",
+      "journal": "Nature",
+      "publishedDate": "2026-12-23T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41586-026-11469-5",
+      "doi": "10.1038/s41586-026-11469-5",
+      "sourceId": "nature",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "建構聽覺記憶的神經時鐘"
+    },
+    {
+      "id": "10.1038/s41586-026-11429-z",
+      "title": "Bottromycin inhibits translation by trapping EF-Tu–Gly-tRNA on the ribosome",
+      "journal": "Nature",
+      "publishedDate": "2026-12-23T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41586-026-11429-z",
+      "doi": "10.1038/s41586-026-11429-z",
+      "sourceId": "nature",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "博特羅黴素透過將 EF-Tu–Gly-tRNA 困在核糖體上來抑制轉譯"
+    },
+    {
+      "id": "10.1038/s41467-026-80804-1",
+      "title": "Mcm10 and RecQL4 activate the eukaryotic replicative helicase CMG in metazoa",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80804-1",
+      "doi": "10.1038/s41467-026-80804-1",
+      "abstract": "How the CMG helicase is activated during replication initiation is poorly understood. Here, the authors use single-molecule imaging and ensemble biochemistry to show that RecQL4 and Mcm10 have overlapping roles in CMG activation. Mcm10 masks initiation defects caused by pathologic RecQL4 mutations.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "Mcm10 與 RecQL4 活化後生動物的真核複製解旋酶 CMG",
+      "summaryZh": "本研究利用單分子成像與群體生化分析，探討真核生物複製起始時 CMG 解旋酶的活化機制。結果顯示，RecQL4 與 Mcm10 在 CMG 活化過程中具有重疊的功能角色。此外，Mcm10 還能掩蓋由病理性 RecQL4 突變所引起的起始缺陷。",
+      "topicTags": [
+        "dna-replication",
+        "helicase",
+        "biochemistry",
+        "single-molecule-imaging"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80922-w",
+      "title": "Prioritizing healthcare workers for Lassa fever vaccination in Nigeria",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80922-w",
+      "doi": "10.1038/s41467-026-80922-w",
+      "abstract": "This work estimates the burden of Lassa fever in Nigerian healthcare workers. Per-dose benefits of a hypothetical vaccine are predicted to be three times greater when targeting healthcare workers relative to other population groups in the community.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "優先為奈及利亞醫護人員接種拉薩熱疫苗",
+      "summaryZh": "這項研究估算了奈及利亞醫護人員的拉薩熱（Lassa fever）疾病負擔。研究預測，針對醫護人員施打假設性疫苗的每劑效益，比針對社區中其他人口群體高出三倍。此結果對於資源有限環境下的疫苗接種策略規劃具重要參考價值。",
+      "topicTags": [
+        "vaccination",
+        "healthcare-workers",
+        "infectious-disease",
+        "public-health"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80927-5",
+      "title": "Cross-sectional study of highly pathogenic avian influenza H5 virus exposure among goats and sheep in Pakistan",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80927-5",
+      "doi": "10.1038/s41467-026-80927-5",
+      "abstract": "Authors show serological evidence of exposure in goats and sheep to highly pathogenic avian influenza H5N1 in Pakistan. This highlights that small ruminants are overlooked hosts and broader influenza surveillance is needed for pandemic preparedness.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "巴基斯坦山羊與綿羊暴露於高病原性禽流感 H5 病毒之橫斷面研究",
+      "summaryZh": "本研究顯示巴基斯坦的山羊與綿羊具有暴露於高病原性禽流感 H5N1 的血清學證據。這項結果突顯出小型反芻動物是易遭忽略的宿主，並指出為了大流行防疫準備，需要擴大流感監測範圍。",
+      "topicTags": [
+        "avian-influenza",
+        "virology",
+        "surveillance",
+        "epidemiology"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80857-2",
+      "title": "Feeding-mode-defined microbial communities modulate prebiotic responses and alter colonic motility in early life",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80857-2",
+      "doi": "10.1038/s41467-026-80857-2",
+      "abstract": "Here, using donor-derived infant faecal fermentations, the authors show that prebiotics modulate microbial communities differently depending on whether infants are breastfed or formula-fed, and in an experimental gut model, identify substances produced by gut bacteria that influence intestinal movement.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "以進食模式定義的微生物群落調節益生元反應並改變早期結腸動力學",
+      "summaryZh": "研究者利用供體來源的嬰兒糞便發酵模型，發現益生元會根據嬰兒是母乳餵養或配方餵養，以不同方式調節微生物群落。在實驗腸道模型中，研究人員識別出由腸細菌產生的物質，可影響腸道運動。",
+      "topicTags": [
+        "microbiome",
+        "prebiotic",
+        "infant",
+        "gut-motility"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80076-9",
+      "title": "Structural insights into molecular mechanisms underlying the functional activity of protease-activated receptor 4",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80076-9",
+      "doi": "10.1038/s41467-026-80076-9",
+      "abstract": "PAR4 is a platelet receptor involved in blood clotting, but its activation mechanism remains unclear. Here, authors use cryo-EM and functional studies to reveal PAR4 activation and G protein-coupling and how they are modulated in a PAR4 A120T variant.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "蛋白酶活化受體 4 功能活性之分子機制的結構洞察",
+      "summaryZh": "本研究探討血小板受體 PAR4 的活化機制，因為其活化機制先前仍不清楚。作者利用冷凍電子顯微鏡（cryo-EM）與功能性研究，揭示了 PAR4 的活化及 G 蛋白質偶聯機制，以及這些過程如何受到 PAR4 A120T 變異體的調控。這些發現有助於深入理解該受體的功能活性與相關分子機制。",
+      "topicTags": [
+        "structural-biology",
+        "cryo-em",
+        "receptor",
+        "platelet"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 36,
+      "passedByScope": 6,
+      "llmClassified": 30,
+      "llmYes": 24,
+      "llmNotSure": 0,
+      "llmNo": 6,
+      "keywordFallbackClassified": 0,
+      "keywordFallbackYes": 0,
+      "keywordFallbackNo": 0,
+      "included": 30,
+      "excluded": 6,
+      "llmPrimaryClassified": 29,
+      "llmFallbackClassified": 1
+    },
+    "model": {
+      "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "observed": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "fallbackReasons": {
+        "parse_or_other": 1
+      },
+      "primarySucceeded": 29,
+      "keywordFallback": 0,
+      "fallback": {
+        "requested": "gemini-3.5-flash-lite",
+        "observed": [
+          "gemini-3.5-flash-lite"
+        ],
+        "succeeded": 1
+      }
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 22,
+      "fallbackSucceeded": 8,
+      "keywordFallback": 0,
+      "threshold": 0.75,
+      "llmClassified": 30,
+      "llmTagged": 30,
+      "llmLineA": 1,
+      "llmLineB": 29,
+      "fallback": 0,
+      "fallbackLineA": 0,
+      "fallbackLineB": 0,
+      "failures": 0
+    },
+    "selection": {
+      "total": 16,
+      "candidates": 16,
+      "featured": 11,
+      "overflow": 5,
+      "lineA": 1,
+      "lineB": 15,
+      "preprint": 0,
+      "skip": 0,
+      "featuredLineA": 1,
+      "featuredLineB": 10,
+      "featuredPreprint": 0,
+      "overflowLineA": 0,
+      "overflowLineB": 5,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 11,
+      "llmSummarized": 11,
+      "primarySucceeded": 10,
+      "fallbackSucceeded": 1,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 5,
+      "llmTranslated": 5,
+      "primarySucceeded": 5,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "observed": [
+          "nvidia/nemotron-3.5-lightning-30b-a3b"
+        ],
+        "fallbackReasons": {
+          "parse_or_other": 1
+        },
+        "primarySucceeded": 22,
+        "keywordFallback": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 8
+        },
+        "llmTagged": 30
+      },
+      "summarize": {
+        "requested": 11,
+        "failed": 0,
+        "primary": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "fallbackReasons": {
+            "provider_error": 1
+          },
+          "succeeded": 10
+        },
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "observed": [
+            "nvidia/nemotron-3.5-lightning-30b-a3b"
+          ],
+          "succeeded": 1
+        }
+      },
+      "translate": {
+        "requested": 5,
+        "succeeded": 5,
+        "failed": 0,
+        "model": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ]
+        },
+        "primarySucceeded": 5,
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "succeeded": 0
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/s41586-026-11573-6",
+        "title": "Author Correction: Perovskite/silicon tandem solar modules for automotive photovoltaics",
+        "journal": "Nature",
+        "publishedDate": "2026-12-23T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41586-026-11573-6",
+        "doi": "10.1038/s41586-026-11573-6",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04135-3",
+        "title": "Tragic gene-editing deaths in children expose weaknesses in China’s ethics governance",
+        "journal": "Nature",
+        "publishedDate": "2026-12-21T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04135-3",
+        "doi": "10.1038/d41586-026-04135-3",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/d41586-026-04134-4",
+        "title": "Gene-editing animal study retracted following death of child",
+        "journal": "Nature",
+        "publishedDate": "2026-12-17T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/d41586-026-04134-4",
+        "doi": "10.1038/d41586-026-04134-4",
+        "sourceId": "nature"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80595-5",
+        "title": "Hydrogen-spillover-mediated electrochemical reductive extraction of uranium from seawater at low voltage",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-24T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80595-5",
+        "doi": "10.1038/s41467-026-80595-5",
+        "abstract": "A system utilizing a hydrogen spillover-mediated strategy achieves 96.6% uranium extraction from 10 L of natural seawater within 24 h at a low cell voltage of 0.7 V, with an energy consumption of 336.36 kWh kg−1 U.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80812-1",
+        "title": "Thresholds modulate the global-scale coupling between spring phenology and drought",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-24T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80812-1",
+        "doi": "10.1038/s41467-026-80812-1",
+        "abstract": "Drought effects on spring vegetation phenology remain unclear globally. This study suggests that drought-phenology coupling and its optimal drought timescale exhibit dual-threshold aridity patterns, are nonlinearly linked to productivity, and have strengthened globally.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80704-4",
+        "title": "Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-24T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80704-4",
+        "doi": "10.1038/s41467-026-80704-4",
+        "abstract": "The authors demonstrate activation-free room temperature NO2 sensing using a 3D van der Waals nanoarchitecture that increases accessible surface area and strengthens physisorption-driven gas response.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    }
+  ]
+}
