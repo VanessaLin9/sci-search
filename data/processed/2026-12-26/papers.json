@@ -1,0 +1,225 @@
+{
+  "reportDate": "2026-12-26",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 20,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-methods: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-genetics: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-ecology-evolution: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-biotechnology: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-cell-biology: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-neuroscience: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-immunology: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-microbiology: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 90,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 79,
+        "rawItemCount": 87,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 16,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Failed to fetch nature-communications: 503 Backend is unhealthy"
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 5,
+        "missingDateCount": 0,
+        "reportDateItemCount": 5,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-26",
+        "zeroReason": "filtered-out"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-26T16:29:06.083Z",
+  "papers": [],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 0,
+      "passedByScope": 0,
+      "llmClassified": 0,
+      "llmYes": 0,
+      "llmNotSure": 0,
+      "llmNo": 0,
+      "keywordFallbackClassified": 0,
+      "keywordFallbackYes": 0,
+      "keywordFallbackNo": 0,
+      "included": 0,
+      "excluded": 0
+    },
+    "model": {
+      "requested": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "threshold": 0.75,
+      "llmClassified": 0,
+      "llmTagged": 0,
+      "llmLineA": 0,
+      "llmLineB": 0,
+      "fallback": 0,
+      "fallbackLineA": 0,
+      "fallbackLineB": 0,
+      "failures": 0
+    },
+    "selection": {
+      "total": 0,
+      "candidates": 0,
+      "featured": 0,
+      "overflow": 0,
+      "lineA": 0,
+      "lineB": 0,
+      "preprint": 0,
+      "skip": 0,
+      "featuredLineA": 0,
+      "featuredLineB": 0,
+      "featuredPreprint": 0,
+      "overflowLineA": 0,
+      "overflowLineB": 0,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 0,
+      "llmSummarized": 0,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 0,
+      "llmTranslated": 0,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    }
+  }
+}
