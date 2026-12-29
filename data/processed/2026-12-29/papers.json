@@ -1,0 +1,647 @@
+{
+  "furtherReadingCapped": [],
+  "reportDate": "2026-12-29",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 75,
+        "rawItemCount": 75,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 20,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-methods did not return XML"
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-genetics did not return XML"
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-ecology-evolution did not return XML"
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 2,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-cell-biology did not return XML"
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 7,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 1,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-microbiology did not return XML"
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 90,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 54,
+        "rawItemCount": 87,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 14,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 59,
+        "missingDateCount": 0,
+        "reportDateItemCount": 59,
+        "onReportDateCount": 6,
+        "latestItemDate": "2026-12-29"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-29T18:10:36.664Z",
+  "papers": [
+    {
+      "id": "10.1038/s41593-026-02531-6",
+      "title": "Electrophysiologically defined neural excitability subtypes in males with idiopathic autism",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02531-6",
+      "doi": "10.1038/s41593-026-02531-6",
+      "abstract": "This study combines modeling, animal studies and data from male children with idiopathic autism to identify EEG signatures of excitation:inhibition balance, revealing two opposing neural excitability subtypes linked to differences in language, cognition and psychiatric symptoms.",
+      "sourceId": "nature-neuroscience",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "男性自閉症無明原因病例的電生理定義神經興奮性亞型",
+      "summaryZh": "此研究結合模擬、動物實驗與男性自閉症兒童的數據，識別出興奮與抑制平衡的腦電圖譜，發現兩種對立的神經興奮性亞型，與語言、認知及精神症狀的差異相關。",
+      "topicTags": [
+        "autism",
+        "neuroscience",
+        "electrophysiology",
+        "excitation-inhibition",
+        "language"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.23.776561",
+      "title": "Targeting Mitochondrial Dynamics is Antiarrhythmic in a Human Model of Inflammatory Atrial Fibrillation",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.23.776561v1",
+      "doi": "10.64898/2026.12.23.776561",
+      "abstract": "BACKGROUND: Atrial fibrillation (AF) is the most common cardiac arrhythmia and increases the risk of stroke and dementia. Acute, severe inflammation from sepsis or cardiac surgery, triggers new-onset AF within days, far faster than structural remodelling can occur. Whether pro-inflammatory cytokines alone generate re-entrant arrhythmia in human tissue, and whether the earliest changes are pharmacologically reversible, is unknown. METHODS: Human induced pluripotent stem cell-derived (hiPSC) engineered atrial patches and monolayers were exposed to a pro-inflammatory cytokine combination (ICC; IL-1{beta}, IL-6, IL-18, IFN{gamma}, TNF) for 24 hours. Readouts included multi-electrode array, mesoscopic optical mapping, single-cell RNA sequencing, quantitative proteomics, patch clamp, calcium transient analysis and immunocytochemistry. RESULTS: ICC slowed conduction velocity by 48% and prolonged field potential duration by 26%. No single cytokine reproduced the phenotype. 94% of ICC-exposed atrial patches developed re-entrant arrhythmia within 24 hours. Single-cell transcriptomics showed concordance with tissue samples from AF patients ({rho} = 0.33, P = 2.6 x 10-11) and identified suppressed contraction-excitation coupling, oxidative metabolism, and disrupted mitochondrial dynamics as early changes. Co-application of Mdivi-1 and teriflunomide protected the fission-fusion balance, preserved mitochondrial networks and sarcomere organisation, partially restored INa, and increased conduction velocity, reducing arrhythmic rotor sites more than either drug alone (Cohen d -2.80 versus -1.41 and -1.50). Pharmacological protection of mitochondrial dynamics also caused a sixfold increase the efficacy of the phase 2 atrial-ion channel directed drug AP30663 in restoring sinus rhythm. CONCLUSIONS: Pro-inflammatory cytokines alone reproducibly generate re-entrant arrhythmia in engineered human atrial tissue within 24 hours, providing a human relevant in vitro arrhythmia model for drugs screening. Preserving mitochondrial network integrity is antiarrhythmic and sensitizes arrhythmic tissue to atrial selective ion channel blockade, identifying mitochondrial fission-fusion modulation as a promising and complementary strategy to ion channel-targeted therapy for rhythm control in AF.",
+      "authors": [
+        "Thorpe, J.",
+        "Parker, G.",
+        "Contreras, O.",
+        "Cook, L. C.",
+        "Hancock, S. E.",
+        "Saha, S.",
+        "Humphreys, D. T.",
+        "Atif, M.",
+        "Young, P. E.",
+        "Romanov, V.",
+        "Bax, M.",
+        "Heitmann, S.",
+        "Ramalingam, J.",
+        "Windley, M.",
+        "Thekkedam, C.",
+        "Turner, N.",
+        "Stanley, C. P.",
+        "Harvey, R. P.",
+        "Vandenberg, J. I.",
+        "Hill, A. P."
+      ],
+      "articleType": "cell biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "標靶粒線體動態在發炎性心房顫動的人類模型中具有抗心律不整作用",
+      "summaryZh": "本研究利用人類誘導多能幹細胞衍生（hiPSC）的心房組織與單層細胞，探討促發炎細胞激素對心房顫動（AF）的影響。結果顯示，細胞激素組合（ICC）能在24小時內於人類心房組織中引發迴旋性心律不整，並導致傳導速度減慢、粒線體動態及收縮興奮偶聯受損。研究進一步發現，共同施用 Mdivi-1 與 teriflunomide 能保護粒線體的分裂－融合平衡並恢復部分心肌功能，進而減少心律不整發生率。這項發現提供了一個具人類相關性的體外心律不整模型，有助於未來藥物開發。",
+      "topicTags": [
+        "atrial-fibrillation",
+        "mitochondrial-dynamics",
+        "inflammation",
+        "stem-cells",
+        "arrhythmia"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.25.776652",
+      "title": "Targeting pro-inflammatory tissue-infiltrating T lymphocytes restores alveolar type 2 cells in the aging lung",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.25.776652v1",
+      "doi": "10.64898/2026.12.25.776652",
+      "abstract": "Alveolar type 2 (AT2) epithelial cells maintain pulmonary homeostasis and serve as progenitors for alveolar repair but undergo exhaustion and depletion with age. While chronic low-grade inflammation ('inflammaging') accompanies aging, how age-associated immune remodeling drives AT2 dysfunction remains unclear. Using whole-mount 3D imaging and single-cell RNA-sequencing with in vivo intravascular immune labeling, we show that aged mouse lungs develop prominent tertiary lymphoid structure (TLS)-like aggregates and accumulate clonally expanded Th1, Th17 and Tfh CD4 lymphocytes alongside interferon-gamma (IFN{gamma})-producing granzyme K (Gzmk+) CD8 T cells. These tissue-resident lymphocytes establish direct contact and communication with AT2 cells, which exhibit hyperactivated IFNg; signaling, suppressed WNT/B-catenin signaling, and reduced cell numbers. Depletion of either CD4 or CD8 T cells in aged mice attenuates alveolar epithelial interferon signatures, reverses age-associated transcriptional dysregulation and restores AT2 cell numbers. Furthermore, pharmacologic blockade of lymphotoxin-beta (LT{beta}R) signaling reduces T cell infiltration, attenuates interferon and stress responses, and restores WNT/B-catenin signaling in aged AT2 cells. Targeting immune-epithelial crosstalk thus emerges as a therapeutic strategy to restore alveolar progenitors and counteract age-related pulmonary decline.",
+      "authors": [
+        "Wendorff, A. A.",
+        "Brown, J.",
+        "Li, A. L.",
+        "Xie, Q.",
+        "Pai, J. A.",
+        "Chitiashvili, T.",
+        "Hake, K.",
+        "Malahias, E.",
+        "Li, K. M.",
+        "Nguyen, A.",
+        "Hendrickson, D. G.",
+        "Kenyon, C.",
+        "Gillich, A."
+      ],
+      "articleType": "cell biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "在衰老肺部靶向炎症浸润淋巴球可恢復肺泡上皮2型細胞",
+      "summaryZh": "研究者利用三維成像與單細胞轉錄測序，發現老年小鼠肺部形成類似三級淋巴器官的聚集體，並積聚大量擴增的Th1、Th17及Tfh CD4 T細胞以及產生干體K的IFNγ+ CD8 T細胞。這些組織駐留淋巴球與肺泡上皮2型細胞直接接觸，導致後者IFNγ信號過度活躍、WNT/B-catenin信號抑制以及細胞數量減少。通過清除CD4或CD8 T細胞，或阻斷淋巴毒素受體(LTβR)信號，可抑制T細胞浸潤，降低介素因子與壓力反應，恢復WNT信號並增加AT2細胞數量，顯示調節免疫上皮間接線是對抗衰老肺部衰退的潛在治療策略。",
+      "topicTags": [
+        "immunology",
+        "aging",
+        "lung",
+        "T cells",
+        "WNT signaling"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.10.772077",
+      "title": "Genotype-resolved single-cell transcriptomics reveals context-dependent effects of genetic variants",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.772077v2",
+      "doi": "10.64898/2026.12.10.772077",
+      "abstract": "Human genetic studies have identified a rapidly growing number of genes and genetic variants associated with human diseases and traits. Translating these genetic discoveries into biological mechanisms requires systematic functional characterization of the implicated variants. Variants within the same gene or regulatory element can exert heterogeneous and context-dependent effects, necessitating characterization of individual variants in biologically relevant cell types. Yet most functional studies interrogate relatively few variants or limited phenotypes, failing to capture the diverse consequences of genetic variation. Here, we developed Genotype-Resolved Individual-cell Transcriptomics (GRIT-seq), a scalable and cost-effective approach that enables genotype-resolved single-cell transcriptomic profiling with a standard droplet digital PCR (ddPCR) platform. By coupling GRIT-seq with prime editing, we directly linked individual genetic variants to their transcriptional consequences. Applying this approach to disease-associated coding and noncoding variants revealed variant-specific and cellular-context-dependent effects, including regulatory effects of schizophrenia-associated noncoding variants that emerged specifically upon neuronal differentiation. In addition, rare variants in SETD1A, a major schizophrenia risk gene, exhibited distinct effects on neuronal states and transcriptional programs, underscoring the importance of resolving variant effects individually. Together, these results establish GRIT-seq as an accessible and scalable framework for mapping genetic variation to cellular function, enabling systematic, context-resolved functional annotation of human genetic variation and helping bridge the gap between genetic discovery and biological mechanism.",
+      "authors": [
+        "Yang, H.",
+        "Chen, X.",
+        "Zhu, J.",
+        "Wu, W.",
+        "Sun, Y.",
+        "Gerwein, J.",
+        "Beaman, C.",
+        "Ye, Z.",
+        "Shen, Y."
+      ],
+      "articleType": "genomics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "基因型解析單細胞轉錄體學揭示基因變異的上下文依賴效應",
+      "summaryZh": "本研究開發了一種名為「Genotype-Resolved Individual-cell Transcriptomics (GRIT-seq)」的可擴展且具成本效益的方法，能透過標準微滴式數位相 PCR (ddPCR) 平臺進行基因型解析的單細胞轉錄體分析。透過將 GRIT-seq 與 prime editing 結合，研究團隊直接將個別基因變異與其轉錄後果連結起來。應用此方法於疾病相關的編碼與非編碼變異，揭示了具變異特異性與細胞上下文依賴性的效應，包含思覺失調症相關非編碼變異在神經元分化時特別顯現的調控效應。此外，思覺失調症主要風險基因 SETD1A 中的罕見變異對神經元狀態及轉錄程式展現出相異效應，突顯出個別解析變異效應的重要性。這些結果確立了 GRIT-seq 作為一項可用於將基因變異對應至細胞功能的框架，有助於彌平基因發現與生物學機制之間的差距。",
+      "topicTags": [
+        "single-cell",
+        "transcriptomics",
+        "genetics",
+        "functional-genomics"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.28.777218",
+      "title": "GenoRelay: ranking cell-cell signals by within-patient distinctiveness in single-cell data",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.28.777218v1",
+      "doi": "10.64898/2026.12.28.777218",
+      "abstract": "Introduction: Several ligand-receptor pairs can appear in every patient in a study. GenoRelay identifies which of these equally common signals stand out within each patient. Methods: GenoRelay, an open-source Python package, converts LIANA+ specificity scores from single-cell RNA data to ranks within each patient. It compares each candidate with up to 20 interactions from that patient matched on expression levels and detection rates. It reports recurrence, patient-level support and the number of close matches. The external validation plans were recorded and hashed before either cohort was scored. Results: In five lung cancer cohorts, 17 interactions between myeloid cells and regulatory T cells appeared in all 34 patients. All 17 tied for first by recurrence. By distinctiveness, CD86-CTLA4 ranked first among 253 candidates and COPA-CD74 tied for 233rd. Expression-matched comparisons supported CD86-CTLA4 in all 34 patients and COPA-CD74 in none. CD86-CTLA4 ranked in the top 5% in 31 of 34 patients and in 35 of 41 additional patients from two independent lung studies. In a separate lung atlas (343 patients), stromal CXCL12 to T-cell CXCR4 outranked APP-CD74 in all 336 patients with both interactions, including 213 with adenocarcinoma. The primary breast cancer analysis covered 99 interactions that raw LIANA+ scores could rank across six studies (104 patients). Mean rank spread across studies was 0.2711 with GenoRelay placement and 0.2816 with raw LIANA+ (difference -0.0105, 95% bootstrap interval -0.0370 to 0.0240). The interval included zero. In a prespecified secondary analysis, CD86-CTLA4 ranked in the top 5% in 85 of 100 patients with this interaction. Matched comparisons supported CD86-CTLA4 in all 100 and APP-CD74 in 0 of 77. In both cancers, GenoRelay rankings varied less across studies than the CellChat and CellPhoneDB summaries computed through LIANA+. Shuffling cell labels in the original lung cohorts reduced the CD86-CTLA4 top 5% count from 31 of 34 to 0 of 8. Discussion: GenoRelay helps researchers choose among equally frequent signals by showing which stand out after expression matching and how many patients support each candidate.",
+      "authors": [
+        "Rahman, A.",
+        "Islam, M. T."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "GenoRelay：依據單一細胞數據在病人內部區分細胞間訊號",
+      "summaryZh": "本研究介紹 GenoRelay，一個開源 Python 套件，旨在根據單一細胞轉錄數據，在同一病人內部對細胞間訊號進行排名。研究者利用 LIANA+ 特異性分數，在每位病人中對候選訊號進行排名比較，並與該病人最多 20 個經表達量和檢測率匹配的互動進行對比。研究在五個肺癌資料集中發現，有 17 個巨噬細胞與調節性 T 細胞之間的互作出現在所有 34 位病人身上，其中 CD86-CTLA4 在 253 個候選訊號中脫穎而出，COPA-CD74 位於第 233 名。經過與表達量相匹配的比較後，CD86-CTLA4 在所有 34 位病人中均獲得支持，而 COPA-CD74 在任何病人中均無支持。此外，CD86-CTLA4 在 31 位 34 位病人中排名進入前 5%，並在兩個獨立肺部研究的 41 位額外病人中重複出現。在另一個包含 343 位病人的肺部資料集中，間皮細胞將 CXCL12 訊號傳遞至 T 細胞的 CXCR4 互作在 336 位同時具備兩者的病人中均優於 APP-CD74，其中包括 213 位腺癌病人。",
+      "topicTags": [
+        "single-cell",
+        "cancer",
+        "immunology",
+        "ligand-receptor",
+        "ranking"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.28.777211",
+      "title": "GRACE: Spatial Domain Identification in Serial Sections via Spatial Expression Gradient Graph and Continual Learning",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.28.777211v1",
+      "doi": "10.64898/2026.12.28.777211",
+      "abstract": "Spatial transcriptomics (ST) enables profiling of gene expression with spatial information. Accurate identification of spatial domains with similar expression patterns or biological functions is crucial in ST analysis, which requires capturing the spatial continuity of tissue microenvironments. This study proposes GRACE, a novel spatial domain identification framework for serial sections via spatial expression GRAdient graph and Continual lEarning. GRACE integrates a three-dimensional (3D) spatial expression gradient graph to capture continuous biological variations within individual slices, while employing a sequential continual learning paradigm to enforce microenvironmental consistency across adjacent slices. This dual mechanism effectively bridges intra-slice heterogeneity and inter-slice spatial continuity. Extensive benchmarks demonstrate that GRACE achieves superior performance compared to state-of-the-art methods and exhibits strong robustness across diverse ST platforms. Biologically, GRACE identifies invasive stromal niches in breast cancer and reconstructs intercellular communication networks in colorectal cancer, revealing insights missed by previous research. By precisely modeling the spatial continuity of microenvironments, GRACE facilitates new discoveries in elucidating biological mechanisms from 3D tissue contexts.",
+      "authors": [
+        "Zhang, M.",
+        "Wu, H.",
+        "Pan, Y.",
+        "Du, Q.",
+        "Dai, J.",
+        "Xu, K.",
+        "Lin, Y.",
+        "Shao, W.",
+        "Jiang, Q.",
+        "Yang, W.",
+        "Liu, Y."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "spatial transcriptomics",
+        "spatial domains",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "GRACE：透過空間基因表現梯度圖與持續學習識別連續切片空間域",
+      "summaryZh": "本研究提出 GRACE，一種用於連續切片空間轉錄組學的空間域識別框架。該方法透過三維空間基因表現梯度圖捕捉單一切片內的生物學變異，並結合序貫式持續學習機制，在相鄰切片間強化微環境一致性。實驗顯示，GRACE 在多種空間轉錄組平台上優於現有方法，並能識別乳腺癌侵袭性胚層小窩，以及重建結腸癌細胞間通訊網絡，揭示先前研究未發現的生物學見解。",
+      "topicTags": [
+        "spatial-transcriptomics",
+        "machine-learning",
+        "cancer-biology"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.28.777241",
+      "title": "Imaging-coupled omics reveals immune-evasive states of spontaneously micronucleated cells in esophageal adenocarcinoma",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-29",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.28.777241v1",
+      "doi": "10.64898/2026.12.28.777241",
+      "abstract": "Chromosomal instability (CIN) is a hallmark of cancer, yet how tumor cells survive persistent chromosome mis-segregation and evade immune surveillance remains poorly understood. Micronuclei, a frequent consequence of CIN, provide a window into these processes, but the inability to prospectively isolate viable, spontaneously micronucleated (MN) cells has limited their molecular and functional characterization. Here, we developed and applied a machine-learning-assisted, imaging-guided photolabeling and single-cell omics platform to selectively isolate and profile spontaneous MN cells from patient-derived esophageal adenocarcinoma (EAC) organoids. Integrating single-cell transcriptomics with functional perturbation assays revealed that MN cells exhibit suppressed chromosome-maintenance programs, metabolic and biosynthetic quiescence, compensatory upregulation of glutamate receptors, and reduced antigen-presentation pathways. These findings prompted us to investigate how MN cells contribute to the paradoxical immune resistance of CIN-high cancers. To directly connect immune-interaction behaviors with molecular states, we established a technically challenging workflow integrating two hours of live-cell imaging of autologous tumor-CD8+ T-cell co-cultures, computational tracking and classification of tumor-immune interactions, and image-guided selective photolabeling and isolation of MN and non-MN tumor cells together with their interacting T cells for single-cell RNA sequencing. Long-term live-cell imaging demonstrated that MN cells were less susceptible to autologous CD8+T-cell-mediated killing than non-MN cells. Molecular profiling of the interacting cell populations further revealed that MN-associated T cells acquired exhaustion-associated transcriptional features and upregulated myeloid-attracting cytokines, suggesting reciprocal tumor-immune dysfunction. Together, our findings identify spontaneous micronucleation as a marker of distinct tumor-cell states associated with immune evasion and establish a powerful approach for studying the dynamic tumor-immune interactions at molecular level.",
+      "authors": [
+        "Chen, T.-Y.",
+        "Akbarzadeh, M.",
+        "You, L.",
+        "Lopez-Cascales, M. T.",
+        "Sanders, J.",
+        "Huang, J.",
+        "Georgas, C.",
+        "Myrda, J.",
+        "van Vliet, J.",
+        "Notschaele, L.",
+        "Ederveen, T.",
+        "Chou, T.-C.",
+        "Garg, S.",
+        "Derks, S.",
+        "Chien, M.-P."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "結合成像與體學技術揭示食道腺癌中自發性微核細胞的免疫逃逸狀態",
+      "summaryZh": "本研究開發了一套結合機器學習與影像引導光標記的單細胞體學平台，藉此分離並分析來自病患來源食道腺癌（esophageal adenocarcinoma, EAC）類器官的自發性微核（micronucleated, MN）細胞。研究結果顯示，MN細胞表現出受抑制的染色體維護程式、代謝與生物合成靜止、代償性上調的麩胺酸受體，以及減少的抗原呈現途徑。長期活細胞成像進一步證實，MN細胞比非MN細胞對自體CD8+ T細胞介導的殺傷作用更具抵抗力。分子分析顯示與MN細胞互動的T細胞具有耗竭相關的轉錄特徵並上調了吸引骨髓細胞的細胞激素，暗示了雙向的腫瘤與免疫功能障礙。",
+      "topicTags": [
+        "single-cell",
+        "cancer",
+        "immunology",
+        "genomics"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80809-w",
+      "title": "Cell-autonomous immunity targets mitochondria in moyamoya disease",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-24T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80809-w",
+      "doi": "10.1038/s41467-026-80809-w",
+      "abstract": "The authors propose that the long-sought cause of cerebrovascular moyamoya disease lies in the misdirection of a cellular defense mechanism from invading pathogens towards intact mitochondria.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "細胞自主免疫將粒線體作為莫亞莫亞症的攻擊目標",
+      "summaryZh": "本研究提出，長久以來尋找的腦血管疾病莫亞莫亞症（moyamoya disease）成因，在於細胞防禦機制發生偏差，將原本針對入侵病原體的防禦轉向健康的粒線體。這項發現有助於深入理解該疾病的致病機制，並為未來相關研究提供新的方向。",
+      "topicTags": [
+        "cell-biology",
+        "immunology",
+        "mitochondria",
+        "moyamoya-disease"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 8,
+      "passedByScope": 7,
+      "llmClassified": 1,
+      "llmYes": 1,
+      "llmNotSure": 0,
+      "llmNo": 0,
+      "keywordFallbackClassified": 0,
+      "keywordFallbackYes": 0,
+      "keywordFallbackNo": 0,
+      "included": 8,
+      "excluded": 0,
+      "llmPrimaryClassified": 1,
+      "llmFallbackClassified": 0
+    },
+    "model": {
+      "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "observed": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "primarySucceeded": 1,
+      "keywordFallback": 0,
+      "fallback": {
+        "requested": "gemini-3.5-flash-lite",
+        "succeeded": 0
+      }
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 2,
+      "fallbackSucceeded": 0,
+      "keywordFallback": 0,
+      "threshold": 0.75,
+      "llmClassified": 2,
+      "llmTagged": 2,
+      "llmLineA": 0,
+      "llmLineB": 2,
+      "fallback": 0,
+      "fallbackLineA": 0,
+      "fallbackLineB": 0,
+      "failures": 0
+    },
+    "selection": {
+      "total": 8,
+      "candidates": 8,
+      "featured": 8,
+      "overflow": 0,
+      "lineA": 0,
+      "lineB": 2,
+      "preprint": 6,
+      "skip": 0,
+      "featuredLineA": 0,
+      "featuredLineB": 2,
+      "featuredPreprint": 6,
+      "overflowLineA": 0,
+      "overflowLineB": 0,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 8,
+      "llmSummarized": 8,
+      "primarySucceeded": 4,
+      "fallbackSucceeded": 4,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 0,
+      "llmTranslated": 0,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "observed": [
+          "nvidia/nemotron-3.5-lightning-30b-a3b"
+        ],
+        "primarySucceeded": 2,
+        "keywordFallback": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "succeeded": 0
+        },
+        "llmTagged": 2
+      },
+      "summarize": {
+        "requested": 8,
+        "failed": 0,
+        "primary": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "fallbackReasons": {
+            "provider_error": 4
+          },
+          "succeeded": 4
+        },
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "observed": [
+            "nvidia/nemotron-3.5-lightning-30b-a3b"
+          ],
+          "succeeded": 4
+        }
+      },
+      "translate": {
+        "requested": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "model": {
+          "requested": "gemini-3.5-flash-lite"
+        },
+        "primarySucceeded": 0,
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "succeeded": 0
+        }
+      }
+    }
+  }
+}
