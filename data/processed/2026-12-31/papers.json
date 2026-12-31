@@ -1,0 +1,729 @@
+{
+  "furtherReadingCapped": [],
+  "reportDate": "2026-12-31",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 72,
+        "rawItemCount": 75,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 20,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 2,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 1,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 3,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 1,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 43,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 54,
+        "rawItemCount": 58,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-29"
+      }
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 76,
+        "missingDateCount": 0,
+        "reportDateItemCount": 76,
+        "onReportDateCount": 11,
+        "latestItemDate": "2026-12-31"
+      }
+    }
+  ],
+  "generatedAt": "2026-12-31T17:59:35.229Z",
+  "papers": [
+    {
+      "id": "10.64898/2026.12.29.777334",
+      "title": "Increased stiffness alters human glial differentiation and gene expression in a hybrid ECM-axon biomimetic model of chronic demyelination.",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.29.777334v1",
+      "doi": "10.64898/2026.12.29.777334",
+      "abstract": "We have previously demonstrated that demyelination changes tissue stiffness in both human and rodent brains. In cases of chronic inflammatory damage to the CNS, such as is seen in multiple sclerosis (MS), myelin loss and axonal degeneration is accompanied by localized accumulation of extracellular matrix (ECM), which had been linked to increase in tissue stiffness. Although, this increase in stiffness negatively impacts differentiation of rodent oligodendrocyte progenitor cells (OPC) into mature oligodendrocyte (OL); there is very limited information on whether this mechanical response holds true for human OL. This study aims to determine how change in stiffness affect the proliferation, survival and differentiation of human OPC derived from induced pluripotent stem cells (iPSC). Using mechanically tunable hydrogels in combination with DRG-derived axons or axons mimics (microfibers), we found that, increased stiffness inhibited human OPC/OL differentiation. This response was variable across cells lines but reproducible when human glia was cultured in the presence of axons or axons mimics. We also found that astrocytes are enriched in substrates mimicking the increased ECM stiffness observed in chronic demyelination (CDL). Single nuclei sequencing (snRNA-seq) of 20,207 quality-controlled nuclei from two iPSC lines derived from healthy donors, identified 16 cell clusters. Across both donors, increased CDL-like stiffness was associated with relative increases (~40-119%) of astrocyte progenitor and astrocyte-associated clusters and a ~ 32% decrease in a cycling progenitor/OPC-like cluster. DEG analysis identified two OL-lineage clusters with >300 donor-concordant differentially expressed genes. Genes associated with translation/ribosome synthesis, were over-represented in stiffer-CDL conditions, whereas genes associated with intracellular trafficking and small-GTPase-regulatory pathways, were under-represented. Further analysis of these populations revealed fewer nuclei with detectable myelin-associated transcripts under CDL stiffness, despite higher expression among marker-positive nuclei. Increased expression of genes associated with phosphatidylcholine biosynthesis and positive regulation of lipid localization was accompanied by decreased expression of genes associated with sterol transport and cholesterol efflux, suggesting that alterations in lipid handling and intracellular trafficking may contribute to impaired OL differentiation. Comparison of the in vitro iPSC-stiffness transcriptional signatures with two published human MS white-matter transcriptomic datasets revealed shared gene-expression changes enriched in ECM remodeling and developmental cell-lineage programs. Collectively, these findings support a model in which increased ECM stiffness in chronic demyelination favors an astrocyte-enriched environment that is less permissive for human OL differentiation and may contribute to remyelination failure in chronic MS.",
+      "authors": [
+        "Alcantara, A.",
+        "Luo, B.",
+        "Lawrence, J.",
+        "Franco, M.",
+        "Parikh, D.",
+        "Wang, H.",
+        "Melendez-Vasquez, C."
+      ],
+      "articleType": "cell biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "snRNA-seq",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "增加的組織硬度在慢性脫髓鞘的混合細胞外基質-軸突仿生模型中改變人類神經膠質細胞分化與基因表現",
+      "summaryZh": "本研究探討組織硬度增加如何影響人類誘導多能幹細胞（iPSC）來源之少突膠質前驅細胞（OPC）的增生、存活與分化。透過使用機械可調式水膠結合軸突或軸突仿生微纖維，研究發現增加的硬度會抑制人類 OPC 與少突膠質細胞（OL）的分化。單核定序（snRNA-seq）結果顯示，類似慢性脫髓鞘（CDL）的高硬度環境與星形膠質細胞群落的增加以及增生前驅細胞群落的減少有關。差異表現基因分析進一步指出，在較硬的 CDL 條件下，與轉譯及核糖體合成相關的基因顯著過度代表，而與細胞內運輸和小 GTPase 調控路徑相關的基因則表現不足。這些發現有助於理解組織硬度對人類神經膠質細胞的影響。",
+      "topicTags": [
+        "biomimetics",
+        "demyelination",
+        "neuroscience",
+        "single-cell"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.29.776307",
+      "title": "A reference-calibrated snapshot framework for per-cell circadian amplitude reveals cell-type-resolved clock damping in human diabetic islets",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.29.776307v1",
+      "doi": "10.64898/2026.12.29.776307",
+      "abstract": "Snapshots of dissociated single-cell transcriptomes lack sampling-time metadata, which renders circadian phase unidentifiable: a measured phase distribution confounds per-cell oscillator amplitude with inter-cellular coherence. We formalize this amplitude-coherence degeneracy and introduce a reference-calibrated framework that measures per-cell circadian amplitude with an orthonormalised template fitted on non-diabetic cells - a score validated against time-resolved gold standards (mouse islet time series, error 0.9 h; human synchronized-islet cells, 1.04 h), genetic perturbation (Bmal1-deficient tissues, ~60% lower) and two independent probabilistic models (Tempo, scRITMO). Applying the framework across public human cohorts, we build the first cell-type-resolved clock-amplitude atlas of human pancreatic islets (48 donors; beta, alpha and delta cells; a 177-donor resource table, Table S1). In this atlas, T2D donor beta cells show reduced amplitude (1.445 vs 1.371; donor-level permutation p = 0.014), with prediabetic donors indistinguishable from non-diabetic donors; a four-dataset meta-analysis (g = 0.75, 95% CI 0.06-1.44, p = 0.034, I^2 = 55%; cluster-robust sensitivity p = 0.038) and a four-time-point adipose cosinor (0.830 vs 0.643, p = 0.026) confirm the damping across independent measurement types. Within beta cells the damping spans most subclusters and is dominated (~80%) by cell-state change rather than the known compositional shift, and a quantitative amplitude-coherence sensitivity bounds the coherence-only explanation at 3.0% (versus 5.1% observed). Exploratory incretin (exendin-4/cAMP) data nominate a dosing-time hypothesis. Negative results (spatial transcriptomics, T1D, aging, donor-level GLP1R association) are reported.",
+      "authors": [
+        "Wang, M.",
+        "Zhang, M.",
+        "Shen, R.",
+        "Wang, Y.",
+        "Zhou, Y.",
+        "Sun, Y."
+      ],
+      "articleType": "genomics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "spatial transcriptomics"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "以參考校準的單細胞晝夜節律振幅快照框架揭示人類糖尿病胰島中細胞類型解析的時鐘阻尼",
+      "summaryZh": "單細胞轉錄體快照缺乏採樣時間元資料，導致無法辨識晝夜節律相位，本研究為此將此振幅與協調性簡併性形式化，並引入以非糖尿病細胞擬合的正交化模板來測量的參考校準框架。應用此框架於公開的人類世代，建立了包含 48 名捐贈者的人類胰島細胞類型解析時鐘振幅圖譜，並在第二型糖尿病捐贈者的 beta 細胞中觀察到降低的振幅。此阻尼在多個資料集中得到確認，且主要由細胞狀態改變而非組成偏移所主導。研究同時報告了空間轉錄體學、第一型糖尿病、老化與捐贈者層級 GLP1R 關聯的陰性結果。",
+      "topicTags": [
+        "single-cell",
+        "circadian-rhythm",
+        "transcriptomics",
+        "diabetes"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.19.775501",
+      "title": "Pathway-grouped attention replaces pretraining scale in a single-cell atlas of endometriosis",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.19.775501v1",
+      "doi": "10.64898/2026.12.19.775501",
+      "abstract": "Single cell foundation models typically require large-scale pretraining, yet limited donor numbers often constrain disease-specific atlases. Here, we present ELAJ, a 1.9-million-parameter conditional variational autoencoder that replaces scale-dependent pretraining with biologically informed inductive bias. ELAJ represents each cell through 44 pathway groups, applying attention first within and then across groups. This architecture reduces the number of attention pairs by 97.6% without discarding genes. We further introduce cross-donor agreement, a strategy that excludes same-donor neighbours, which account for 44 to 71% of conventional agreement. Evaluated across all publicly available single-cell studies of endometriosis, comprising 1.58 million cells from 254 donors, ELAJ traces a Pareto frontier between donor removal and biological signal retention, outperforming nine existing methods on both dimensions, including foundation models up to 50 times larger. Ablation analyses attribute 19.8% of the disease signal to pathway grouping and 13.1% of the cycle-phase signal to order statistics. Despite its compact 16-dimensional latent space, ELAJ captures biologically meaningful properties, including cell family, menstrual cycle day and serum progesterone. ELAJ also challenges two previously published claims while reproducing a third in a dataset containing three times as many donors. Although patients separate from controls, surgical disease severity does not separate in any of the ten representations evaluated. Together, these findings demonstrate that biologically informed architectural design can provide an efficient alternative to model scale for extracting robust biological structure from donor-limited single cell disease atlases.",
+      "authors": [
+        "Waghmare, A.",
+        "Sundar, S.",
+        "Acharjee, A."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single cell",
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "以路徑分組注意力機制取代預訓練規模的子宮內膜異位症單細胞圖譜",
+      "summaryZh": "本研究提出 ELAJ，這是一個 190 萬參數的條件變分自動編碼器，透過生物學資訊歸納偏誤取代對大規模預訓練的依賴。ELAJ 透過 44 個路徑群組代表每個細胞，並在群組內及跨群組應用注意力機制，大幅減少注意力配對數量同時保留完整基因。研究評估了涵蓋子宮內膜異位症的公開單細胞研究，顯示此模型能有效平衡捐贈者移除與生物學訊號保留。研究結果證明，具生物學資訊的架構設計能作為模型規模的有效替代方案，從捐贈者受限的單細胞疾病圖譜中萃取強健的生物學結構。",
+      "topicTags": [
+        "single-cell",
+        "endometriosis",
+        "machine-learning",
+        "transcriptomics"
+      ]
+    },
+    {
+      "id": "10.64898/2026.09.16.751930",
+      "title": "scStripe enables genome-wide analysis of chromatin stripes at single-cell resolution",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.09.16.751930v2",
+      "doi": "10.64898/2026.09.16.751930",
+      "abstract": "Chromatin stripes are directional, line-like features of three-dimensional genome organization, but their detection and per-cell quantification from single-cell Hi-C (scHi-C) data at regulatory resolution are hindered by extreme sparsity. We developed scStripe, an imputation-free two-stage statistical framework that identifies stripes in sparse cell-type-aggregated scHi-C maps and computes per-cell stripe scores directly from raw individual-cell contact maps to quantify their relative enrichment. Across three complementary benchmarks of stripe detection, scStripe achieved the highest F1 scores, while the detected stripes showed strong aggregate enrichment and recapitulated characteristic structural and regulatory features reported in bulk Hi-C. Per-cell stripe scores resolved recurrent configurations of the EBF1-anchored stripe and captured genome-wide variation associated with cell type, cell-cycle phase, and developmental stage. Integration with matched scRNA-seq further identified positively associated gene-stripe pairs with pronounced cell-type specificity. Together, scStripe enables scalable, genome-wide analysis of chromatin stripe heterogeneity across individual cells at regulatory resolution without requiring single-cell enhancement or 3D reconstruction.",
+      "authors": [
+        "Li, L.",
+        "Zhang, H.",
+        "Fu, S.",
+        "Liu, Y.",
+        "Gao, W.",
+        "Lin, Z.",
+        "Liu, D.",
+        "Pan, G.",
+        "Yao, C.",
+        "Tian, D."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "scRNA-seq",
+        "development",
+        "genome"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "scStripe 實現單細胞解析度的染色質條紋基因組廣泛分析",
+      "summaryZh": "本研究開發了 scStripe，這是一個免插補的兩階段統計框架，旨在解決單細胞 Hi-C 資料極端稀疏的問題，以偵測並量化染色質條紋。該方法在各項基準測試中皆達到最高 F1 分數，並能直接從原始單細胞接觸圖譜計算每個細胞的條紋評分，以量化其相對富集程度。透過與配對的單細胞 RNA 定序進行整合，研究進一步識別出具有顯著細胞類型特異性且呈正向相關的基因-條紋對。這項技術實現了在單細胞層面上對染色質條紋異質性的擴展性基因組分析。",
+      "topicTags": [
+        "single-cell",
+        "chromatin-organization",
+        "genomics",
+        "computational-biology"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.28.777149",
+      "title": "RIPPLE predicts single-cell perturbation responses and infers molecular targets through regulatory networks",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.28.777149v1",
+      "doi": "10.64898/2026.12.28.777149",
+      "abstract": "Single-cell perturbation screens have advanced our understanding of how cells respond to genetic perturbations, drugs and extracellular signals. However, predicting transcriptional responses to untested perturbations across cellular contexts remains challenging. A key question is how to use the regulatory relationships encoded by gene regulatory networks (GRNs) to improve these predictions. Here we introduce RIPPLE, a generative framework that uses predicted regulatory changes to guide transcriptional response prediction. Given annotated targets and control-cell profiles, RIPPLE learns context-dependent changes to GRN edge weights and incorporates the predicted network as a differentiable soft constraint on expression generation. This design balances data-driven response prediction with regulatory consistency. The trained model can also be used in reverse: its parameters are frozen while candidate target inputs are optimized to explain observed responses. Evaluations on Sci-Plex3 and Tahoe-100M demonstrated improved drug-response prediction and recovery of response differences across cellular backgrounds, alongside exploratory retrieval of annotated drug targets. RIPPLE also improved response prediction for held-out combinations of genetic perturbations relative to an additive baseline. Using receptor genes as targets, RIPPLE also predicted responses to held-out cytokines. RIPPLE supports prediction of unmeasured responses to target-annotated perturbations and prioritization of candidate molecular targets for experimental investigation.",
+      "authors": [
+        "Wu, Y.",
+        "Li, L."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "RIPPLE：透過基因調控網路預測單細胞擾動反應並推斷分子標靶",
+      "summaryZh": "本研究介紹了 RIPPLE 這項生成式框架，旨在利用基因調控網路（GRN）所編碼的調控關係來改善細胞對未測試擾動之轉錄反應預測。RIPPLE 能夠學習依循細胞背景而定的 GRN 邊權重變化，並將預測網路納入表達式生成的微分軟約束中，藉此平衡數據驅動的反應預測與調控一致性。評估結果顯示，該模型提升了藥物反應預測、跨細胞背景之反應差異復原能力，以及針對保留之遺傳擾動與細胞激素的反應預測表現。此外，RIPPLE 的參數亦可反向用於優化候選標靶輸入以解釋觀察到的反應，有助於支援未測量反應的預測並優先篩選實驗調查的候選分子標靶。",
+      "topicTags": [
+        "single-cell",
+        "gene-regulatory-networks",
+        "computational-biology",
+        "perturbation-screens"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.30.777461",
+      "title": "Cleo: Reconstruction of enhancer-based gene regulatory networks from multi-sample single-cell multiomics data augmented by prior knowledge",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777461v1",
+      "doi": "10.64898/2026.12.30.777461",
+      "abstract": "Enhancer-based gene regulatory networks (eGRNs) enable formally representing and interrogating regulatory relationships among enhancers, transcription factors (TFs) recruited to them and their target genes. We present Cleo, a framework for eGRN reconstruction from single-cell multi-omics data based on modified graphical ridge. Cleo incorporates mechanistic prior knowledge of TF binding and enhancer-promoter contacts and integrates information across multiple samples, including replicates and time points. Cleo is implemented as an automated Snakemake pipeline, enabling a streamlined, user-friendly and reproducible integrated analysis. We apply Cleo to multi-omics data from human monocytes and beta-cells isolated from healthy donors and type 2 diabetes patients, demonstrating its potential to provide insights into stimulus response, highlight differences in regulatory wiring between disease states and support GWAS interpretation.",
+      "authors": [
+        "Acharya, S.",
+        "Masaki, N.",
+        "Koturan, S.",
+        "Skene, N.",
+        "Malysheva, V.",
+        "Spivakov, M."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "multi-omics"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "Cleo：以先前知識與多樣本單細胞多體學數據重建增強子基因調控網路",
+      "summaryZh": "本研究提出名為 Cleo 的框架，用於從單細胞多體學數據中重建增強子基因調控網路（eGRNs），此方法基於修改版圖形脊迴歸（modified graphical ridge）。Cleo 結合了轉錄因子結合與增強子－啟動子接觸的機制性先前知識，並整合跨多個樣本（包含重複樣本與時間點）的資訊。研究團隊將 Cleo 應用於健康捐贈者與第二型糖尿病患者的單細胞多體學數據，展示其在提供刺激反應見解、突顯疾病狀態間調控差異及支援 GWAS 解讀方面的潛力。",
+      "topicTags": [
+        "single-cell",
+        "gene-regulatory-networks",
+        "multi-omics",
+        "epigenetics"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.30.777670",
+      "title": "CoreSpan: persistence-based selection of edge-preserving co-expression modules in single-cell and spatial transcriptomes",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777670v1",
+      "doi": "10.64898/2026.12.30.777670",
+      "abstract": "Gene co-expression modules can change as the correlation threshold varies. We developed CoreSpan to identify groups of genes that remain connected across a range of thresholds. CoreSpan selects non-overlapping components by maximizing size-weighted persistence and retains the original weights of all within-component edges in the input graph. In the mouse hippocampus, a single component distinguished expression patterns shared by CA1 and CA3 pyramidal neurons from those enriched in CA1. In two human fetal intestinal sections, the two highest-ranked CoreSpan modules separated annotated populations more clearly than those identified by hdWGCNA and Smoothie. Retaining the 50 strongest positive correlations per gene before symmetrization preserved the components selected from the full positive graph in both sections. In human midbrain organoids, CoreSpan showed higher mean agreement in edge-weight rankings between discovery and held-out samples than hdWGCNA and CS-CORE with topological overlap at days 30 and 60. Across five culture days, CoreSpan selected three components comprising 51 genes and 485 edges from 9,555 genes in annotated dopaminergic neurons. These components captured distinct temporal patterns associated with translation, axonal development and vesicular trafficking.",
+      "authors": [
+        "Im, G.",
+        "Nam, D."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "development"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "CoreSpan：基於持久性的單細胞與空間轉錄體學邊緣保留共表現模組選擇方法",
+      "summaryZh": "本研究開發了一種名為 CoreSpan 的方法，透過在多個閾值範圍內最大化大小加權持久性，來識別並選擇保持連接的基因群組，同時保留輸入圖中所有群組內邊緣的原始權重。在小鼠海馬迴、人類胎兒腸道切片及人類中腦類器官的分析中，CoreSpan 成功辨識出能區分特定細胞群或捕捉與轉譯、軸突發育及囊泡運輸相關之不同時間模式的組件。這項方法在多項比較中展現出清晰的群體分離能力與較高的樣本間一致性，有助於深入解析單細胞與空間轉錄體學數據。",
+      "topicTags": [
+        "single-cell",
+        "spatial-transcriptomics",
+        "gene-expression",
+        "transcriptome",
+        "computational-biology"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.30.777593",
+      "title": "dbVisuals: interactive, database-backed visualization of spatial omics data",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777593v1",
+      "doi": "10.64898/2026.12.30.777593",
+      "abstract": "High-resolution spatial omics technologies are rapidly becoming a cornerstone of tissue-based studies. Exploring these data requires iterative selection of tissue regions, cells or transcripts, followed by examination of how each selection relates to other molecular features and sample metadata. However, the latest technologies can easily generate datasets with millions of cells and transcripts, which challenge established tools for exploratory visualization. Here, we present dbVisuals, a database-backed visualization workspace that extends the dbverse framework with linked, interactive views of biological data. It can be used as a no-code workspace in the browser or from R through an interactive viewer. We demonstrate dbVisuals on real-world Vizgen MERFISH and 10x Genomics Atera datasets. In benchmarks with 20 million synthetic points, median plot startup was 11.3-fold faster with the dbVisuals R viewer than with ggplot2.",
+      "authors": [
+        "Rizvanov, T.",
+        "Ruiz, E. C.",
+        "Dries, R."
+      ],
+      "articleType": "bioinformatics",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "spatial omics",
+        "MERFISH"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "dbVisuals：支援資料庫後端且具互動性的空間體學資料視覺化工具",
+      "summaryZh": "本研究發表了 dbVisuals，這是一套基於資料庫後端且具備互動式檢視功能的視覺化工作空間，旨在解決高解析度空間體學技術產生的大規模資料在探索性視覺化上面臨的挑戰。此工具可作為瀏覽器中的無程式碼工作空間，或是透過 R 語言的互動式檢視器來使用。研究團隊透過實際的資料集展示了其應用，並在基準測試中顯示其在處理大量資料時的效能表現。這項成果有助於研究人員更有效率地探索與分析複雜的組織學資料。",
+      "topicTags": [
+        "spatial-omics",
+        "data-visualization",
+        "bioinformatics",
+        "database"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.30.777380",
+      "title": "Single-Cell Functional Precision Profiling Identifies Small Molecule SYK Inhibitors as Dual Modulators of Leukemic and Immune Responses in Acute Myeloid Leukemia",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777380v1",
+      "doi": "10.64898/2026.12.30.777380",
+      "abstract": "Immunotherapy has transformed cancer care, yet durable responses remain limited by tumor-intrinsic resistance and immunosuppressive microenvironments. This challenge is particularly pronounced in acute myeloid leukemia (AML), where relapse is common and strategies to enhance T-cell-mediated antileukemic activity remain limited. Small-molecule inhibitors (SMIs) offer an underexplored opportunity to modulate intracellular signaling pathways that regulate both leukemic cell survival and immune function, but their effects across tumor and immune compartments remain poorly understood. Here, we applied an integrated single-cell functional precision medicine framework to characterize responses to SMIs in primary AML blood and bone marrow samples. Using complementary flow cytometry and imaging-based assays, we simultaneously quantified signaling activity, leukemic cell death, and T-cell proliferation in distinct cellular compartments following drug perturbation. Functional profiling identified spleen tyrosine kinase (SYK) inhibition as a dual-function modulator that suppressed SYK phosphorylation, induced leukemic cell death, and enhanced T-cell proliferation, particularly in samples with low baseline proliferative capacity. The SYK inhibitors entospletinib and lanraplenib elicited immunomodulatory effects comparable to those of PD-1 blockade, but in partially distinct patient subsets. Integration with genomic profiling further revealed greater sensitivity to SYK inhibition in NPM1-mutant AML. These findings demonstrate the utility of single-cell functional profiling for resolving coordinated tumor-immune cell-specific responses that may be obscured by conventional bulk drug-screening approaches. They identify SYK inhibition as a candidate strategy to combine antileukemic and immunomodulatory effects and support the use of functional and molecular biomarkers to guide therapeutic selection for AML patients.",
+      "authors": [
+        "Robinson, B. A.",
+        "Tognon, C. E.",
+        "Sergeev, P.",
+        "Jacob, T.",
+        "Kosaka, Y.",
+        "Kaempf, A.",
+        "Jeng, S.",
+        "Zangene, E.",
+        "Johnson, K.",
+        "McWeeney, S.",
+        "Tyner, J.",
+        "Lind, E.",
+        "Heckman, C.",
+        "Vu, T."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell",
+        "cancer"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "單細胞功能精準分析識別小分子 SYK 抑制劑為急性骨髓性白血病中白血病與免疫反應的雙重調節劑",
+      "summaryZh": "本研究應用整合性單細胞功能精準醫療框架，分析原發性急性骨髓性白血病（AML）血液與骨髓檢體對小分子抑制劑的反應。透過流式細胞儀與造影檢測，研究發現脾酪胺酸激酶（SYK）抑制劑具有雙重調節功能，能抑制 SYK 磷酸化、誘導白血病細胞死亡並增強 T 細胞增生。此外，基因體分析顯示 NPM1 突變的 AML 對 SYK 抑制具有更高的敏感性。這些結果證明了單細胞功能分析在解析腫瘤與免疫細胞反應上的價值，並支持將 SYK 抑制視為結合抗白血病與免疫調節效應的潛在策略。",
+      "topicTags": [
+        "single-cell",
+        "cancer",
+        "immunotherapy",
+        "pharmacology"
+      ]
+    },
+    {
+      "id": "10.64898/2026.12.30.777644",
+      "title": "Integrated Bulk and Single-Cell Analyses of Mesenchymal and Neuronal Phenotypes in Recurrent Glioblastoma",
+      "journal": "bioRxiv",
+      "publishedDate": "2026-12-31",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.30.777644v1",
+      "doi": "10.64898/2026.12.30.777644",
+      "abstract": "Abstract Background Recurrence following standard therapy is nearly universal in glioblastoma (GBM) and remains the major cause of treatment failure. Previous studies have identified both mesenchymal (MES) and neuronal (NEU) phenotypes in recurrent GBM. However, the relationship between these recurrence-associated phenotypes, their patterns across individual patients, and their biological significance remain incompletely understood. Moreover, compared with the extensively studied MES phenotype, the characteristics and potential functions of the NEU phenotype remain largely unexplored. Methods We integrated bulk RNA sequencing and single-cell RNA sequencing datasets of paired primary and recurrent GBM to characterize transcriptional alterations associated with recurrence. Gene signature scoring, pathway enrichment, cell-state analysis, cell-cell communication inference, and immune deconvolution analyses were performed to delineate recurrence-associated phenotypes and their microenvironmental features. Results Both MES and NEU transcriptional programs were associated with poor prognosis in GBM. Compared with primary tumors, recurrent GBMs displayed no significant increase in MES signatures but showed marked enrichment of NEU signatures and synaptic signaling pathways. Transcriptomic analyses revealed a significant inverse relationship between MES and NEU programs in primary tumors, recurrent tumors, and recurrence-associated transcriptional changes, suggesting that they represent distinct and potentially opposing recurrence-associated states. Single-cell analyses demonstrated substantial inter-patient heterogeneity. While some recurrent tumors exhibited expansion of MES-like tumor cells, others were characterized by increased proportions of neurons, oligodendrocytes, and NEU-like malignant cells. Neuronal signatures were preferentially enriched at infiltrative tumor margins and were accompanied by elevated expression of neurotransmitter receptors, including glutamate and cholinergic receptors, together with the activity-dependent glioma growth factor NLGN3. Cell-cell communication analyses identified extensive neuron-associated signaling between neurons and NEU-like malignant cells, particularly through glutamatergic and neuregulin pathways. Furthermore, elevated NEU signatures were consistently associated with reduced immune infiltration and enrichment of immunosuppressive cellular components in both primary and recurrent tumors. Conclusions Our integrative analyses provide a systematic comparison of MES and NEU recurrence-associated phenotypes in GBM and reveal their reciprocal relationship across bulk and single-cell transcriptomic datasets. We further demonstrate distinct patient-specific recurrence patterns and characterize the biological features of the NEU phenotype, including extensive neuron-tumor communications and an immunosuppressive microenvironment. These findings expand the current understanding of recurrent GBM heterogeneity and provide new insights into the cellular and microenvironmental mechanisms underlying tumor recurrence.",
+      "authors": [
+        "Xu, J.-y.",
+        "Zhang, W.",
+        "Zhang, H.",
+        "Ye, R.",
+        "Yi, G.-z."
+      ],
+      "articleType": "cancer biology",
+      "sourceId": "biorxiv",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "single-cell"
+      ],
+      "section": "single-cell-spatial",
+      "digestLine": "preprint",
+      "digestTaggingMethod": "keyword-fallback",
+      "featured": true,
+      "titleZh": "整合大量與單細胞體學分析復發性膠質母細胞瘤中的間質與神經表現型",
+      "summaryZh": "本研究整合了成對的原發性與復發性膠質母細胞瘤（GBM）的大量 RNA 定序與單細胞 RNA 定序資料集，以探討與復發相關的轉錄改變。研究結果顯示，間質（MES）與神經（NEU）轉錄程式皆與 GBM 的不良預後相關，且復發性腫瘤未顯著增加 MES 特徵，但顯示出 NEU 特徵與突觸訊息傳遞路徑的顯著富集。轉錄體分析進一步揭示 MES 與 NEU 程式之間呈顯著的反向關係，暗示兩者代表相異且可能對立的復發相關狀態。單細胞分析則證實了顯著的患者間異質性，其中神經特徵在浸潤性腫瘤邊緣顯著富集，並伴隨神經傳導物質受體的表現升高。",
+      "topicTags": [
+        "glioblastoma",
+        "single-cell",
+        "transcriptomics",
+        "cancer-recurrence",
+        "tumor-microenvironment"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 10,
+      "passedByScope": 10,
+      "llmClassified": 0,
+      "llmYes": 0,
+      "llmNotSure": 0,
+      "llmNo": 0,
+      "keywordFallbackClassified": 0,
+      "keywordFallbackYes": 0,
+      "keywordFallbackNo": 0,
+      "included": 10,
+      "excluded": 0
+    },
+    "model": {
+      "requested": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "keywordFallback": 0,
+      "threshold": 0.75,
+      "llmClassified": 0,
+      "llmTagged": 0,
+      "llmLineA": 0,
+      "llmLineB": 0,
+      "fallback": 0,
+      "fallbackLineA": 0,
+      "fallbackLineB": 0,
+      "failures": 0
+    },
+    "selection": {
+      "total": 10,
+      "candidates": 10,
+      "featured": 10,
+      "overflow": 0,
+      "lineA": 0,
+      "lineB": 0,
+      "preprint": 10,
+      "skip": 0,
+      "featuredLineA": 0,
+      "featuredLineB": 0,
+      "featuredPreprint": 10,
+      "overflowLineA": 0,
+      "overflowLineB": 0,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 10,
+      "llmSummarized": 10,
+      "primarySucceeded": 10,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 0,
+      "llmTranslated": 0,
+      "primarySucceeded": 0,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "primarySucceeded": 0,
+        "keywordFallback": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "succeeded": 0
+        },
+        "llmTagged": 0
+      },
+      "summarize": {
+        "requested": 10,
+        "failed": 0,
+        "primary": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "succeeded": 10
+        },
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "succeeded": 0
+        }
+      },
+      "translate": {
+        "requested": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "model": {
+          "requested": "gemini-3.5-flash-lite"
+        },
+        "primarySucceeded": 0,
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "succeeded": 0
+        }
+      }
+    }
+  }
+}
