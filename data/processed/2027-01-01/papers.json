@@ -1,0 +1,775 @@
+{
+  "furtherReadingCapped": [],
+  "reportDate": "2027-01-01",
+  "sourceStatus": [
+    {
+      "sourceId": "cell",
+      "sourceName": "Cell",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 6,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-24"
+      }
+    },
+    {
+      "sourceId": "nature",
+      "sourceName": "Nature",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 59,
+        "rawItemCount": 75,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "science",
+      "sourceName": "Science",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 0,
+        "rawItemCount": 20,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-17",
+        "zeroReason": "feed-behind"
+      }
+    },
+    {
+      "sourceId": "nature-methods",
+      "sourceName": "Nature Methods",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-29"
+      }
+    },
+    {
+      "sourceId": "nature-genetics",
+      "sourceName": "Nature Genetics",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-30"
+      }
+    },
+    {
+      "sourceId": "nature-ecology-evolution",
+      "sourceName": "Nature Ecology & Evolution",
+      "status": "failed",
+      "furtherReadingCapped": 0,
+      "reason": "Feed nature-ecology-evolution did not return XML"
+    },
+    {
+      "sourceId": "nature-biotechnology",
+      "sourceName": "Nature Biotechnology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 1,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-23"
+      }
+    },
+    {
+      "sourceId": "nature-cell-biology",
+      "sourceName": "Nature Cell Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 4,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-29"
+      }
+    },
+    {
+      "sourceId": "nature-neuroscience",
+      "sourceName": "Nature Neuroscience",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-30"
+      }
+    },
+    {
+      "sourceId": "nature-immunology",
+      "sourceName": "Nature Immunology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 1,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-microbiology",
+      "sourceName": "Nature Microbiology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-29"
+      }
+    },
+    {
+      "sourceId": "science-advances",
+      "sourceName": "Science Advances",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 42,
+        "rawItemCount": 90,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-18"
+      }
+    },
+    {
+      "sourceId": "pnas",
+      "sourceName": "PNAS",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 54,
+        "rawItemCount": 58,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-29"
+      }
+    },
+    {
+      "sourceId": "plos-biology",
+      "sourceName": "PLOS Biology",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 5,
+        "rawItemCount": 30,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-22"
+      }
+    },
+    {
+      "sourceId": "nature-communications",
+      "sourceName": "Nature Communications",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "intakeCount": 8,
+        "rawItemCount": 8,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "latestItemDate": "2026-12-31"
+      }
+    },
+    {
+      "sourceId": "biorxiv",
+      "sourceName": "bioRxiv",
+      "status": "succeeded",
+      "furtherReadingCapped": 0,
+      "coverage": {
+        "rawItemCount": 0,
+        "missingDateCount": 0,
+        "reportDateItemCount": 0,
+        "onReportDateCount": 0,
+        "zeroReason": "empty-feed"
+      }
+    }
+  ],
+  "generatedAt": "2027-01-01T18:20:12.978Z",
+  "papers": [
+    {
+      "id": "10.1038/s41592-026-03378-2",
+      "title": "X-PIE: ensemble modeling of protein interaction heterogeneity from in-cell cross-linking mass spectrometry",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-29T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03378-2",
+      "doi": "10.1038/s41592-026-03378-2",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "X-PIE：利用細胞內交聯質譜法進行蛋白質交互作用異質性的總體模型建構"
+    },
+    {
+      "id": "10.1038/s41592-026-03423-0",
+      "title": "LongcallD: joint calling and phasing of small, structural and mosaic variants from long reads",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-29T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03423-0",
+      "doi": "10.1038/s41592-026-03423-0",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "LongcallD：從長讀長定序中聯合呼叫與定相小型、結構及嵌合變異"
+    },
+    {
+      "id": "10.1038/s41592-026-03384-4",
+      "title": "Rapid, accurate long- and short-read mapping to large pangenome graphs with vg Giraffe",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-29T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03384-4",
+      "doi": "10.1038/s41592-026-03384-4",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "genome"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "使用 vg Giraffe 對大型泛基因組圖譜進行快速、準確的長短讀長比對"
+    },
+    {
+      "id": "10.1038/s41592-026-03391-5",
+      "title": "Protein-guided RNA barcoding links transcriptomes to synaptic architecture",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-29T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03391-5",
+      "doi": "10.1038/s41592-026-03391-5",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "蛋白質引導的 RNA 條碼技術將轉錄體與突觸結構連結起來"
+    },
+    {
+      "id": "10.1038/s41592-026-03370-w",
+      "title": "nnDetection: a self-configuring method for volumetric 3D object detection",
+      "journal": "Nature Methods",
+      "publishedDate": "2026-12-28T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41592-026-03370-w",
+      "doi": "10.1038/s41592-026-03370-w",
+      "sourceId": "nature-methods",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "nnDetection：用於體積 3D 物件偵測的自我配置方法"
+    },
+    {
+      "id": "10.1038/s41588-024-01746-2",
+      "title": "Genetic architecture and shared mechanisms of common, understudied diseases",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-30T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-024-01746-2",
+      "doi": "10.1038/s41588-024-01746-2",
+      "sourceId": "nature-genetics",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "常見且研究不足之疾病的遺傳架構與共享機制"
+    },
+    {
+      "id": "10.1038/s41588-026-02872-9",
+      "title": "Tracing the evolutionary histories of ultrarare variants using variational dating of large ancestral recombination graphs",
+      "journal": "Nature Genetics",
+      "publishedDate": "2026-12-30T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41588-026-02872-9",
+      "doi": "10.1038/s41588-026-02872-9",
+      "sourceId": "nature-genetics",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "evolution"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": false,
+      "titleZh": "利用大型祖先重組圖的變分定年追蹤超罕見變異的演化歷史"
+    },
+    {
+      "id": "10.1038/s41556-026-02176-4",
+      "title": "Curiosity beyond the next mountain",
+      "journal": "Nature Cell Biology",
+      "publishedDate": "2026-12-29T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41556-026-02176-4",
+      "doi": "10.1038/s41556-026-02176-4",
+      "abstract": "Ru-Juan Liu is an associate professor at the School of Life Science and Technology at ShanghaiTech University, China. Ru-Juan’s laboratory studies chemical modifications of RNA, with a focus on tRNAs and the regulation of these dynamic modifications. We reached out to Ru-Juan to discuss her career in science, her outlook on the open questions in the field of tRNA biology and her approach to mentoring.",
+      "sourceId": "nature-cell-biology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [
+        "biology"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "好奇心超越下一座山",
+      "summaryZh": "劉如娟是上海科技大學生命科學與技術學院的副教授，其實驗室專注於 RNA 的化學修飾，特別是 tRNA 修飾及其動態調控。本文透過訪談形式，展現了劉如娟在科學領域的職業生涯、對 tRNA 生物學未解問題的展望，以及她的指導理念。文章提供了對科學家個人軌跡與研究方向的深入了解。",
+      "topicTags": [
+        "rna",
+        "tRNA",
+        "chemistry",
+        "biology",
+        "career"
+      ]
+    },
+    {
+      "id": "10.1038/s41593-026-02537-0",
+      "title": "Divergent early tauopathy mechanistic trajectories revealed by distinct FTD-associated MAPT mutations in mice",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-30T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02537-0",
+      "doi": "10.1038/s41593-026-02537-0",
+      "abstract": "Frontotemporal dementia-associated tau mutations drive different processes: S305N is associated with tau hyperphosphorylation, cytoskeletal damage and synaptic loss, whereas P301S is associated with tau seeding and chromatin changes, suggesting a basis for tauopathy heterogeneity.",
+      "sourceId": "nature-neuroscience",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "額顳葉失智症相關 MAPT 突變在小鼠中揭示的分歧早期 tau 病變機制軌跡",
+      "summaryZh": "本研究利用小鼠模型探討與額顳葉失智症相關的 MAPT 突變，並揭示其驅動不同的致病過程。其中 S305N 與 tau 過度磷酸化、細胞骨架損傷以及突觸丟失有關，而 P301S 則與 tau 播種和染色質改變相關。這些發現為 tau 病變的異質性提供了可能的基礎。",
+      "topicTags": [
+        "neuroscience",
+        "tauopathy",
+        "frontotemporal-dementia",
+        "genetics"
+      ]
+    },
+    {
+      "id": "10.1038/s41593-026-02527-2",
+      "title": "Tau accumulation in temporal lobe epilepsy related to network changes and memory",
+      "journal": "Nature Neuroscience",
+      "publishedDate": "2026-12-29T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41593-026-02527-2",
+      "doi": "10.1038/s41593-026-02527-2",
+      "abstract": "Temporal lobe epilepsy has been linked to cognitive decline, but its relationship with tau pathology in the living brain remains unclear. Here, the authors show widespread tau accumulation in patients, linked to brain network organization and poorer memory performance.",
+      "sourceId": "nature-neuroscience",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "顳葉癲癇中的濤蛋白堆積與網絡改變及記憶的關聯",
+      "summaryZh": "本研究探討了顳葉癲癇患者大腦中的濤蛋白（tau）病理變化，並指出其與認知衰退的關聯在活體大腦中過去仍不清楚。作者在此展現，患者體內出現了廣泛的濤蛋白堆積，且此現象與大腦網絡組織以及較差的記憶表現有關。這項發現闡明了濤蛋白堆積、大腦網絡與記憶功能之間的關係，有助於理解顳葉癲癇相關的認知衰退。",
+      "topicTags": [
+        "epilepsy",
+        "tau-pathology",
+        "brain-network",
+        "memory",
+        "neuroscience"
+      ]
+    },
+    {
+      "id": "10.1038/s41564-026-02552-8",
+      "title": "Microbial exoenzymes promoted the transition to an oxygenated Earth",
+      "journal": "Nature Microbiology",
+      "publishedDate": "2026-12-29T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41564-026-02552-8",
+      "doi": "10.1038/s41564-026-02552-8",
+      "abstract": "Genomic and modelling analyses suggest that rising oxygen levels led to the expansion of microbial exoenzymes which helped to regenerate nutrients and fuel primary productivity, thereby promoting planetary oxygenation.",
+      "sourceId": "nature-microbiology",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "scope-default"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "微生物外酶促進了地球向富氧狀態的轉變",
+      "summaryZh": "這項基因體與建模分析顯示，氧氣濃度的上升促成了微生物外酶的擴張。這些外酶有助於再生營養物質並驅動初級生產力，進而推動了地球的行星級氧氣化過程。此研究釐清了生物因子與地球化學演化之間的關聯，對於理解地球大氣與海洋的演變具有重要意義。",
+      "topicTags": [
+        "microbial",
+        "exoenzymes",
+        "planetary-oxygenation",
+        "genomics"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-79973-w",
+      "title": "Fine-tuning eat-me signal by phosphatidylserine unsaturation safeguards murine erythroid differentiation",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-31T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-79973-w",
+      "doi": "10.1038/s41467-026-79973-w",
+      "abstract": "Omi and colleagues show that phosphatidylserine fatty acid composition tunes the strength of the eat-me signal on developing red blood cells, helping protect them from premature clearance by macrophages and supporting their maturation.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "透過磷脂醯絲胺酸不飽和度微調「吃我」訊號以維護小鼠紅血球分化",
+      "summaryZh": "Omi 等人的研究顯示，磷脂醯絲胺酸的脂肪酸組成能夠調控發育中紅血球上「吃我」訊號的強度。這項機制有助於保護紅血球免受巨噬細胞過早清除，並支援其成熟過程。",
+      "topicTags": [
+        "erythroid-differentiation",
+        "phosphatidylserine",
+        "macrophages",
+        "cellular-maturation"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-79793-y",
+      "title": "Circadian clocks time targets of disease in human brain organoids",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-29T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-79793-y",
+      "doi": "10.1038/s41467-026-79793-y",
+      "abstract": "The authors show that human brain cells and tissues contain autonomous circadian clocks, with daily rhythms in functional activity and many disease-linked molecules, providing a platform to study how biological time shapes brain function and disease.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-a",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "晝夜節律計時人類大腦類器官中的疾病標靶",
+      "summaryZh": "本研究顯示人類大腦細胞與組織具有自主的晝夜節律，並在功能活性及許多與疾病相關的分子上展現每日的節律變化。這項成果提供了一個研究生物時間如何形塑大腦功能與疾病的平台。透過此平台，能進一步探討生理時鐘在神經相關機制中所扮演的角色。",
+      "topicTags": [
+        "circadian-clock",
+        "brain-organoids",
+        "neuroscience"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80779-z",
+      "title": "Health and economic impacts of Health Japan 21 Third Term cardiovascular risk targets through 2040",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-28T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80779-z",
+      "doi": "10.1038/s41467-026-80779-z",
+      "abstract": "This study projects that achieving Japan’s national cardiovascular health targets would prevent hundreds of thousands of heart disease and stroke cases and deaths by 2040 while offsetting healthcare and societal costs.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [],
+      "section": "other",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "達成「健康日本21」第三期心血管風險目標至2040年的健康與經濟影響",
+      "summaryZh": "本研究預測，實現日本的國家心血管健康目標，將能在2040年之前預防數十萬起心臟病與中風病例及死亡。同時，這項成效也能抵消醫療照護與社會成本。這些發現對於評估國家級健康政策的效益具有重要意義。",
+      "topicTags": [
+        "cardiovascular-health",
+        "public-health",
+        "health-economics"
+      ]
+    },
+    {
+      "id": "10.1038/s41467-026-80706-2",
+      "title": "Effect of organised prostate cancer testing in men on diagnostic waiting times, testing frequency, and tests performance: A mixed-methods study",
+      "journal": "Nature Communications",
+      "publishedDate": "2026-12-28T00:00:00.000Z",
+      "url": "https://www.nature.com/articles/s41467-026-80706-2",
+      "doi": "10.1038/s41467-026-80706-2",
+      "abstract": "There is a need for further evidence on the effectiveness of Organised Prostate Cancer (PCa) Testing programme in improving health system performance and its advantage over Opportunist prostate cancer testing. Here the authors show that organised and structurally coherent PCa testing can accelerate diagnosis, improve adherence to diagnostic investigations and provide psychological benefits by reducing waiting times compared to opportunistic testing.",
+      "sourceId": "nature-communications",
+      "lifeScienceRouting": {
+        "verdict": "yes",
+        "method": "llm"
+      },
+      "matchedKeywords": [
+        "cancer"
+      ],
+      "section": "biology",
+      "digestLine": "line-b",
+      "digestTaggingMethod": "llm",
+      "featured": true,
+      "titleZh": "有組織的前列腺癌檢測對診斷等待時間、檢測頻率與檢測效能之影響：混合方法研究",
+      "summaryZh": "本研究探討有組織的前列腺癌（Prostate Cancer, PCa）檢測計畫在改善醫療系統效能上的效果，並與機會性檢測進行比較。研究結果顯示，相較於機會性檢測，有組織且結構一致的前列腺癌檢測能加速診斷、提高對診斷檢查的依從性，並透過縮短等待時間來提供心理效益。這項研究為改善健康系統效能與評估檢測計畫優勢提供了重要證據。",
+      "topicTags": [
+        "prostate-cancer",
+        "cancer-screening",
+        "health-services",
+        "mixed-methods"
+      ]
+    }
+  ],
+  "routing": {
+    "enabled": true,
+    "stats": {
+      "total": 19,
+      "passedByScope": 11,
+      "llmClassified": 8,
+      "llmYes": 4,
+      "llmNotSure": 0,
+      "llmNo": 4,
+      "keywordFallbackClassified": 0,
+      "keywordFallbackYes": 0,
+      "keywordFallbackNo": 0,
+      "included": 15,
+      "excluded": 4,
+      "llmPrimaryClassified": 8,
+      "llmFallbackClassified": 0
+    },
+    "model": {
+      "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "observed": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "primarySucceeded": 8,
+      "keywordFallback": 0,
+      "fallback": {
+        "requested": "gemini-3.5-flash-lite",
+        "succeeded": 0
+      }
+    }
+  },
+  "digest": {
+    "enabled": true,
+    "llmTagging": true,
+    "tagging": {
+      "primarySucceeded": 15,
+      "fallbackSucceeded": 0,
+      "keywordFallback": 0,
+      "threshold": 0.75,
+      "llmClassified": 15,
+      "llmTagged": 15,
+      "llmLineA": 2,
+      "llmLineB": 13,
+      "fallback": 0,
+      "fallbackLineA": 0,
+      "fallbackLineB": 0,
+      "failures": 0
+    },
+    "selection": {
+      "total": 15,
+      "candidates": 15,
+      "featured": 8,
+      "overflow": 7,
+      "lineA": 2,
+      "lineB": 13,
+      "preprint": 0,
+      "skip": 0,
+      "featuredLineA": 1,
+      "featuredLineB": 7,
+      "featuredPreprint": 0,
+      "overflowLineA": 1,
+      "overflowLineB": 6,
+      "overflowPreprint": 0
+    },
+    "summarize": {
+      "requested": 8,
+      "llmSummarized": 8,
+      "primarySucceeded": 7,
+      "fallbackSucceeded": 1,
+      "failed": 0
+    },
+    "translate": {
+      "requested": 7,
+      "llmTranslated": 7,
+      "primarySucceeded": 7,
+      "fallbackSucceeded": 0,
+      "failed": 0
+    },
+    "models": {
+      "spatial": {
+        "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "observed": [
+          "nvidia/nemotron-3.5-lightning-30b-a3b"
+        ],
+        "primarySucceeded": 15,
+        "keywordFallback": 0,
+        "fallback": {
+          "requested": "gemini-3.5-flash-lite",
+          "succeeded": 0
+        },
+        "llmTagged": 15
+      },
+      "summarize": {
+        "requested": 8,
+        "failed": 0,
+        "primary": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ],
+          "fallbackReasons": {
+            "provider_error": 1
+          },
+          "succeeded": 7
+        },
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "observed": [
+            "nvidia/nemotron-3.5-lightning-30b-a3b"
+          ],
+          "succeeded": 1
+        }
+      },
+      "translate": {
+        "requested": 7,
+        "succeeded": 7,
+        "failed": 0,
+        "model": {
+          "requested": "gemini-3.5-flash-lite",
+          "observed": [
+            "gemini-3.5-flash-lite"
+          ]
+        },
+        "primarySucceeded": 7,
+        "fallback": {
+          "requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "succeeded": 0
+        }
+      }
+    }
+  },
+  "excludedPapers": [
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80162-y",
+        "title": "Observing stratospheric residence time from opposing transport timescales",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-30T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80162-y",
+        "doi": "10.1038/s41467-026-80162-y",
+        "abstract": "The time air has spent in the stratosphere is linked to the time it has left before exiting. This enables satellite-based estimates of residence times that could inform assessments of solar radiation management, volcanic eruptions, civil high-speed aircraft, rocket and satellite re-entry emission.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80646-x",
+        "title": "Reconfigurable valley-locked waveguide modes in mass-modulated Dirac superlattices",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-29T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80646-x",
+        "doi": "10.1038/s41467-026-80646-x",
+        "abstract": "Valley-locked modes offer robust wave transport but are usually confined to fixed interfaces. Here, the authors show that in-plane Dirac-mass modulation reconfigures acoustic modes between opposite boundaries and extended bulk-like states, enabling spatial transfer and routing.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80450-7",
+        "title": "Photoactivated chemical sensing payload for drone-enabled remote environmental monitoring",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-28T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80450-7",
+        "doi": "10.1038/s41467-026-80450-7",
+        "abstract": "The authors develop a photoactivated 3D ZnO@ZnS gas-sensing payload that enables low-power, selective NO2 detection and wireless drone-based monitoring in remote environments.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    },
+    {
+      "paper": {
+        "id": "10.1038/s41467-026-80206-3",
+        "title": "Infrared spectroscopy of the CN and CD stretches of substituted polycyclic aromatic hydrocarbons",
+        "journal": "Nature Communications",
+        "publishedDate": "2026-12-28T00:00:00.000Z",
+        "url": "https://www.nature.com/articles/s41467-026-80206-3",
+        "doi": "10.1038/s41467-026-80206-3",
+        "abstract": "Cyano-substituted and deuterated polycyclic aromatic hydrocarbons have been detected in space, but separating their infrared signatures is challenging. Here the authors, using infrared absorption experiments and computations, report a spectral separation between the CN and the aromatic CD stretch vibrations that allows their unambiguous identification.",
+        "sourceId": "nature-communications"
+      },
+      "reason": "life-science-routing",
+      "verdict": "no",
+      "method": "llm"
+    }
+  ]
+}
